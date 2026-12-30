@@ -15,15 +15,15 @@ Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen, vedleggene og se
 | `web/bygg.py` | Slår sammen alt til `web/index.html` og `web/app.js` |
 | `web/lag_en.mjs`, `web/en.txt` | Den engelske utgaven, `web/en/` |
 | `web/pc/`, `web/pc.js` | Den lille PC-appen på `/pc` |
-| `web/ut21/` | Byggeskript og innstillinger for Vercel |
+| `vercel.json`, `verktoy/vercel.sh` | Byggeskript og innstillinger for Vercel |
 | `web/*.py` ellers | Tester i nettleser mot en lokal database |
 | `web/DESIGN.md` | Regler for utseende og oppførsel |
 | `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen |
 | `db/*.ts` | Serverfunksjonene `epost`, `fil`, `kalender` og `hent` |
 | `pc/` | PC-appen som artifact i Claude |
-| `verktoy/` | Bygging, opplasting og testkjøring |
+| `verktoy/` | Bygging, utrulling og testkjøring |
 
-`index.html`, `app.js` og `en/` er bygget. Endre kilden, ikke dem.
+`index.html`, `app.js` og `en/` er bygget. Endre kilden, kjør `verktoy/bygg.sh`, og legg med de bygde filene. Vercel kopierer dem til nettsiden og bygger ikke fra kilden.
 
 ## Bygge og teste
 
