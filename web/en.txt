@@ -1,0 +1,901 @@
+Filen er tom.|The file is empty.
+Dette mangler i overskriftsraden:|Missing from the header row:
+Linje|Line
+Meg|Me
+id mangler.|id is missing.
+er brukt to ganger.|is used twice.
+oppgaven mangler navn.|the task has no name.
+person mangler.|person is missing.
+fristen må skrives som 2027-02-12.|the deadline must be written as 2027-02-12.
+dager må være et helt tall fra 1 til 200.|days must be a whole number from 1 to 200.
+: avhengig av id|: depends on id
+, som ikke finnes.|, which does not exist.
+Noen oppgaver er avhengige av hverandre i ring.|Some tasks depend on each other in a loop.
+Filen har ingen oppgaver.|The file has no tasks.
+Startdatoen må skrives som 2027-01-11.|The start date must be written as 2027-01-11.
+Fristen må skrives som 2027-02-12.|The deadline must be written as 2027-02-12.
+Fristen må være etter startdatoen.|The deadline must be after the start date.
+Uten navn|Untitled
+Lag en arbeidsfordeling for en gruppeoppgave. Oppgaveteksten, beskrivelsen og kravene ligger ved eller står nederst.|Make a work plan for a group assignment. The assignment text, description and requirements are attached or at the bottom.
+Antall personer:|Number of people:
+Start:|Start:
+[åååå-mm-dd]|[yyyy-mm-dd]
+Frist:|Deadline:
+Svar med én CSV-fil i UTF-8 med semikolon som skilletegn, nøyaktig etter denne malen:|Reply with one CSV file in UTF-8, separated by semicolons, exactly like this template. Keep the Norwegian column names:
+#prosjekt;Navn på prosjektet|#prosjekt;Name of the project
+1;Laster;Person 1;4;;Finn lastene på brua;Egenlast¦Nyttelast¦Snølast;|1;Loads;Person 1;4;;Find the loads on the bridge;Dead load¦Live load¦Snow load;
+2;Geometri;Person 2;3;;Tegn oppriss med mål;Skisse¦Oppriss¦Målsetting;|2;Geometry;Person 2;3;;Draw an elevation with dimensions;Sketch¦Elevation¦Dimensions;
+3;Stavkrefter;Person 1;5;1¦2;Regn ut kreftene i fagverket;Frilegemediagram¦Knutepunktsmetoden¦Kontroll med snittmetoden;|3;Member forces;Person 1;5;1¦2;Calculate the forces in the truss;Free-body diagram¦Method of joints¦Check with method of sections;
+Regler:|Rules:
+- id er et eget tall per oppgave. avhengig_av er id-er skilt med ¦, eller tomt.|- id is a unique number per task. avhengig_av holds the ids the task depends on, separated by ¦, or is empty.
+- frist er en egen innleveringsfrist for oppgaven, skrevet som 2027-02-12. Oppgaven må være ferdig før den datoen. La den stå tom hvis oppgaven ikke har en.|- frist is the task's own deadline, written as 2027-02-12. The task must be finished before that date. Leave it empty if the task has none.
+- dager er hele arbeidsdager. Del opp oppgaver over 8 dager. Navnet er på høyst 25 tegn.|- dager is whole working days. Split tasks longer than 8 days. The name has at most 25 characters.
+- Bruk Person 1, Person 2 og så videre. Fordel dagene jevnt.|- Use Person 1, Person 2 and so on. Spread the days evenly.
+- Radene til en person står i den rekkefølgen de skal gjøres. Personen starter på neste oppgave med en gang den forrige er ferdig, uten pauser.|- A person's rows are in the order they will be done. The person starts the next task as soon as the previous one is finished, without breaks.
+- En oppgave skal ikke starte før alle den er avhengig av, er ferdige. Legg opp til at alle kan jobbe samtidig, og ta bare med reelle avhengigheter.|- A task must not start before everything it depends on is finished. Let everyone work at the same time, and include only real dependencies.
+- Ta med kontroll av beregninger, rapportskriving og felles gjennomlesning. En annen enn den som regnet, kontrollerer.|- Include checking of calculations, report writing and a joint read-through. Someone other than the person who did the calculation checks it.
+- Alt skal være ferdig før fristen, altså senest dagen før. Si fra utenfor filen hvis det ikke går, og hva du har antatt.|- Everything must be finished before the deadline, that is, by the day before. Say so outside the file if that is not possible, and what you have assumed.
+- Ikke bruk semikolon eller linjeskift i beskrivelsen eller gjøremålene.|- Do not use semicolons or line breaks in the description or the to-dos.
+Oppgavetekst og krav:|Assignment text and requirements:
+dd-mm-åå|dd-mm-yy
+Åpne kalender|Open calendar
+Dato|Date
+, dag, måned, år|, day, month, year
+tt:mm|hh:mm
+Klokkeslett, timer og minutter|Time, hours and minutes
+Ferdig|Done
+I gang|In progress
+I gang, over tiden|In progress, overdue
+Ikke startet|Not started
+Skulle vært startet, eller fristen er passert|Should have started, or the deadline has passed
+Kommentaren kan ha opptil 1000 tegn.|A comment can have up to 1000 characters.
+Oppgaven er slettet av noen andre.|Someone else has deleted the task.
+Navnet kan ikke ha firkantparenteser.|The name cannot contain square brackets.
+Du er logget ut. Logg inn på nytt.|You are logged out. Log in again.
+Du har ikke tilgang til dette prosjektet lenger.|You no longer have access to this project.
+For mange forsøk. Vent en time og prøv igjen.|Too many attempts. Wait an hour and try again.
+Skriv inn passordet for prosjektet også.|Enter the project password as well.
+Feil prosjekt-id eller passord.|Wrong project ID or password.
+Skriv et passord.|Enter a password.
+Prosjektet er for stort. Grensen er 500 oppgaver og 30 personer.|The project is too large. The limit is 500 tasks and 30 people.
+Personen har fått oppgaver og kan ikke fjernes.|This person has tasks and cannot be removed.
+Personen er fjernet av noen andre.|Someone else has removed this person.
+Bare gruppelederen kan gjøre dette.|Only the group leader can do this.
+Leselenken virker ikke lenger. Be om en ny.|The view link no longer works. Ask for a new one.
+Filen er for stor. Grensen er 20 MB.|The file is too large. The limit is 20 MB.
+Prosjektet har brukt opp plassen til filer. Slett noen først.|The project has no space left for files. Delete some first.
+Filen er slettet.|The file has been deleted.
+Filen kom ikke fram. Prøv igjen.|The file did not get through. Try again.
+Du kan bare endre dine egne oppgaver.|You can only change your own tasks.
+Sjekk datoene for fraværet.|Check the absence dates.
+Bare gruppelederen kan gi oppgaver til andre.|Only the group leader can give tasks to others.
+Dette krever en egen bruker.|This requires an account.
+Noen andre har valgt den personen.|Someone else has chosen that person.
+Det ble nettopp ledig plass. Velg en av personene.|A place has just opened up. Choose one of the people.
+Møtet finnes ikke lenger, eller lenken er feil.|The meeting no longer exists, or the link is wrong.
+Velg dager fra i dag og framover, høyst 45.|Choose days from today onwards, at most 45.
+Gruppa holder allerede på å finne en tid.|The group is already finding a time.
+Gjestelenken virker ikke lenger. Be om en ny.|The guest link no longer works. Ask for a new one.
+Navnet kan ikke være tomt.|The name cannot be empty.
+Prosjektet må ha minst én gruppeleder.|The project needs at least one group leader.
+E-posten har allerede en bruker. Velg «Logg inn».|This email already has an account. Choose “Log in”.
+Skriv en gyldig e-postadresse.|Enter a valid email address.
+Passordet må ha minst 8 tegn.|The password needs at least 8 characters.
+Feil e-post eller passord.|Wrong email or password.
+Møtet må ha dato, klokkeslett og varighet fra 5 minutter.|The meeting needs a date, a time and a length of at least 5 minutes.
+Teksten er for lang.|The text is too long.
+Møtet er slettet av noen andre.|Someone else has deleted the meeting.
+Koden er feil eller utløpt. Etter fem forsøk må du be om en ny.|The code is wrong or has expired. After five attempts you must ask for a new one.
+E-posten ble ikke sendt. Prøv igjen senere.|The email was not sent. Try again later.
+Appen kan ikke sende flere e-poster i dag. Prøv igjen i morgen.|The app cannot send more emails today. Try again tomorrow.
+Appen kan ikke sende e-post ennå.|The app cannot send email yet.
+E-posten er allerede bekreftet.|The email is already confirmed.
+Får ikke kontakt med lagringen. Sjekk nettet og prøv igjen.|Cannot reach the server. Check your connection and try again.
+Noe gikk galt. Prøv igjen.|Something went wrong. Try again.
+Laster|Loads
+Geometri og snitt|Geometry
+Materialvalg|Materials
+Teorikapittel|Theory chapter
+Stavkrefter|Member forces
+Tegninger|Drawings
+Knutepunkter|Joints
+Metode|Method
+Nedbøyning|Deflection
+Kontroll av stavkrefter|Check member forces
+Resultater og figurer|Results and figures
+Diskusjon|Discussion
+Felles gjennomlesning|Joint read-through
+Frilegemediagram|Free body diagram
+Knutepunktsmetoden|Method of joints
+Kontroll med snittmetoden|Check with method of sections
+Eksempel: fagverksbro|Example: truss bridge
+Beregninger ferdig|Calculations done
+Borte|Away
+Prosjektet er slettet, eller du har ikke tilgang lenger.|The project has been deleted, or you no longer have access.
+Du er på nett igjen. Alt er lagret.|You are back online. Everything is saved.
+Du er uten nett. Endringene lagres når du er tilbake.|You are offline. Changes are saved when you are back.
+Endringen ble ikke lagret.|The change was not saved.
+Prosjektet er endret.|The project was changed.
+Gruppa er endret.|The group was changed.
+Møtet er slettet.|The meeting was deleted.
+Møtet er lagt inn.|The meeting was added.
+Rekkefølgen er rettet.|The order was fixed.
+» er slettet.|» was deleted.
+» er lagt til.|» was added.
+» er ferdig.|» is done.
+» er åpnet igjen.|» was reopened.
+» er din nå.|» is yours now.
+» er flyttet til|» was moved to
+» er flyttet.|» was moved.
+» er endret.|» was changed.
+er lagt til.|was added.
+er ferdig.|is done.
+er åpnet igjen.|was reopened.
+er din nå.|is yours now.
+er flyttet til|was moved to
+er flyttet.|was moved.
+er endret.|was changed.
+er slettet.|was deleted.
+Gjøremålene er endret.|The to-dos were changed.
+Avhengigheten er fjernet.|The dependency was removed.
+venter nå på «|now waits for «
+Fristen er passert|The deadline has passed
+, går ikke opp|, conflict
+Over tiden|Overdue
+Skulle vært startet|Should have started
+, frist|, due
+, med|, with
+Trolig ferdig|Expected finish
+etter fristen|after the deadline
+før fristen|before the deadline
+på fristen|on the deadline
+, på fristen|, on the deadline
+I dag|Today
+Frist|Deadline
+Uke|Week
+Gjest|Guest
+ferdig|done
+trolig ferdig|expected finish
+med fra|joined
+ingen oppgaver|no tasks
+, fra|, from
+Milepæl|Milestone
+Skjul tidligere uker|Hide earlier weeks
+Vis tidligere uker|Show earlier weeks
+har passert fristen.|past the deadline.
+skulle vært startet.|should have started.
+Alt som skulle vært startet, er i gang.|Everything that should have started is in progress.
+i gang er over tiden.|in progress is overdue.
+Ingen er over tiden.|Nothing is overdue.
+Åpne|Open
+og velg hvem du er, så kommer oppgavene dine med her.|and choose who you are to see your tasks here.
+Trykk på en blokk for å åpne den i prosjektet.|Select a block to open it in the project.
+» venter allerede på «|» already waits for «
+», så det ville gått i ring.|», so this would make a loop.
+Slett|Delete
+Ingen kommentarer ennå.|No comments yet.
+Skriv noe først.|Write something first.
+Slett for godt?|Delete for good?
+Neste milepæl|Next milestone
+oppgaver i prosjektet er ferdige|project tasks are done
+Planen er tom.|The plan is empty.
+Legg inn den første oppgaven. Den havner på raden din, og du kan dra den dit du vil.|Add the first task. It lands on your row, and you can drag it where you want.
++ Ny oppgave|+ New task
+Du er ferdig med alt ditt.|You have finished all your tasks.
+Du har ingen oppgaver ennå.|You have no tasks yet.
+Trykk på en oppgave hos de andre for å ta den over.|Select someone else's task to take it over.
+Du begynner med|You start with
+Du jobber med|You are working on
+, over tiden|, overdue
+, fristen er passert|, past the deadline
+Fra|From
+Skulle vært ferdig|Was due to finish
+Kan starte|Can start
+Starter|Starts
+Etterpå|Next
+Venter på|Waits for
+Trengs av|Needed by
+Du er også med på|You are also helping with
+Marker som ferdig|Mark as done
+Hvem er med?|Who is helping?
+Fjern|Remove
+Trykk på en blokk for å se detaljene.|Select a block to see the details.
+Legg inn den første oppgaven i skjemaet «Ny oppgave».|Add the first task in the “New task” form.
+Ingen oppgave valgt|No task selected
+Planen var|The plan was
+Gjort|Done
+Hvem gjør den?|Who does it?
+Flytt fram|Move earlier
+Flytt bak|Move later
+Velg oppgave|Choose a task
+Avhengig av|Depends on
+Ikke avhengig av noe.|Does not depend on anything.
+Trengs til|Needed for
+Slett oppgaven|Delete the task
+Navn|Name
+Dager|Days
+Tidligst start|Earliest start
+Beskrivelse|Description
+Velg hvem du er øverst for å gjøre endringer.|Choose who you are at the top to make changes.
+Ta over|Take over
+Ikke ferdig likevel|Not done after all
+Oppgaven er i gang og kan ikke tas over.|The task is in progress and cannot be taken over.
+Du kan bare endre din egen rad. Gruppelederen kan rette i alle.|You can only change your own row. The group leader can fix all of them.
+Bedre enn dette blir det ikke ved å bytte rekkefølge. Gi oppgaven til en annen, eller endre dager, frist eller avhengighet.|Changing the order cannot improve this. Give the task to someone else, or change the days, deadline or dependency.
+Rekkefølgen er bedre, men det over kan ikke løses ved å bytte rekkefølge.|The order is better, but changing the order cannot solve what is listed above.
+Velg hvem du er øverst først.|Choose who you are at the top first.
+Skriv hva oppgaven går ut på.|Write what the task is about.
+Dager må være fra 1 til 200.|Days must be from 1 to 200.
+Kopier|Copy
+Slå av lenken|Turn off the link
+Lag leselenke|Create view link
+Hent leselenke|Get view link
+Vis historikk|Show history
+Slettet av|Deleted by
+Hent tilbake|Restore
+Slettede oppgaver|Deleted tasks
+Kan hentes tilbake i 30 dager.|Can be restored for 30 days.
+Endringer|Changes
+Ingen endringer ennå.|No changes yet.
+Vis eldre|Show older
+Meny,|Menu,
+nytt varsel|new notification
+nye varsler|new notifications
+Meny|Menu
+Ingen varsler ennå. Du får beskjed når noen gir deg en oppgave, kommenterer, eller blir ferdig med noe du venter på.|No notifications yet. You are told when someone gives you a task, comments, or finishes something you are waiting for.
+Slå av varsler på denne enheten|Turn off notifications on this device
+Vis varsler på denne enheten|Show notifications on this device
+Varslene vises når Gruppeplan er åpen i en annen fane.|Notifications appear when Gruppeplan is open in another tab.
+Nettleseren blokkerer varsler fra siden. Du kan endre det i nettleserens innstillinger.|The browser blocks notifications from this site. You can change that in the browser settings.
+Laster opp …|Uploading …
+Ja, slett|Yes, delete
+Alle oppgaver|All tasks
+Mine|Mine
+Ikke ferdige|Not done
+Forsinket|Delayed
+Går ikke opp|Conflicts
+Ingen treff.|No matches.
+Tilbake|Back
+Alle prosjekter|All projects
+Tilbake til prosjektet|Back to the project
+Lag egen bruker|Create an account
+Oppgaver|Tasks
+Møter|Meetings
+Fravær|Absence
+Gruppa|Group
+Innstillinger|Settings
+Nytt prosjekt|New project
+Avtal møte|Schedule a meeting
+Varsler|Notifications
+Profil|Profile
+Hei,|Hi,
+Åpne et prosjekt, bli med i et, eller lag et nytt.|Open a project, join one, or create a new one.
+Tiden er satt.|The time is set.
+Merk når du kan.|Mark when you are free.
+Henter …|Loading …
+Du er invitert til å være med i prosjektet.|You are invited to join the project.
+Du beholder plassen din i prosjektet.|You keep your place in the project.
+Planlegg gruppeoppgaver sammen, uten å laste ned noe.|Plan group assignments together, with nothing to download.
+Nå:|Now:
+ny endring|new change
+nye endringer|new changes
+siden sist|since last time
+Bare for deg|Just for you
+oppgaver ferdig|tasks done
+Du er ikke med i noen prosjekter ennå.|You are not in any projects yet.
+Se et eksempel|See an example
+Slettede prosjekter|Deleted projects
+Forsvinner|Gone for good on
+Møter du avtaler|Meetings you are scheduling
+har svart|have answered
+Inviter|Invite
+Ingen oppgaver ennå.|No tasks yet.
+Bytt|Change
+Du er|You are
+Hvem er du?|Who are you?
+Legg til deg som ny person|Add yourself as a new person
++ Ny person|+ New person
+Avbryt|Cancel
+Vis alle|Show all
+Dette er et eksempel. Lag en bruker for å lage din egen plan.|This is an example. Create an account to make your own plan.
+Du ser planen, men kan ikke endre den.|You can see the plan, but not change it.
+Trykk på en blokk for detaljer.|Select a block for details.
+Trykk på en blokk for detaljer og kommentarer.|Select a block for details and comments.
+Dobbelttrykk på det du holder på med når du er ferdig. Dobbelttrykk igjen for å angre.|Double-click what you are working on when you are done. Double-click again to undo.
+Åpne en oppgave for å se eller endre hva den venter på.|Open a task to see or change what it waits for.
+Dra fra prikken på en av dine blokker til oppgaven den venter på. Pilen peker på den som venter. Dra på nytt for å fjerne den.|Drag from the dot on one of your blocks to the task it waits for. The arrow points at the one that waits. Drag again to remove it.
+Hold inne en blokk og dra for å flytte den.|Hold a block and drag to move it.
+Dra i høyre kant på en av dine blokker for å endre varigheten. Dobbelttrykk på kanten for å fylle fram til neste blokk.|Drag the right edge of one of your blocks to change its length. Double-click the edge to fill the gap to the next block.
+Tastatur: N lager ny oppgave, / søker, Esc lukker, Ctrl + Z angrer. Ctrl + P skriver ut planen.|Keyboard: N makes a new task, / searches, Esc closes, Ctrl + Z undoes. Ctrl + P prints the plan.
+Helger er utelatt.|Weekends are left out.
+ting går ikke opp|conflicts
+) blir ferdig|) finishes
+, etter fristen|, after the deadline
+) starter|) starts
+før|before
+) er ferdig.|) is finished.
+Alt kommer i riktig rekkefølge og innen fristene.|Everything is in the right order and within the deadlines.
+Ingenting|Nothing
+Legg til hos|Add to
+Legg til|Add
+Nytt passord|New password
+De som alt er med, beholder tilgangen. Gjestelenken slutter å virke for nye.|People already in keep their access. The guest link stops working for new people.
+Ja, slett for alle|Yes, delete for everyone
+Behold|Keep
+Du kan hente det tilbake i 30 dager.|You can restore it for 30 days.
+Slett prosjektet|Delete the project
+Start|Start
+Milepæler|Milestones
+Førsteutkast|First draft
+Legg til milepæl|Add milestone
+Regn lørdag og søndag som arbeidsdager|Count Saturday and Sunday as working days
+Ja, fjern|Yes, remove
+Fjern som gruppeleder|Remove as group leader
+Gjør til gruppeleder|Make group leader
+Navn på ledig person|Name of open place
+Ledig|Open place
+Bytt person|Change person
+Gruppeleder|Group leader
+Med i prosjektet|In the project
+Har ikke valgt person|Has not chosen a person
+Ny ledig person|New open place
+En ledig person kan fjernes når raden er tom. Fjerner du et medlem, bør du også bytte passord.|An open place can be removed when its row is empty. If you remove a member, change the password too.
+Forlat prosjektet|Leave the project
+Hvem?|Who?
+Lag ny lenke|Create new link
+Den gamle slutter å virke. Gjester som er inne, blir værende.|The old one stops working. Guests who are in stay in.
+Hent gjestelenke|Get guest link
+Prosjekt:|Project:
+møte.ics|meeting.ics
+, har referat|, has minutes
+, mangler referat|, no minutes
+Ingen møter ennå.|No meetings yet.
+Til stede|Present
+Legg i kalenderen|Add to calendar
+Inviter gruppa|Invite the group
+Ja, slett møtet|Yes, delete the meeting
+Slett møtet|Delete the meeting
+Tema|Topic
+Dato og klokkeslett|Date and time
+Minutter|Minutes
+Sted eller møtelenke|Place or meeting link
+Saksliste|Agenda
+Referat|Minutes
+Lagres mens du skriver. Alle i prosjektet kan lese og endre.|Saved as you type. Everyone in the project can read and edit.
+Kopier referatet|Copy the minutes
+Send invitasjonen|Send the invitation
+Går til|Goes to
+, ikke bekreftet|, not confirmed
+Ingen andre har blitt med i prosjektet ennå.|Nobody else has joined the project yet.
+Mangler e-post for|No email for
+Kalenderen din åpnes med møtet fylt ut. Sjekk at alle står som deltakere, og send derfra.|Your calendar opens with the meeting filled in. Check that everyone is listed, and send it from there.
+Kopier e-postadressene|Copy the email addresses
+Flytter du møtet etterpå, må du endre det i kalenderen også.|If you move the meeting later, change it in the calendar too.
+Google Kalender|Google Calendar
+Kalenderfil til meg selv|Calendar file for me
+Skriv hva møtet handler om.|Write what the meeting is about.
+Velg dato og klokkeslett.|Choose a date and time.
+Møtet må vare fra 5 minutter til ett døgn.|The meeting must last from 5 minutes to 24 hours.
+Til stede:|Present:
+(tomt)|(empty)
+Du|You
+(du)|(you)
+kan samtidig|free at the same time
+, mest overlapp|, most overlap
+, du har ikke svart|, you have not answered
+. Trykk for hele dagen|. Select for the whole day
+Svaret ble ikke lagret.|Your answer was not saved.
+, kl.|, at
+kl.|at
+30 minutter|30 minutes
+45 minutter|45 minutes
+1 time|1 hour
+1,5 timer|1.5 hours
+2 timer|2 hours
+3 timer|3 hours
+Beste tider|Best times
+Hvor lenge varer møtet?|How long is the meeting?
+Dager du lar stå tomme, teller da som at du ikke kan.|Days you leave empty then count as not free.
+Velg|Choose
+kan|free
+kan.|are free.
+Ingen felles tid av denne lengden ennå.|No common time of this length yet.
+ingen kan.|nobody is free.
+Kan ikke:|Not free:
+Svaret ditt er lagret.|Your answer is saved.
+Møtet er lagt inn. Trykk «Inviter gruppa» for å sende det til kalenderen deres.|The meeting was added. Select “Invite the group” to send it to their calendars.
+Fyll ut fra kalenderfil|Fill in from calendar file
+Dette er ikke en kalenderfil. Eksporter kalenderen din som .ics og prøv igjen.|This is not a calendar file. Export your calendar as .ics and try again.
+Ingen kan|Nobody is free
+Dårligste til beste dag|Worst to best day
+Mest overlapp|Most overlap
+Du har ikke svart|You have not answered
+Finn tid:|Find a time:
+Vis oppgavene|Show the tasks
+Én dag gjenstår.|One day left.
+dager gjenstår.|days left.
+Trykk på en gul dag i datolinjen og merk når du kan.|Select a yellow day in the date row and mark when you are free.
+Du har svart på alle dagene.|You have answered for every day.
+Merk når jeg kan|Mark when I am free
+Se beste tider|See best times
+Avslutt uten møte|End without a meeting
+har svart.|have answered.
+Velg første og siste dag.|Choose the first and last day.
+Første dag kan ikke være passert.|The first day cannot be in the past.
+Siste dag er før første dag.|The last day is before the first day.
+Spennet har bare helgedager.|The range has only weekend days.
+Velg høyst 45 dager.|Choose at most 45 days.
+Dagene er før prosjektet starter.|The days are before the project starts.
+, ikke fylt ut|, not filled in
+, du kan|, you are free
+, du kan ikke|, you are not free
+Kan|Free
+Kan ikke|Not free
+Velg en annen tid|Choose another time
+Kalenderfil|Calendar file
+Send lenken til dem du vil møte|Send the link to the people you want to meet
+De trenger ikke bruker.|They do not need an account.
+Med:|With:
+(har ikke svart)|(has not answered)
+Ingen har svart ennå.|Nobody has answered yet.
+Slett avtalen|Delete the meeting
+Trykk en gang til for å slette|Select once more to delete
+Skriv navnet ditt.|Enter your name.
+Lenken er laget, men tidene dine ble ikke lagret. Fyll dem ut på nytt.|The link is ready, but your times were not saved. Fill them in again.
+Ny lenke er laget.|A new link is ready.
+Passordet er byttet.|The password was changed.
+Skriv et navn.|Enter a name.
+Velg en dato.|Choose a date.
+Datoen er før prosjektet starter.|The date is before the project starts.
+Et prosjekt kan ha 30 milepæler.|A project can have 30 milestones.
+Velg hvem du er under Oppgaver først.|Choose who you are under Tasks first.
+Ny person|New person
+Kopiert.|Copied.
+Merk teksten over og kopier den selv.|Select the text above and copy it yourself.
+Nettleseren tillot ikke kopiering.|The browser did not allow copying.
+Dette er arbeidsplanen for|This is the work plan for
+et prosjekt jeg gjør alene|a project I do alone
+en gruppeoppgave|a group assignment
+, hentet fra planleggeren Gruppeplan. Jeg vil endre den. Endringene står nederst.|, from the planner Gruppeplan. I want to change it. The changes are at the bottom.
+Dagens dato er|Today's date is
+oppgaver er ferdige.|tasks are done.
+Slik leses planen:|How to read the plan:
+- Linjene med # er navn, startdato og frist for prosjektet|- The lines with # are the project's name, start date and deadline
+, og at det jobbes i helgene.|, and that work continues on weekends.
+. Det jobbes ikke i helgene.|. There is no work on weekends.
+- Hver rad er én oppgave. avhengig_av er id-ene til oppgavene som må være ferdige først, skilt med ¦.|- Each row is one task. avhengig_av holds the ids of the tasks that must be finished first, separated by ¦.
+- Radene til en person gjøres i den rekkefølgen de står. Den neste starter rett etter den forrige, uten pauser.|- A person's rows are done in the order they appear. The next starts right after the previous, without breaks.
+- dager er|- dager is
+kalenderdager|calendar days
+arbeidsdager|working days
+. ferdig er ja når oppgaven er gjort. frist er oppgavens egen innleveringsfrist, hvis den har en.|. ferdig is ja when the task is done. frist is the task's own deadline, if it has one.
+Slik skal du svare:|How to reply:
+- Svar med hele den nye planen som én CSV-fil i UTF-8, med samme kolonner, semikolon og #-linjer som under. Jeg laster filen opp igjen.|- Reply with the whole new plan as one CSV file in UTF-8, with the same Norwegian column names, semicolons and # lines as below. I will upload the file again.
+- Behold det jeg ikke ber deg endre, og la ferdige oppgaver være som de er.|- Keep what I do not ask you to change, and leave finished tasks as they are.
+- En oppgave skal ikke starte før det den er avhengig av, er ferdig, og alt skal være ferdig før fristen, altså senest dagen før. Si fra utenfor filen hvis det ikke går.|- A task must not start before what it depends on is finished, and everything must be finished before the deadline, that is, by the day before. Say so outside the file if that is not possible.
+- Mangler du noe for å gjøre endringene, spør før du lager filen.|- If you need anything to make the changes, ask before you make the file.
+Planen:|The plan:
+Endringene jeg vil ha:|The changes I want:
+- dager er hele arbeidsdager.|- dager is whole working days.
+- dager er kalenderdager. Vi jobber også i helgene.|- dager is calendar days. We also work on weekends.
+én person. Det kan være én oppgave, eller flere innleveringer med hver sin frist|one person. It may be one assignment, or several with their own deadlines
+en gruppeoppgave. Oppgaveteksten|a group assignment. The assignment text
+Antall personer: 1|Number of people: 1
+- Bruk Person 1 på alle oppgavene.|- Use Person 1 for every task.
+Legg opp til at alle kan jobbe samtidig, og ta bare|Let everyone work at the same time, and include only
+Ta bare|Include only
+, rapportskriving og felles gjennomlesning. En annen enn den som regnet, kontrollerer.|, report writing and a joint read-through. Someone other than the person who did the calculation checks it.
+, rapportskriving og gjennomlesning.|, report writing and a read-through.
+Kopier teksten under.|Copy the text below.
+Gjøremål|To-dos
+Lim inn listen først.|Paste the list first.
+Innleveringer|Assignments
+Labrapport|Lab report
+Teori og formler|Theory and formulas
+Forsøksplan|Experiment plan
+Gjennomføre forsøk|Run the experiment
+Databehandling|Data processing
+Usikkerhet|Uncertainty
+Metode og utstyr|Method and equipment
+Kontroll av beregninger|Check calculations
+Konklusjon og sammendrag|Conclusion and abstract
+Forsøket gjennomført|Experiment done
+Prosjektoppgave|Project assignment
+Problemstilling og krav|Problem and requirements
+Litteratur og standarder|Literature and standards
+Løsningsforslag|Design options
+Valg av løsning|Choose a design
+Laster og forutsetninger|Loads and assumptions
+Modell og tegninger|Model and drawings
+Beregninger|Calculations
+Teori og metode|Theory and method
+Løsning valgt|Design chosen
+Bacheloroppgave|Bachelor's thesis
+Problemstilling|Research question
+Prosjektplan|Project plan
+Litteratursøk|Literature search
+Metodekapittel|Method chapter
+Avklare data og utstyr|Settle data and equipment
+Datainnsamling|Data collection
+Analyse|Analysis
+Kontroll av analysen|Check the analysis
+Resultater|Results
+Innledning og konklusjon|Introduction and conclusion
+Sammendrag|Abstract
+Kilder og oppsett|References and layout
+Presentasjon|Presentation
+Datainnsamling ferdig|Data collection done
+Fristen er for kort for hele malen.|The deadline is too short for the whole template.
+oppgaver, ferdig|tasks, done
+Fristen må være etter start.|The deadline must be after the start.
+uten frist|no deadline
+Dager på|Days for
+dager|days
+dag|day
+Velg minst én oppgave.|Choose at least one task.
+Fant ingen kommende frister i filen.|Found no upcoming deadlines in the file.
+Fant ingen åpne oppgaver.|Found no open tasks.
+Prompt til arbeidsplan|Prompt for a work plan
+Prompt til arbeidsfordeling|Prompt for dividing the work
+Lim den inn under «Abonner på kalender» eller «Fra nettadresse». Hold den for deg selv.|Paste it under “Subscribe to calendar” or “From URL”. Keep it to yourself.
+Åpne i kalenderappen|Open in the calendar app
+Lag ny adresse|Create new address
+Lag kalenderadresse|Create calendar address
+Bruk koden vi sender til|Use the code we send to
+. Er adressen feil, kan du bytte den under Profil i menyen.|. If the address is wrong, change it under Profile in the menu.
+Hvem er du i prosjektet?|Who are you in the project?
+Alle plassene er tatt. Du får en egen rad fra i dag, og kan ta over oppgaver fra de andre.|All places are taken. You get your own row from today, and can take over tasks from the others.
+Velg hvem du er.|Choose who you are.
+Logg inn|Log in
+Lag en bruker|Create an account
+Lag bruker|Create account
+Send kode|Send code
+Skriv e-posten din.|Enter your email.
+Lagre passordet|Save the password
+Koden er på seks sifre.|The code has six digits.
+Sender kode …|Sending code …
+Koden er sendt. Sjekk søppelposten også.|The code has been sent. Check your spam folder too.
+Dette er e-posten du har nå.|This is your current email.
+E-posten er byttet.|The email was changed.
+Id-en er på fem bokstaver.|The ID has five letters.
+Lagret.|Saved.
+Slett brukeren|Delete the account
+Hjelp|Help
+Har du bruker?|Do you have an account?
+En plan for fire personer, med oppgaver, avhengigheter og frist|A plan for four people, with tasks, dependencies and a deadline
+Tidslinjen din|Your timeline
+Personer i prosjektet|People in the project
+Deler av prosjektet|Parts of the project
+Det du gjør nå|What you are doing now
+Velg tider|Choose times
+Dra til oppgaven denne er avhengig av|Drag to the task this one depends on
+Hvem er prosjektet for?|Who is the project for?
+Labrapport 15.01.27|Lab report 15.01.27
+Importer fil|Import file
+Kopier planen|Copy the plan
+Oppgave|Task
+Lukk|Close
+Valgt oppgave|Selected task
+Nytt punkt|New item
+Skriv til gruppa om oppgaven|Write to the group about the task
+Ny bruker|New account
+E-post|Email
+Passord|Password
+Glemt passordet?|Forgot your password?
+Velg nytt passord|Choose a new password
+Har e-posten en bruker, kommer det en kode dit nå. Sjekk søppelposten også.|If the email has an account, a code is on its way. Check your spam folder too.
+Kode, seks sifre|Code, six digits
+Minst 8 tegn. Du blir logget ut på andre enheter.|At least 8 characters. You are logged out on other devices.
+Send ny kode|Send new code
+Alle ser hvem som venter på hvem|Everyone sees who is waiting for whom
+Pilene viser hva som må være ferdig først, og hva som ikke går opp.|The arrows show what must be finished first, and what does not add up.
+Planen følger med|The plan keeps up
+Blir noe forsinket, ser dere med en gang når alt trolig er ferdig.|If something is delayed, you see at once when everything will be finished.
+Gruppa blir med via en lenke|The group joins with a link
+De andre trenger ikke lage bruker.|The others do not need an account.
+Bekreft e-posten din|Confirm your email
+Bekreft|Confirm
+Fra dag|From day
+Til dag|To day
+Lag lenke|Create link
+Hva heter du?|What is your name?
+Fortsett|Continue
+Du trenger ikke bruker.|You do not need an account.
+Jeg har bruker|I have an account
+Bli med|Join
+Prosjektene dine|Your projects
+Bli med i et prosjekt|Join a project
+Prosjekt-id|Project ID
+Angre|Undo
+Søk|Search
+Gjøre om til gruppeprosjekt?|Turn into a group project?
+Passord for prosjektet|Project password
+Gjør om|Convert
+Siden sist|Since last time
+Greit|OK
+Gruppa merker når de kan, og du får forslag til beste tid.|The group marks when they are free, and you get suggested times.
+Spør gruppa|Ask the group
+Nytt møte|New meeting
+Legg til møtet|Add the meeting
+For en gruppe|For a group
+Bare for meg|Just for me
+Ta med helger|Include weekends
+Tomt prosjekt|Empty project
+Fra en mal|From a template
+Mal|Template
+Personer|People
+Kopier prompt|Copy prompt
+Fra en gjøremålsapp|From a to-do app
+last ned Tasks fra|download Tasks from
+, pakk ut, og velg Tasks.json under «Importer».|, unzip, and choose Tasks.json under “Import”.
+eksporter Oppgaver til CSV i Outlook for Windows (klassisk), og velg filen under «Importer».|export Tasks to CSV in classic Outlook for Windows, and choose the file under “Import”.
+Apple Påminnelser:|Apple Reminders:
+marker oppgavene på Mac, kopier, og lim inn her. Har du en .ics-fil, velg den under «Importer».|select the reminders on a Mac, copy, and paste them here. If you have an .ics file, choose it under “Import”.
+Liste, én oppgave per linje|List, one task per line
+Står det en dato sist på linjen, blir den fristen.|A date at the end of a line becomes the deadline.
+Les listen|Read the list
+Importer|Import
+Opprett prosjekt|Create project
+Navn på prosjektet|Project name
+Opprett|Create
+Lagre|Save
+Vises i alle prosjektene dine.|Shown in all your projects.
+Planen i kalenderen din|The plan in your calendar
+Abonner fra Google, Outlook eller Apple Kalender. Oppgaver, frister og møter oppdateres når planen endres.|Subscribe from Google, Outlook or Apple Calendar. Tasks, deadlines and meetings update when the plan changes.
+Utseende|Appearance
+Som enheten|Same as device
+Lyst|Light
+Mørkt|Dark
+Språk|Language
+Logg ut|Log out
+Da slettes også prosjekter der ingen andre har bruker.|This also deletes projects where nobody else has an account.
+Planen legger ingen oppgaver på dager du er borte.|The plan puts no tasks on days you are away.
+Til og med|To
+Grunn (gruppa ser den)|Reason (visible to the group)
+Legg til fravær|Add absence
+Med gjestelenken blir noen med på noen sekunder, uten bruker. De får bare se dette prosjektet.|With the guest link people join in seconds, without an account. They only see this project.
+Har de bruker, kan de også bli med med prosjekt-id|If they have an account, they can also join with project ID
+og passordet.|and the password.
+Leselenke|View link
+For veiledere og andre som bare skal følge med. De ser planen uten bruker, men ikke møter, kommentarer eller filer.|For supervisors and others who only follow along. They see the plan without an account, but not meetings, comments or files.
+Historikk|History
+Prosjektet|The project
+Legg om planen med Claude|Rework the plan with Claude
+Lim planen inn i en chat med Claude, og skriv endringene du vil ha nederst. Filen du får tilbake, blir et nytt prosjekt.|Paste the plan into a chat with Claude, and write the changes you want at the bottom. The file you get back becomes a new project.
+Planen som CSV|The plan as CSV
+Oppgaver, personer og frister|Tasks, people and deadlines
+Gjøremål|To-dos
+Filer|Files
+Legg ved fil|Attach file
+Kommentarer|Comments
+Skriv en kommentar|Write a comment
+Finn oppgave|Find a task
+Søk i navn og beskrivelse|Search names and descriptions
+Vis|Show
+Ny oppgave|New task
+og|and
+til|to
+fra|from
+av|of
+opp til|up to
+person|person
+personer|people
+oppgave|task
+oppgaver|tasks
+Kalenderadresse|Calendar address
+Gjestelenke|Guest link
+søndag|Sunday
+mandag|Monday
+tirsdag|Tuesday
+onsdag|Wednesday
+torsdag|Thursday
+fredag|Friday
+lørdag|Saturday
+sø.|Su
+ma.|Mo
+ti.|Tu
+on.|We
+to.|Th
+fr.|Fr
+lø.|Sa
+Dra over tidene du kan, gjerne over flere dager. Hver rute er et kvarter. Trykk på en dato for hele dagen. Dager du lar stå tomme, teller som at du ikke kan når du trykker «Ferdig».|Drag over the times you are free, across several days if you like. Each cell is 15 minutes. Select a date for the whole day. Days you leave empty count as not free when you select “Done”.
+Tidene er fylt ut fra kalenderen din. Se over og rett det som ikke stemmer. Filen ble bare lest på din enhet.|The times are filled in from your calendar. Look them over and correct what is wrong. The file was only read on your device.
+Hver rute er et kvarter. Tallet er hvor mange som kan. Pek på en rute for å se hvem.|Each cell is 15 minutes. The number is how many are free. Point at a cell to see who.
+Tilbake til oppgavene|Back to the tasks
+Sett opp møte|Set up meeting
+Neste møte|Next meeting
+Møte|Meeting
+Møte:|Meeting:
+Når kan du selv? Dra over tidene. Hver rute er et kvarter.|When are you free yourself? Drag over the times. Each cell is 15 minutes.
+Velg tid selv|Pick a time
+Finn tid sammen|Find a time together
+15 minutter|15 minutes
+Dra blokkene for å endre rekkefølgen, eller til ledig plass i raden for å endre når de starter.|Drag the blocks to change the order, or to free space in the row to change when they start.
+Dra dine egne blokker for å endre rekkefølgen, eller til ledig plass i raden for å endre når de starter. Dra en annens oppgave til din rad for å ta den over.|Drag your own blocks to change the order, or to free space in the row to change when they start. Drag someone else's task to your row to take it over.
+Som gruppeleder kan du dra alle oppgaver, også mellom de andre. Dra en blokk til ledig plass i raden for å endre når den starter.|As group leader you can drag all tasks, also between the others. Drag a block to free space in the row to change when it starts.
+Alle møter|All meetings
+Samme dag:|Same day:
+Endre tid og sted|Change time and place
+Møtereferater|Meeting minutes
+Last ned referatene|Download the minutes
+Alle møtene samlet i ett Word-dokument.|All meetings in one Word document.
+Ikke skrevet.|Not written.
+minutter|minutes
+Referater|Minutes
+Bytt plass|Swap place
+Bytt plass på|Swap place of
+Bytt med|Swap with
+Flytt til|Move to
+Alle plassene er tatt. Du får en egen rad.|All places are taken. You get your own row.
+Bare gruppelederen kan slette oppgaver du har fått.|Only the group leader can delete tasks you were given.
+Gi tilbake til|Give back to
+id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;ferdig;frist|id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;ferdig;frist
+id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;frist|id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;frist
+- gjøremål er stegene i oppgaven, skilt med ¦. [x] foran betyr at steget er gjort.|- gjøremål holds the steps of the task, separated by ¦. [x] in front means the step is done.
+- gjøremål er 2 til 6 korte og konkrete steg i oppgaven, i den rekkefølgen de gjøres, skilt med ¦. De krysses av underveis, så hvert steg skal være lett å se om er gjort.|- gjøremål holds 2 to 6 short, concrete steps of the task, in the order they are done, separated by ¦. They are ticked off along the way, so it must be easy to tell whether each step is done.
+Dobbelttrykk på det du holder på med når hele oppgaven er ferdig. Dobbelttrykk igjen for å angre.|Double-click what you are working on when the whole task is done. Double-click again to undo.
+Legg gjøremål i en oppgave, så deles blokken inn og fylles med grønt etter hvert som du krysser av.|Add to-dos to a task, and its block is divided and fills with green as you tick them off.
+Forklar avvikene|Explain the deviations
+Figurer|Figures
+Tabeller|Tables
+Sammenlign med programmet|Compare with the software
+Regn for hånd|Calculate by hand
+Kontroll mot standarden|Check against the standard
+Knuteplater|Gusset plates
+Bolter|Bolts
+Sveiser|Welds
+Detaljer|Details
+Målsetting|Dimensions
+Snitt|Sections
+Oppriss|Elevation
+Nytt gjøremål|New to-do
+Gjøremål, ett per linje|To-dos, one per line
+, samme dag som fristen|, the same day as the deadline
+, men fristen er|, but the deadline is
+Navn på oppgaven|Task name
+Fristen er datoen arbeidet må være ferdig før.|The deadline is the date the work must be finished before.
+Dobbelttrykk på en ledig dag, skriv navnet og trykk Enter for å lage en oppgave der. Hold inne og dra for å merke flere dager.|Double-tap a free day, type the name and press Enter to create a task there. Press, hold and drag to select several days.
+Dobbelttrykk på en ledig dag, skriv navnet og trykk Enter for å lage en oppgave der. Dra over flere ledige dager først for å bestemme varigheten.|Double-click a free day, type the name and press Enter to create a task there. Drag across several free days first to set the duration.
+Dra i datolinjen for å bla. Dobbelttrykk på den for å komme tilbake til i dag.|Drag the date band to browse. Double-click it to return to today.
+Du kan bare slette oppgaver du har laget selv.|You can only delete tasks you created yourself.
+» kan ikke slettes, fordi andre venter på den:|» cannot be deleted, because others are waiting for it:
+» kan ikke slettes ennå. Åpne oppgaven som venter på den, og fjern avhengigheten først:|» cannot be deleted yet. Open the task that waits for it, and remove the dependency first:
+Trykk på en blokk og så Delete for å slette den. Det går ikke hvis noe venter på den.|Click a block and then press Delete to delete it. That is not possible if something is waiting for it.
+Uten oppgave|Not in a task
+Fjern de avkryssede|Remove ticked items
+Gjøremål du legger inn i en oppgave, vises også her.|To-dos you add to a task also appear here.
+Ferdige oppgaver (|Finished tasks (
+Eksamen|Exam
+Repetisjon|Revision
+Eksamen må være minst to dager fram.|The exam must be at least two days away.
+Velg eksamensdato.|Choose the exam date.
+Lim inn temaene først, ett per linje.|Paste the topics first, one per line.
+Sammen med|Together with
+Bidragsoversikt per|Contributions as of
+Kopier status|Copy status
+Ingenting er i gang.|Nothing is in progress.
+Bidragsoversikt|Contributions
+Status|Status
+Fordel på nytt|Rebalance
+Arbeid igjen|Work left
+Står fast|Stuck
+Venter på andre|Waiting for others
+Pågår|In progress
+Ferdig siste uke|Finished in the last week
+Klar for innlevering|Ready to hand in
+Alle i gruppa har lest gjennom|Everyone in the group has read it
+Sideantall og format er riktig|Page count and format are right
+Kildene er med og stemmer|Sources are included and correct
+Navn og studentnummer står på|Name and student number are on it
+Riktig fil er lastet opp|The right file is uploaded
+oppgaver er lagt til, én for hver uke.|tasks added, one for each week.
+Tåler ingen forsinkelse|No room for delay
+Kan bli|Can slip
+forsinket uten at slutten flyttes.|without moving the end date.
+Tåler ingen forsinkelse.|No room for delay.
+oppgaver er flyttet. Se over og lagre.|tasks moved. Review and save.
+Én oppgave er flyttet. Se over og lagre.|One task moved. Review and save.
+Arbeidet er allerede fordelt så jevnt som mulig.|The work is already as balanced as it can be.
+Forkast|Discard
+Flytt, endre eller slett, og se hva som skjer med sluttdatoen.|Move, edit or delete, and see what happens to the end date.
+ting går ikke opp.|conflicts.
+Dette er et forsøk. Bare du ser det.|This is a trial. Only you can see it.
+enn nå.|than now.
+tidligere|earlier
+senere|later
+Sluttdatoen er den samme.|The end date stays the same.
+Lagt til i lista di.|Added to your list.
+Koblet til.|Connected.
+Lim inn lenken først.|Paste the link first.
+Ingen kommende avtaler|No upcoming events
+Fristen for «|The deadline for «
+Flyttet til i morgen.|Moved to tomorrow.
+Høyst|At most
+Fristen er skjult.|Deadline hidden.
+frister er lagt til.|deadlines added.
+Fristen er lagt til.|Deadline added.
+gjøremål er lagt til.|to-dos added.
+Lagt til med frist|Added with deadline
+Gjøremålet er fjernet.|To-do removed.
+Krysset av.|Done.
+Krysset av. Neste er|Done. Next is
+Flyttet til|Moved to
+Blokkene ligger der appen foreslår.|The blocks are back where the app suggests.
+ganger tiden du planlegger. Det er regnet med.|times the time you plan. This is taken into account.
+Du bruker gjerne|You tend to use
+timer, og du får høyst|hours, and you get at most
+En dag i planen regnes som|One day in the plan counts as
+Opptatt|Busy
+Uka er over.|The week is over.
+Koble til timeplanen eller Canvas|Connect your timetable or Canvas
+, så regner appen ut hva du rekker.|, and the app works out what you have time for.
+Legg til alle|Add all
+Skjul|Hide
+Fra kalenderen|From your calendar
+ble ikke gjort i tide.|not done in time.
+Flytt til i morgen|Move to tomorrow
+gjøremål|to-dos
+Ett gjøremål|One to-do
+Fordel på nytt i|Rebalance
+Øk til 8 timer om dagen|Raise to 8 hours a day
+får ikke plass i tiden du har ledig.|will not fit in the time you have.
+Du mangler rundt|You are short about
+Senere (|Later (
+» kan passe nå.|» may fit now.
+minutter før neste avtale. «|minutes until your next event. «
+Du har|You have
+Planlegg|Plan
+står fast|stuck
+Lenken gir ikke en kalender. Kopier iCal-lenken, ikke adressen til nettsiden.|The link is not a calendar. Copy the iCal link, not the page address.
+Kalenderen er for stor.|The calendar is too large.
+Lenken virker ikke lenger. Hent en ny der du fant den.|The link no longer works. Get a new one where you found it.
+Kalenderen svarte ikke. Prøv igjen senere.|The calendar did not respond. Try again later.
+Du kan koble til fem kalendere.|You can connect five calendars.
+Dette er ikke en kalenderlenke. Den skal begynne med https:// eller webcal://.|This is not a calendar link. It should start with https:// or webcal://.
+Gjenta hver uke|Repeat weekly
+Jeg står fast|I am stuck
+Kommet videre|Unstuck
+Står fast.|Stuck.
+Overleaf|Overleaf
+Google Disk|Google Drive
+Google-dokument|Google Docs
+Google-regneark|Google Sheets
+Google-presentasjon|Google Slides
+Labrapport fredag|Lab report Friday
+Visning|View
+Tidslinje|Timeline
+Ukeplan|Week plan
+Tilbakestill|Reset
+Forrige|Previous
+Neste|Next
+Hva om|What if
+Forsøk|Trial
+Lese til eksamen|Study for an exam
+Fag|Course
+Lag leseplan|Make a study plan
+Timeplan og frister|Timetable and deadlines
+Lim inn kalenderlenken én gang. I Canvas finner du den under Kalender, «Kalenderstrøm». Bare tidspunktene for avtaler lagres, ikke hva de gjelder.|Paste the calendar link once. In Canvas you find it under Calendar, «Calendar feed». Only the times of events are stored, not what they are about.
+Kalenderlenke|Calendar link
+Koble til|Connect
+Timer om dagen, høyst|Hours a day, at most
+Bruk som mal for et nytt prosjekt|Use as a template for a new project
+Sjekkliste for innlevering|Hand-in checklist
+time|hour
+timer|hours
+frist|deadline
+, passert|, passed
+i dag|today
+i morgen|tomorrow
+hver uke|weekly
+annenhver uke|every other week
+avtaler|events
+avtaler og|events and
+frister|deadlines
+frister.|deadlines.
+frister i uke|deadlines in week
+timer om dagen.|hours a day.
+timer om dagen|hours a day
+ledig|free
+planlagt arbeid i de ferdige.|planned work in the finished ones.
+oppgaver ferdig,|tasks finished,
+En endring du gjorde uten nett, ble ikke lagret.|A change you made offline was not saved.

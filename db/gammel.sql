@@ -1,0 +1,38 @@
+create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint);
+create role service_role; create role anon; create role authenticated; create schema extensions; create extension pgcrypto schema extensions; create schema realtime;
+create function realtime.send(jsonb,text,text,boolean) returns void language sql as 'select';
+create schema gp;
+create table gp.attempts(kind text not null, who text not null, at timestamptz not null default now());
+create table gp.users(id uuid primary key default gen_random_uuid(), name text not null, token_hash bytea not null unique, created timestamptz not null default now(), username text not null);
+create unique index users_username_key on gp.users (lower(username));
+create table gp.plans(id uuid primary key default gen_random_uuid(), code text not null unique check (code ~ '^[A-Z]{5}$'), title text not null, start date not null, "end" date, owner uuid references gp.users on delete set null, channel uuid not null default gen_random_uuid(), rev bigint not null default 1, made timestamptz not null default now(), pass_hash text);
+create table gp.members(plan uuid not null references gp.plans on delete cascade, usr uuid not null references gp.users on delete cascade, person text, joined timestamptz not null default now(), primary key(plan,usr));
+create table gp.people(plan uuid not null references gp.plans on delete cascade, id text not null, name text not null, pos float8 not null, primary key(plan,id));
+create table gp.tasks(plan uuid not null references gp.plans on delete cascade, id text not null, data jsonb not null, primary key(plan,id));
+CREATE FUNCTION gp.ip() RETURNS text LANGUAGE sql STABLE SET search_path TO '' AS $$ select md5(coalesce(h->>'cf-connecting-ip', split_part(h->>'x-forwarded-for', ',', 1), 'ukjent')) from (select coalesce(nullif(current_setting('request.headers', true), ''), '{}')::json as h) x $$;
+CREATE FUNCTION gp.count_attempts(k text, w text, span interval) RETURNS bigint LANGUAGE sql STABLE SET search_path TO '' AS $$ select count(*) from gp.attempts where kind = k and who = w and at > now() - span $$;
+CREATE FUNCTION gp.auth(token text) RETURNS gp.users LANGUAGE plpgsql STABLE SET search_path TO '' AS $$ declare u gp.users; begin select * into u from gp.users where token_hash = extensions.digest(coalesce(token, ''), 'sha256'); if u.id is null then raise exception 'ingen_bruker'; end if; return u; end $$;
+CREATE FUNCTION gp.plan(token text, kode text) RETURNS gp.plans LANGUAGE plpgsql STABLE SET search_path TO '' AS $$ declare u gp.users := gp.auth(token); p gp.plans; begin select x.* into p from gp.plans x join gp.members m on m.plan = x.id and m.usr = u.id where x.code = upper(kode); if p.id is null then raise exception 'ingen_tilgang'; end if; return p; end $$;
+CREATE FUNCTION gp.navn(n text, maks integer) RETURNS text LANGUAGE plpgsql IMMUTABLE SET search_path TO '' AS $$ declare r text := left(btrim(regexp_replace(coalesce(n, ''), '\s+', ' ', 'g')), maks); begin if r = '' then raise exception 'mangler_navn'; end if; return r; end $$;
+CREATE FUNCTION gp.meld(p gp.plans) RETURNS void LANGUAGE plpgsql SET search_path TO '' AS $$ begin perform realtime.send(jsonb_build_object('rev', p.rev), 'endret', 'gp-' || p.channel, false); exception when others then null; end $$;
+CREATE FUNCTION gp.finn_person(p uuid, navn text) RETURNS text LANGUAGE sql STABLE SET search_path TO '' AS $$ select case when count(*) = 1 then min(id) end from gp.people where plan = p and lower(btrim(name)) = lower(btrim(navn)) $$;
+CREATE FUNCTION gp.passord(p text) RETURNS text LANGUAGE plpgsql SET search_path TO '' AS $$ begin if length(btrim(coalesce(p, ''))) < 6 or length(p) > 60 then raise exception 'svakt_passord'; end if; return extensions.crypt(btrim(p), extensions.gen_salt('bf', 9)); end $$;
+CREATE FUNCTION gp.oppgave(d jsonb) RETURNS jsonb LANGUAGE plpgsql IMMUTABLE SET search_path TO '' AS $$ declare n int := (d->>'days')::int; begin
+  if n is null or n < 1 or n > 200 or coalesce(d->>'who', '') = '' then raise exception 'ugyldig_oppgave'; end if;
+  if jsonb_typeof(coalesce(d->'deps', '[]')) <> 'array' or jsonb_array_length(coalesce(d->'deps', '[]')) > 100 then raise exception 'ugyldig_oppgave'; end if;
+  return jsonb_build_object('title', gp.navn(d->>'title', 60), 'days', n, 'who', left(d->>'who', 40), 'home', left(coalesce(d->>'home', d->>'who'), 40), 'pos', coalesce((d->>'pos')::float8, 1), 'done', coalesce((d->>'done')::boolean, false), 'desc', left(coalesce(d->>'desc', ''), 2000), 'deps', coalesce((select jsonb_agg(left(x, 40)) from jsonb_array_elements_text(coalesce(d->'deps', '[]')) x), '[]'::jsonb)); end $$;
+CREATE FUNCTION gp.gp_nytt_prosjekt(token text, prosjekt jsonb, personer jsonb, oppgaver jsonb) RETURNS jsonb LANGUAGE sql AS 'select null::jsonb';
+create function public.gp_ny_bruker(brukernavn text, navn text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_bli_med(token text, kode text, passord text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_bytt_navn(token text, navn text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_forlat(token text, kode text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_hent(token text, kode text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_hjem(token text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_lagre(token text, kode text, endringer jsonb) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_nytt_prosjekt(token text, prosjekt jsonb, personer jsonb, oppgaver jsonb, passord text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_sett_passord(token text, kode text, passord text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_slett_bruker(token text) returns jsonb language sql as 'select null::jsonb';
+create function public.gp_slett_prosjekt(token text, kode text) returns jsonb language sql as 'select null::jsonb';
+CREATE FUNCTION public.gp_jeg_er(token text, kode text, person text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$ declare u gp.users := gp.auth(token); p gp.plans := gp.plan(token, kode); begin
+  if not exists (select 1 from gp.people x where x.plan = p.id and x.id = gp_jeg_er.person) then raise exception 'person_finnes_ikke'; end if;
+  update gp.members m set person = gp_jeg_er.person where m.plan = p.id and m.usr = u.id; return '{"ok":true}'; end $$;

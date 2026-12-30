@@ -1,0 +1,17 @@
+#prosjekt;Labrapport om bjelkebøyning
+#start;2027-01-11
+#frist;2027-02-05
+id;oppgave;person;dager;avhengig_av;beskrivelse
+1;Teori og formler;Person 1;4;;Utled nedbøyning for fritt opplagt bjelke
+2;Forsøksplan;Person 2;4;;Velg laster, målepunkter og antall gjentak
+3;Mal for rapport;Person 3;4;;Sett opp kapitler, figurstil og kildeliste
+4;Forventet resultat;Person 1;4;1;Regn ut nedbøyning for hvert lasttrinn
+5;Gjennomføre forsøk;Person 2;4;2;Mål og loggfør alle lasttrinn
+6;Teorikapittel;Person 3;4;1;Skriv teorien ut fra utledningen
+7;Usikkerhet;Person 1;4;2;Anslå måleusikkerhet og feilkilder
+8;Databehandling;Person 2;4;5;Plott målt mot beregnet nedbøyning
+9;Metodekapittel;Person 3;4;2|5;Beskriv oppsett og gjennomføring
+10;Kontroll av data;Person 1;3;8;Kontroller plott og enheter for Person 2
+11;Diskusjon;Person 2;3;4|7|8;Forklar avvik mellom teori og måling
+12;Sammenstilling;Person 3;3;9;Sett sammen kapitlene
+13;Gjennomlesning;Person 1;2;11|12;Les hele rapporten og rett feil

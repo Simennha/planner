@@ -1,0 +1,24 @@
+# --- hamburgermeny og profil
+IK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 7h16M4 12h16M4 17h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg>'
+R('<div><div id="kode" hidden></div><div id="who"></div></div></header>','<div><div id="kode" hidden></div><div id="who"></div></div><div id="meny-b" hidden><button type="button" class="b" id="meny-k" aria-label="Meny" aria-expanded="false" aria-controls="meny">'+IK+'</button><nav id="meny" aria-label="Meny" hidden><button type="button" data-n="">Alle prosjekter</button><button type="button" data-n="nytt">Nytt prosjekt</button><button type="button" data-n="avtal">Avtal møte</button><button type="button" data-n="profil">Profil</button></nav></div></header>')
+R('.back{display:inline-flex','header{position:relative}#meny-b{position:absolute;top:22px;right:max(16px,min(40px,4vw));z-index:20}#meny-k{display:grid;place-items:center;width:48px;min-height:48px;padding:0}#meny-k .m2,#meny-k[aria-expanded=true] .m1{display:none}#meny-k[aria-expanded=true] .m2{display:inline}#meny{position:absolute;right:0;top:56px;width:230px;padding:6px;border:2px solid var(--ink);border-radius:var(--r);background:var(--bg)}#meny button{display:block;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:7px;background:none;color:var(--ink);font-weight:600;text-align:left;cursor:pointer}#meny button:hover{background:var(--band)}#meny button[aria-current]{background:var(--ink);color:var(--bg)}header.med>div:first-child{padding-right:64px}@media(min-width:700px){header.med{padding-right:calc(max(16px,min(40px,4vw)) + 72px)!important}header.med>div:first-child{padding-right:0}}.back{display:inline-flex')
+i0=s.index('<section id="deg"'); i1=s.index('</section>',i0)
+s=s[:i0]+'''<section id="deg" class="band" hidden><div style="max-width:520px">
+<div class="prow" style="border-top:0;padding-top:0"><label for="u-n" style="margin-top:0">Navn</label><div class="lenke"><input id="u-n" maxlength="30" autocomplete="given-name"><button type="button" class="b" id="u-ok">Lagre</button></div><p class="small" style="margin-top:4px">Vises i alle prosjektene dine.</p></div>
+<div class="prow"><label for="u-u" style="margin-top:0">E-post</label><div class="lenke"><input id="u-u" type="email" maxlength="200" autocomplete="email" autocapitalize="none" spellcheck="false"><button type="button" class="b" id="u-eb">Bytt</button></div></div>
+<div class="prow"><label for="u-p" style="margin-top:0">Nytt passord</label><div class="lenke"><input id="u-p" type="password" maxlength="72" autocomplete="new-password"><button type="button" class="b" id="u-pb">Bytt</button></div><p class="small" style="margin-top:4px">Minst 8 tegn. Du blir logget ut på andre enheter.</p></div>
+<p role="status" id="u-s" style="min-height:24px;font-weight:600"></p>
+<div class="prow"><button type="button" class="b p" id="u-ut">Logg ut</button></div>
+<div class="prow"><button type="button" class="b" id="u-x">Slett brukeren</button><p class="small" style="margin-top:6px">Da slettes også prosjekter der ingen andre har bruker.</p></div></div>'''+s[i1:]
+R("$('who').hidden = false; html('who', '<button type=\"button\" data-w=\"deg\">Brukeren din</button>'); ","")
+R("if (w === 'deg') { location.hash = 'bruker'; return; } ","")
+R("under ? 'Brukeren din' :","under ? 'Profil' :"); R("bytte den under «Brukeren din».'","bytte den under Profil i menyen.'")
+R("u2 === 'deg' ? '#bruker' :","u2 === 'deg' ? '#profil' :"); R("h === 'bruker' ||","h === 'profil' ||"); R("bruker: 'deg'","profil: 'deg'")
+R("  const gjest = !!user?.gjest, hj =","  { const v = !!user && !user.gjest && side !== 'inn' && side !== 'gjest'; $('meny-b').hidden = !v; document.querySelector('header').classList.toggle('med', v); for (const b of $('meny').children) { const nu = side === 'hjem' && b.dataset.n === ({ new: 'nytt', avt: 'avtal', deg: 'profil' }[under] || ''); nu ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); } }\n  const gjest = !!user?.gjest, hj =")
+R("$('ny-p').onclick","""const meny = (x) => { $('meny').hidden = !x; $('meny-k').setAttribute('aria-expanded', x); };
+$('meny-k').onclick = () => meny($('meny').hidden);
+$('meny').onclick = (e) => { const n = e.target.dataset.n; if (n === undefined) return; meny(false); note(''); if (n === 'avtal') forslag('af'); if (!n) goHome(); else if (location.hash === '#' + n) scrollTo({ top: 0 }); else location.hash = n; scrollTo({ top: 0 }); };
+addEventListener('pointerdown', (e) => { if (!$('meny').hidden && !e.target.closest('#meny-b')) meny(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('meny').hidden) { meny(false); $('meny-k').focus(); } });
+addEventListener('focusin', (e) => { if (!$('meny').hidden && !e.target.closest('#meny-b')) meny(false); });
+$('ny-p').onclick""")

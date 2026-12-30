@@ -1,1 +1,39 @@
-# planner
+# Gruppeplan
+
+Planlegger for gruppeoppgaver og egne prosjekter i ingeniørfag: [gruppeplan.vercel.app](https://gruppeplan.vercel.app).
+
+Oppgavene ligger som blokker på en tidslinje. Planen regnes ut på nytt når noe blir forsinket, og startsiden viser hva som gjelder i dag på tvers av prosjektene.
+
+Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen, vedleggene og serverfunksjonene ligger i Supabase.
+
+## Mapper
+
+| Mappe | Innhold |
+| --- | --- |
+| `app/index.html` | Grunnlaget nettsiden bygges fra |
+| `web/del*.py`, `web/idag.js` | Endringene som legges oppå, i rekkefølge |
+| `web/bygg.py` | Slår sammen alt til `web/index.html` og `web/app.js` |
+| `web/lag_en.mjs`, `web/en.txt` | Den engelske utgaven, `web/en/` |
+| `web/pc/`, `web/pc.js` | Den lille PC-appen på `/pc` |
+| `web/ut21/` | Byggeskript og innstillinger for Vercel |
+| `web/*.py` ellers | Tester i nettleser mot en lokal database |
+| `web/DESIGN.md` | Regler for utseende og oppførsel |
+| `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen |
+| `db/*.ts` | Serverfunksjonene `epost`, `fil`, `kalender` og `hent` |
+| `pc/` | PC-appen som artifact i Claude |
+| `verktoy/` | Bygging, opplasting og testkjøring |
+
+`index.html`, `app.js` og `en/` er bygget. Endre kilden, ikke dem.
+
+## Bygge og teste
+
+Skriptene bruker faste stier, `/home/claude/gp` og `/tmp`. Legg prosjektet der, eller bytt stiene.
+
+```sh
+sh verktoy/bygg.sh             # bygger norsk og engelsk
+cd web && sh kjor.sh hjem ny   # kjører to av testsettene
+```
+
+Testene trenger PostgreSQL, Python med Playwright og psycopg2, og Node 22. Den engelske byggingen trenger pakken `acorn` i `/tmp/x`.
+
+Nøkkelen som står i `app.js`, er den offentlige nøkkelen til Supabase. Tilgangen styres av databasefunksjonene.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gruppeplan</title>
+<meta name="claude:search" content="Skrivebordsapp for Gruppeplan. Viser tidslinjen og gjøremålene fra gruppeplan.vercel.app i ett vindu, etter innlogging. Man krysser av og legger til gjøremål her, og alt lagres på nettsiden. Stramt utseende med rette kanter og fargede blokker. Også kalt gjøremålsliste, planlegger eller Gantt-tidslinje.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#171a20);--flate:light-dark(#fff,#20242c);--ink:light-dark(#20242c,#e8eaee);--dus:light-dark(#4a4f5a,#b3b8c3);--lin:light-dark(#d9dbe0,#363b45);--str:light-dark(#20242c,#777d8a);--acc:light-dark(#28407a,#a9bdf0);--uke:light-dark(#eceef1,#1d2129);--hov:light-dark(#eeeff1,#262b34);--err:light-dark(#a82a21,#ff9d93);--done:light-dark(#c6cad2,#4b515d);--done-t:light-dark(#3a3f49,#d5d9e1);--gang:light-dark(#cfe5d8,#2c4537);--gang-t:light-dark(#16402b,#dff0e6);--green:#2a7f55;--yellow:#f2c12e;--blue:#3d63b3;--red:light-dark(#c93a30,#cf4036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:22px;line-height:1.1}h2{font-size:16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b{min-height:40px;padding:0 14px;border:1px solid var(--str);background:var(--flate);font-weight:600}.b:hover{background:var(--hov)}.b.p{background:var(--ink);color:var(--bg)}.dus{color:var(--dus)}small{display:block;font-size:13px;color:var(--dus)}a{color:inherit;text-underline-offset:3px}.err,small.err{color:var(--err)}
+.ra{border:1px solid var(--str);background:var(--flate)}.ra>header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 12px}
+.sj{display:flex;align-items:stretch;border-top:1px solid var(--lin)}.sj label{flex:1;display:flex;align-items:center;gap:11px;min-height:46px;padding:7px 6px 7px 12px;cursor:pointer;overflow-wrap:anywhere}.sj label:hover{background:var(--hov)}.sj input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--green)}.sj button{flex:none;width:44px;border:0;background:none;color:var(--dus);font-size:18px}.sj button:hover{color:var(--err)}.sj.ok span{color:var(--dus);text-decoration:line-through}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.topp{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 20px}.topp div{flex:1}#av{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 20px 16px;padding:12px;border:1px solid var(--str);background:var(--flate)}#av p{flex:1 1 300px}
+#inn{width:min(380px,calc(100% - 40px));margin:4vh auto;display:grid}#inn h2{font-size:20px;margin-bottom:6px}#inn p{margin-bottom:14px}#inn label{display:block;border:1px solid var(--str);border-bottom:0;background:var(--flate);padding:7px 12px 0;font-size:13px;color:var(--dus)}#inn input{display:block;width:100%;height:34px;border:0;padding:0;background:none;font-size:16px;color:var(--ink);outline:0}#inn label:focus-within{outline:2px solid var(--acc);outline-offset:-1px}#inn .err{margin:10px 0 0;min-height:21px}
+</style>
+<header class="topp"><div><h1>Gruppeplan</h1><small id="st" role="status"></small></div><a href="https://gruppeplan.vercel.app/" target="_blank" rel="noopener">Åpne nettsiden</a><button class="b" id="ut" hidden>Logg ut</button></header>
+<div id="av" hidden><p id="av-t"></p><button class="b p" id="av-k" hidden></button></div>
+<form id="inn" hidden><h2>Logg inn</h2><p class="dus">Bruk den samme brukeren som på nettsiden. <span id="inn-c">Claude spør om appen får tilgang til PC-en. Tilgangen brukes bare til å hente og lagre planen din.</span></p><label>E-post<input id="e" type="email" autocomplete="username" required></label><label>Passord<input id="p" type="password" autocomplete="current-password" required></label><button class="b p">Logg inn</button><p class="err" id="inn-f" role="alert"></p></form>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 20px 24px}
+#ny{display:flex;border-top:1px solid var(--str)}#ny input{flex:1;height:44px;border:0;padding:0 12px;background:none}#ny input::placeholder{color:var(--dus)}#ny .b{border-width:0 0 0 1px;min-height:44px}
+#tb{overflow-x:auto;border-top:1px solid var(--lin)}#tl{position:relative;overflow:clip}.uk,.dg,.nr,.bl,.naa,.fr{position:absolute}.uk{top:0;bottom:0}.uk.o{background:var(--uke)}.uk b{position:absolute;left:8px;top:7px;font-size:13px;white-space:nowrap}.dg{top:27px;text-align:center;font-size:12px;color:var(--dus)}.dg.t{color:var(--acc);font-weight:700}
+.nr{left:0;right:0;display:flex;pointer-events:none;z-index:1}.nv{position:sticky;left:0;white-space:nowrap;font-size:13px;color:var(--dus);background:linear-gradient(var(--flate),var(--flate));padding:0 6px 0 0;z-index:1}.nv b{color:var(--ink)}.naa{width:2px;background:var(--acc)}.fr{width:2px;background:var(--red)}
+.bl{height:42px;border:0;padding:4px 8px;text-align:left;overflow:hidden;font-size:14px;line-height:1.2}.bl b,.bl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bl span{font-size:12px}.bl.on{outline:2px solid var(--ink);outline-offset:1px;z-index:2}.k-done{background:var(--done);color:var(--done-t)}.k-green{background:var(--gang);color:var(--gang-t)}.k-yellow{background:var(--yellow);color:#20242c}.k-blue{background:var(--blue);color:#fff}.k-red{background:var(--red);color:#fff}.bl i{position:absolute;left:0;bottom:0;height:4px;background:var(--green)}.k-blue i,.k-red i{background:#fff}
+</style>
+<main id="app"><section class="ra" aria-label="Tidslinje"><header><h2>Tidslinje</h2><button class="b" id="naa" style="min-height:32px">I dag</button></header><div id="tb"><div id="tl"></div></div></section>
+<section class="ra" aria-label="Gjøremål"><header><div><h2 id="gj-o">Gjøremål</h2><small id="gj-u" hidden></small></div><button class="b" id="alle" style="min-height:32px" hidden>Vis alle</button></header><div id="gj"></div><form id="ny"><input id="ny-t" maxlength="160" autocomplete="off" aria-label="Nytt gjøremål" placeholder="Labrapport fredag"><button class="b">Legg til</button></form></section>
+<style>
+#to{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:8px 8px 8px 16px;background:var(--ink);color:var(--bg);z-index:9}#to button{min-height:36px;padding:0 14px;border:1px solid currentColor;background:none;font-weight:600}
+</style>
+</main>
+<div id="to" role="status" hidden><span id="to-t"></span><button id="to-k">Angre</button></div>
+<script src="modell.js"></script>
+<script src="pc.js"></script></body></html>
