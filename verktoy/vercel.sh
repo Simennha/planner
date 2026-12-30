@@ -1,0 +1,6 @@
+#!/bin/sh
+# Kjøres av Vercel ved hver push: legger de bygde filene i public/
+set -e
+rm -rf public; mkdir -p public/en public/pc
+for f in index.html app.js en/index.html en/app.js manifest.webmanifest ikon-192.png ikon-512.png apple-touch-icon.png forside.png forside-en.png sw.js pc/index.html pc.js pc-modell.js pc.webmanifest; do cp "web/$f" "public/$f"; done
+for f in public/*.js public/en/*.js; do node --check "$f"; done

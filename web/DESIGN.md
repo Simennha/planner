@@ -62,3 +62,7 @@
 - Bare tidslinjen øverst og gjøremål under. Innlogging første gang. Et trykk på en blokk viser gjøremålene i oppgaven.
 - Artifactet henter data med curl (krever «full-access», gjelder bare egen Claude-organisasjon). Nettutgaven /pc henter direkte og kan installeres av alle.
 - modell.js lages av pc/bygg.py fra web/app.js og web/idag.js.
+
+# v22 (del48.py, db/kalender.ts)
+- Alle egne blokker kan dobbelttrykkes ferdige, også på startsiden. Rekkefølgen i raden er bare pos: en oppgave som blir ferdig før tiden, blir liggende der den er. De ferdige forrest ligger fast (ferdN).
+- Møteringen på startsiden ligger i raden til prosjektet, ikke i datolinjen.

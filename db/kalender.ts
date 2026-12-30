@@ -17,10 +17,10 @@ export const lag = (planer: O[], naa = new Date()) => {
     for (const who in p.personer) {
       const w = p.personer[who], B = new Set<number>(); for (const x of w.borte || []) for (let d = dag(x.fra), i = 0; d <= dag(x.til) && i < 400; i++, d = new Date(+d + DAG)) if (p.helg || d.getUTCDay() % 6) B.add(p.helg ? Math.round((+d - +a) / DAG) : indeks(a, d));
       const inn = (x: number) => { while (B.has(x)) x++; return x; }, fram = (x: number, n: number) => { while (n > 0) { if (!B.has(x)) n--; x++; } return x; };
-      const o = p.oppgaver.filter((t: O) => t.who === who).sort((x: O, y: O) => +!!y.done - +!!x.done || x.pos - y.pos || (x.id < y.id ? -1 : 1)); let x = w.fra ? Math.max(0, ix(w.fra)) : 0, px = x, forste = true;
+      const o = p.oppgaver.filter((t: O) => t.who === who).sort((x: O, y: O) => x.pos - y.pos || (x.id < y.id ? -1 : 1)); let x = w.fra ? Math.max(0, ix(w.fra)) : 0, px = x, forste = true;
       for (const t of o) {
         const et = (v: number) => { const s = inn(Math.max(v, t.fra ? Math.max(0, ix(t.fra)) : 0)); return { s, e: fram(s, t.days) }; }, P = et(px); let q = P;
-        if (!t.done) { if (forste) { q = et(Math.max(P.s, x)); if (idag >= 0 && q.s < idag) q.e = Math.max(q.e, idag + 1); } else q = et(Math.max(x, idag >= 0 && P.s < idag ? idag : 0)); forste = false; }
+        if (!t.done) { if (forste) { q = et(Math.max(P.s, x)); if (idag >= 0 && q.s < idag) q.e = Math.max(q.e, idag + 1); } else q = et(Math.max(x, idag >= 0 && P.s < idag ? idag : 0)); forste = false; } else if (!forste) q = et(x);
         px = P.e; x = q.e; if (t.done && t.gjort) x = Math.max(x, Math.min(ix(t.gjort) + 1, Math.max(idag, 0)));
         if (who !== p.meg && !(t.med || []).includes(p.meg)) continue;
         const id = p.kode + "-" + t.id; hend(id, ["DTSTART;VALUE=DATE:" + ymd(dato(a, q.s, p.helg)), "DTEND;VALUE=DATE:" + ymd(new Date(+dato(a, q.e - 1, p.helg) + DAG)), "SUMMARY:" + esc((t.done ? "Ferdig: " : "") + t.title), "DESCRIPTION:" + esc(p.tittel + (t.desc ? "\n" + t.desc : "")), "TRANSP:TRANSPARENT", url]);

@@ -25,7 +25,7 @@ const model = (S = D) => {
   const p = S.plan, helg = !!p.helg, idx = (d) => dagnr(start, d, helg), start = u.iso(p.start), today = new Date(), td = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const people = col(MC(), S).sort((a, b) => a.pos - b.pos || (a.id < b.id ? -1 : 1)), T = {}, order = {};
   for (const t of col(TC(), S)) T[t.id] = t;
-  for (const w of people) order[w.id] = Object.values(T).filter((t) => t.who === w.id).sort((a, b) => !!b.done - !!a.done || a.pos - b.pos || (a.id < b.id ? -1 : 1)).map((t) => t.id);
+  for (const w of people) order[w.id] = Object.values(T).filter((t) => t.who === w.id).sort((a, b) => a.pos - b.pos || (a.id < b.id ? -1 : 1)).map((t) => t.id);
   const base = order, use = (S === D && over) || order, L = {}, off = {}, now = idx(td), f = p.end ? u.iso(p.end) : null, borte = {}, tidl = {};
   for (const w of people) { off[w.id] = w.fra ? Math.max(0, idx(u.iso(w.fra))) : 0; const B = borte[w.id] = new Map(); for (const x of w.borte || []) { let d = u.iso(x.fra); const til = u.iso(x.til); for (let i = 0; d && til && d <= til && i < 400; i++) { if (helg || d.getDay() % 6) B.set(idx(d), x.t || 'Borte'); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); } } }
   for (const id in T) tidl[id] = T[id].fra && !(S === D && utenFra === id) ? Math.max(0, idx(u.iso(T[id].fra))) : 0;
@@ -34,7 +34,7 @@ const model = (S = D) => {
   const et = (w, id, x) => { const a = inn(w, Math.max(x, tidl[id])); return { s: a, e: fram(w, a, T[id].days) }; };
   // Planen (ps, pe) er slik den ble lagt. Prognosen (s, e) flytter det som er forsinket: ingenting ugjort kan bli ferdig før i dag
   const legg = (w, ids) => { let x = off[w] || 0, px = x, forste = true; const ut = {}; for (const id of ids) { const t = T[id]; if (!t?.days) continue; const P = et(w, id, px); let q = { ...P }, ne = P.e;
-    if (!t.done) { if (forste) { q = et(w, id, Math.max(P.s, x)); if (now >= 0 && q.s < now) { ne = q.e; q.e = Math.max(q.e, now + 1); } else ne = q.e; } else { q = et(w, id, Math.max(x, now >= 0 && P.s < now ? now : 0)); ne = q.e; } forste = false; }
+    if (!t.done) { if (forste) { q = et(w, id, Math.max(P.s, x)); if (now >= 0 && q.s < now) { ne = q.e; q.e = Math.max(q.e, now + 1); } else ne = q.e; } else { q = et(w, id, Math.max(x, now >= 0 && P.s < now ? now : 0)); ne = q.e; } forste = false; } else if (!forste) { q = et(w, id, x); ne = q.e; }
     ut[id] = { ...q, ne, ps: P.s, pe: P.e }; px = P.e; x = q.e; if (t.done && t.gjort) x = Math.max(x, Math.min(idx(u.iso(t.gjort)) + 1, Math.max(now, 0))); } return ut; };
   people.forEach((w, k) => { const q = legg(w.id, use[w.id] || []); for (const id in q) L[id] = { who: w.id, k, ...q[id] }; });
   const first = {}; for (const w of people) first[w.id] = (use[w.id] || []).find((id) => T[id] && !T[id].done);

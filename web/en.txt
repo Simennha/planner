@@ -733,7 +733,7 @@ id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;ferdig;frist|id;oppga
 id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;frist|id;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål;frist
 - gjøremål er stegene i oppgaven, skilt med ¦. [x] foran betyr at steget er gjort.|- gjøremål holds the steps of the task, separated by ¦. [x] in front means the step is done.
 - gjøremål er 2 til 6 korte og konkrete steg i oppgaven, i den rekkefølgen de gjøres, skilt med ¦. De krysses av underveis, så hvert steg skal være lett å se om er gjort.|- gjøremål holds 2 to 6 short, concrete steps of the task, in the order they are done, separated by ¦. They are ticked off along the way, so it must be easy to tell whether each step is done.
-Dobbelttrykk på det du holder på med når hele oppgaven er ferdig. Dobbelttrykk igjen for å angre.|Double-click what you are working on when the whole task is done. Double-click again to undo.
+Dobbelttrykk på en av dine oppgaver når den er ferdig. Dobbelttrykk igjen for å angre.|Double-click one of your tasks when it is done. Double-click again to undo.
 Legg gjøremål i en oppgave, så deles blokken inn og fylles med grønt etter hvert som du krysser av.|Add to-dos to a task, and its block is divided and fills with green as you tick them off.
 Forklar avvikene|Explain the deviations
 Figurer|Figures
