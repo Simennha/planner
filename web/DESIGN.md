@@ -72,3 +72,6 @@
 - Møtesirkelen ligger i nedre høyre hjørne av dagen, litt utenfor blokken. Flere møter samme dag vises som to eller tre lag.
 - Startsiden har ingen prosjektbokser: navnet på tidslinjen åpner prosjektet. Ferdige prosjekter står som lenker under.
 - Ctrl + Z virker også på startsiden, og et tomt svar fra databasen regnes ikke som nettbrudd.
+
+# v25 (del52.py)
+- Startsiden har én angreliste (hjH) for flytting, avkryssing og endringer i panelet. Den tømmes ikke når panelet lukkes. Ctrl + Z overlates til nettleseren bare når det står ulagret tekst i feltet.
