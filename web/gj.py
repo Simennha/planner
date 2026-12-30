@@ -27,7 +27,7 @@ def serve(r):
     u=r.request.url.split('#')[0]; f={url:('index.html','text/html'),url+'personvern.html':('personvern.html','text/html'),url+'vilkar.html':('vilkar.html','text/html'),url+'app.js':('app.js','text/javascript')}.get(u)
     if f: r.fulfill(body=open(f[0]).read(),content_type=f[1]+'; charset=utf-8')
     elif '/rpc/' in u:
-        st,j=rpc(u.split('/rpc/')[1],json.loads(r.request.post_data)); r.fulfill(status=st,body=json.dumps(j),content_type='application/json')
+        st,j=rpc(u.split('/rpc/')[1],json.loads(r.request.post_data)); r.fulfill(**(dict(status=204,body="") if st==200 and j is None else dict(status=st,body=json.dumps(j),content_type="application/json")))
     elif '/functions/v1/epost' in u: st,b=fn(r.request.method,r.request.post_data); r.fulfill(status=st,body=b.decode(),content_type='application/json')
     elif 'fonts.googleapis' in u: r.fulfill(body="@font-face{font-family:'Libre Franklin';font-weight:100 900;src:url(https://fonts.gstatic.com/lf.woff2)}",content_type='text/css')
     elif 'gstatic' in u: r.fulfill(body=open('/tmp/lf/package/files/libre-franklin-latin-wght-normal.woff2','rb').read(),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
@@ -89,6 +89,6 @@ with sync_playwright() as pw:
     p.click('#hjem'); hjem(p); w(p,600); ok('delt på forsiden',p.locator('#alt-c .in').count()>=2,p.locator('#alt-c .in').count()); ta(p,'pc5')
     p.evaluate("location.hash='#nytt'"); w(p); p.click('[data-o="prompt"]'); p.click('#q-c'); w(p,400); c2=p.evaluate('navigator.clipboard.readText()'); ok('malen har gjøremål','beskrivelse;gjøremål;frist' in c2 and 'Egenlast|Nyttelast|Snølast;' in c2 and '- gjøremål er 2 til 6' in c2,c2[:900])
     mal=c2.split('Regler:')[0].split('malen:')[1].strip(); w(p,100); r=p.evaluate("1"); fil(p,mal); w(p,400); ok('malen kan importeres',not p.inner_text('#i-e').strip(),p.inner_text('#i-e'))
-    m=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='Europe/Oslo',storage_state=p.context.storage_state()); m.route('**/*',serve); q=m.new_page(); q.on('pageerror',lambda e:errs.append(str(e))); q.goto(url); hjem(q); w(q,600); ta(q,'m5',True); q.locator('.pl button').first.click(); q.wait_for_selector('#uker .ub'); ta(q,'m1'); q.locator('.naa-g input').first.tap(); w(q,700); T(q,'Laster').first.tap(); w(q,900); ta(q,'m2',True); ok('ikke bredere enn skjermen',bred(q))
+    m=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='Europe/Oslo',storage_state=p.context.storage_state()); m.route('**/*',serve); q=m.new_page(); q.on('pageerror',lambda e:errs.append(str(e))); q.goto(url); hjem(q); w(q,600); ta(q,'m5',True); q.locator('#alt .pn:visible').first.click(); q.wait_for_selector('#uker .ub'); ta(q,'m1'); q.locator('.naa-g input').first.tap(); w(q,700); T(q,'Laster').first.tap(); w(q,900); ta(q,'m2',True); ok('ikke bredere enn skjermen',bred(q))
     e=ny(url+'#eksempel'); ta(e,'eks'); e.evaluate("document.documentElement.dataset.m='dark'"); ta(e,'eks-mork'); print(f'{n[0]} sjekker. FEIL:',errs)
 node.kill()

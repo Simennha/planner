@@ -27,7 +27,7 @@ def serve(r):
     u=r.request.url.split('#')[0]; f={url:('index.html','text/html'),url+'personvern.html':('personvern.html','text/html'),url+'vilkar.html':('vilkar.html','text/html'),url+'app.js':('app.js','text/javascript')}.get(u)
     if f: r.fulfill(body=open(f[0]).read(),content_type=f[1]+'; charset=utf-8')
     elif '/rpc/' in u:
-        st,j=rpc(u.split('/rpc/')[1],json.loads(r.request.post_data)); r.fulfill(status=st,body=json.dumps(j),content_type='application/json')
+        st,j=rpc(u.split('/rpc/')[1],json.loads(r.request.post_data)); r.fulfill(**(dict(status=204,body="") if st==200 and j is None else dict(status=st,body=json.dumps(j),content_type="application/json")))
     elif '/functions/v1/epost' in u: st,b=fn(r.request.method,r.request.post_data); r.fulfill(status=st,body=b.decode(),content_type='application/json')
     elif 'fonts.googleapis' in u: r.fulfill(body="@font-face{font-family:'Libre Franklin';font-weight:100 900;src:url(https://fonts.gstatic.com/lf.woff2)}",content_type='text/css')
     elif 'gstatic' in u: r.fulfill(body=open('/tmp/lf/package/files/libre-franklin-latin-wght-normal.woff2','rb').read(),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     T('Regne').click(position={'x':20,'y':30}); w(p,600); p.click('#a-del'); w(p,900); ok('hjem: knappen lagres også','Regne' not in db_(),db_()); p.click('#angre'); w(p,900)
     T('Laster').click(position={'x':20,'y':30}); w(p,900); p.keyboard.press('Delete'); w(p,700); ok('hjem: andre venter på den','Laster' in db_() and 'andre venter' in p.inner_text('#note') and 'Annet' in p.inner_text('#note'),p.inner_text('#note')); ta(p,'1')
     # prosjektsiden
-    p.click('.pl button:has-text("Bru")'); p.wait_for_selector('#fane:not([hidden]) button'); w(p,900); B=lambda n:p.locator(f'#bls .bl:has-text("{n}")')
+    p.click('#alt .pn:has-text("Bru")'); p.wait_for_selector('#fane:not([hidden]) button'); w(p,900); B=lambda n:p.locator(f'#bls .bl:has-text("{n}")')
     B('Rapport').click(position={'x':20,'y':30}); p.keyboard.press('Delete'); w(p,900); ok('slett rett etter trykk','Rapport' not in db_() and B('Rapport').count()==0 and p.is_hidden('#ark'),db_()); p.keyboard.press('Control+z'); w(p,900); ok('Ctrl+Z','Rapport' in db_() and B('Rapport').count()==1)
     B('Rapport').click(position={'x':20,'y':30}); w(p,600); p.click('#e-title'); p.keyboard.press('End'); p.keyboard.press('Backspace'); w(p,300); ok('sletter ikke mens man skriver',p.input_value('#e-title')=='Rappor' and 'Rapport' in db_()); p.fill('#e-title','Rapport'); p.click('#ark-x'); w(p,400)
     B('Stavkrefter').click(position={'x':20,'y':30}); w(p,600); p.keyboard.press('Delete'); w(p,500); ok('prosjekt: egen venter','Stavkrefter' in db_() and '«Rapport»' in p.inner_text('#note'),p.inner_text('#note')); p.click('#ark-x'); w(p,300)

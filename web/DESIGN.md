@@ -66,3 +66,9 @@
 # v22 (del48.py, db/kalender.ts)
 - Alle egne blokker kan dobbelttrykkes ferdige, også på startsiden. Rekkefølgen i raden er bare pos: en oppgave som blir ferdig før tiden, blir liggende der den er. De ferdige forrest ligger fast (ferdN).
 - Møteringen på startsiden ligger i raden til prosjektet, ikke i datolinjen.
+
+# v23 (del49.py, del50.py, db/v22.sql)
+- Eget fravær gjelder som standard alle prosjektene (gp.users.fravar, kopi i radene merket g). Grunnen vises bare der den ble skrevet.
+- Møtesirkelen ligger i nedre venstre hjørne av dagen. Flere møter samme dag vises som to eller tre lag.
+- Startsiden har ingen prosjektbokser: navnet på tidslinjen åpner prosjektet. Ferdige prosjekter står som lenker under.
+- Ctrl + Z virker også på startsiden, og et tomt svar fra databasen regnes ikke som nettbrudd.

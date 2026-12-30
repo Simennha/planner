@@ -899,3 +899,9 @@ ledig|free
 planlagt arbeid i de ferdige.|planned work in the finished ones.
 oppgaver ferdig,|tasks finished,
 En endring du gjorde uten nett, ble ikke lagret.|A change you made offline was not saved.
+Gjelder alle prosjektene mine|Applies to all my projects
+Alle prosjektene dine|All your projects
+Velg hvem du er i|Choose who you are in
+Ferdige prosjekter:|Finished projects:
+Angret.|Undone.
+Prosjekter:|Projects:
