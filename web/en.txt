@@ -275,7 +275,7 @@ Merk når du kan.|Mark when you are free.
 Henter …|Loading …
 Du er invitert til å være med i prosjektet.|You are invited to join the project.
 Du beholder plassen din i prosjektet.|You keep your place in the project.
-Planlegg gruppeoppgaver sammen, uten å laste ned noe.|Plan group assignments together, with nothing to download.
+Planlegg gruppeoppgaver sammen.|Plan group assignments together.
 Nå:|Now:
 ny endring|new change
 nye endringer|new changes
@@ -750,8 +750,8 @@ Snitt|Sections
 Oppriss|Elevation
 Nytt gjøremål|New to-do
 Gjøremål, ett per linje|To-dos, one per line
-, samme dag som fristen|, the same day as the deadline
-, men fristen er|, but the deadline is
+, men må være ferdig dagen før fristen|, but must be finished the day before the deadline
+, men må være ferdig|, but must be finished by
 Navn på oppgaven|Task name
 Fristen er datoen arbeidet må være ferdig før.|The deadline is the date the work must be finished before.
 Dobbelttrykk på en ledig dag, skriv navnet og trykk Enter for å lage en oppgave der. Hold inne og dra for å merke flere dager.|Double-tap a free day, type the name and press Enter to create a task there. Press, hold and drag to select several days.
@@ -905,3 +905,35 @@ Velg hvem du er i|Choose who you are in
 Ferdige prosjekter:|Finished projects:
 Angret.|Undone.
 Prosjekter:|Projects:
+Dra over tiden møtet skal være, og trykk «Velg».|Drag over the time for the meeting, then press “Choose”.
+Velg annen tid|Pick another time
+Ingen felles tid ennå|No common time yet
+Opprett møte|Create meeting
+Dra en blokk i uka for å låse den til en tid. Ctrl + Z angrer.|Drag a block in the week to lock it to a time. Ctrl + Z undoes.
+«Uke» legger arbeidet inn i timene du har ledig.|“Week” fits the work into the hours you have free.
+En sirkel på en blokk er et møte den dagen. Trykk på den for å åpne møtet.|A circle on a block is a meeting that day. Press it to open the meeting.
+Dobbelttrykk på en blokk når oppgaven er ferdig. Dobbelttrykk igjen for å angre.|Double-click a block when the task is done. Double-click again to undo.
+Tidslinjen viser dine oppgaver i alle prosjektene. Trykk på et prosjektnavn for å åpne prosjektet, eller på en blokk for detaljer.|The timeline shows your tasks in all projects. Press a project name to open it, or a block for details.
+Skriv i feltet under lista for å legge til et gjøremål, for eksempel «Labrapport fredag».|Type in the field below the list to add a to-do, for example “Lab report Friday”.
+«I dag» viser det du bør gjøre nå. Kryss av når det er gjort.|“Today” shows what you should do now. Tick it when it is done.
+De andre blir med via lenken eller id-en du får når prosjektet er laget.|The others join with the link or id you get when the project is created.
+Har du en plan i en CSV-fil, kan du laste den opp og få oppgavene rett inn.|If you have a plan in a CSV file, you can upload it and get the tasks straight in.
+Bare navnet må fylles ut. Resten kan du endre senere.|Only the name is required. You can change the rest later.
+Du setter tiden når de har svart.|You set the time once they have answered.
+Trykk «Lag lenke» og send lenken til de andre. De trenger ikke bruker.|Press “Create link” and send the link to the others. They do not need an account.
+Dra over tidene du selv kan. Trykk på en dato for å merke hele dagen.|Drag over the times you can make. Press a date to mark the whole day.
+Skriv hva møtet gjelder, og velg første og siste dag.|Write what the meeting is about, and choose the first and last day.
+Vil du bestemme tiden selv, trykker du «Velg annen tid», drar over tiden og trykker «Velg». Esc avbryter.|To decide the time yourself, press “Pick another time”, drag over the time and press “Choose”. Esc cancels.
+«Opprett møte» setter møtet til den mørkegrønne rammen.|“Create meeting” sets the meeting to the dark green frame.
+Kopier lenken og send den til dem du vil møte. De trenger ikke bruker.|Copy the link and send it to the people you want to meet. They do not need an account.
+Når alt i en oppgave er krysset av, er oppgaven ferdig.|When everything in a task is ticked, the task is done.
+Her er alle gjøremålene i prosjektet samlet.|All the to-dos in the project are collected here.
+De andre prosjektene ser bare at du er borte, ikke hvorfor.|The other projects only see that you are away, not why.
+Ditt eget fravær gjelder alle prosjektene dine, hvis du ikke fjerner haken.|Your own absence applies to all your projects unless you clear the box.
+Planen legger ingen oppgaver på dager med fravær.|The plan puts no tasks on days with absence.
+Kronen viser gruppelederen, som kan flytte alle oppgavene.|The crown shows the group leader, who can move all tasks.
+Den mørkegrønne rammen er den lengste tiden der flest kan.|The dark green frame is the longest time when most people can.
+Gul ramme rundt en dag betyr at du ikke har svart på den.|A yellow frame around a day means you have not answered for it.
+Tallet viser hvor mange som kan. Mørkere grønt betyr flere.|The number shows how many can. Darker green means more.
+Trykk på en dato for å merke hele dagen.|Press a date to mark the whole day.
+Dra over tidene du kan. Hver rute er et kvarter.|Drag over the times you can make. Each cell is a quarter of an hour.

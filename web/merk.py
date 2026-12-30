@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     fil(p,csv); opp(p,'x'); w(p,600)
     T=lambda p,n:p.locator(f':is(#bls .bl,#uker .ub):has-text("{n}")')
     H=lambda p:p.evaluate("Object.values(D).length") if 0 else None
-    ok('ferdig dagen før fristen går opp','feil' not in T(p,'Laster').get_attribute('class'),T(p,'Laster').get_attribute('class')); ok('ferdig på fristdagen går ikke opp','feil' in T(p,'Geometri').get_attribute('class')); ok('teksten sier det','men fristen er' in p.inner_text('#ikke') or p.click('#ikk-t') or 'men fristen er' in p.inner_text('#ikke'),p.inner_text('#ikke'))
+    ok('ferdig dagen før fristen går opp','feil' not in T(p,'Laster').get_attribute('class'),T(p,'Laster').get_attribute('class')); ok('ferdig på fristdagen går ikke opp','feil' in T(p,'Geometri').get_attribute('class')); ok('teksten sier det','må være ferdig' in p.inner_text('#ikke') or p.click('#ikk-t') or 'må være ferdig' in p.inner_text('#ikke'),p.inner_text('#ikke'))
     g=T(p,'Laster').bounding_box(); D=(g['width']+2)/3; x0=g['x']-1; y=g['y']+20; X=lambda d:x0+d*D+D/2; Y2=T(p,'Geometri').bounding_box()['y']+20
     dagb=lambda n:(round((T(p,n).bounding_box()['x']-x0)/D),round((T(p,n).bounding_box()['width']+2)/D))
     p.mouse.click(X(8),y); w(p,200); print(p.evaluate("([x,y])=>{const e=document.elementFromPoint(x,y);return [e.id,e.className,e.tagName,e.parentNode.id,innerHeight,document.querySelector('#merk').outerHTML]}",[X(8),y]),y,errs); ok('ett trykk merker én dag',p.is_visible('#merk') and abs(p.locator('#merk').bounding_box()['width']-D+2)<2); w(p,500)

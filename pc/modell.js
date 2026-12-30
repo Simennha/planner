@@ -14,7 +14,7 @@ const isoS = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,
 const col = (c, S = D) => Object.keys(S).filter((k) => k.startsWith(c + '/')).map((k) => ({ id: k.slice(c.length + 1), ...S[k] }));
 const dagnr = (start, d, helg) => (helg ? Math.round((d - start) / 864e5) : u.index(start, d));
 const fristD = (t) => (t.due ? u.iso(t.due) : null), kort = (x) => x.getDate() + '. ' + MON[x.getMonth()];
-const fristEtter = (m, t) => { const f = fristD(t); return f ? dagnr(m.start, f, m.helg) : Infinity; };
+const fristEtter = (m, t) => Math.min(...[fristD(t), m.p.end ? u.iso(m.p.end) : null].map((f) => (f ? dagnr(m.start, f, m.helg) : Infinity)));
 const sent = (m) => Object.keys(m.L).filter((k) => !m.T[k].done && m.L[k].e > fristEtter(m, m.T[k]));
 const gjort = (t) => { const n = t.sjekk?.length || 0; return [t.done ? n : (t.sjekk || []).filter((x) => x.ok).length, n]; };
 const date = (m, d) => { const s = m.start; if (m.helg) return new Date(s.getFullYear(), s.getMonth(), s.getDate() + d); const off = (s.getDay() + 6) % 7, k = d + off; return new Date(s.getFullYear(), s.getMonth(), s.getDate() - off + k + 2 * Math.floor(k / 5)); };

@@ -75,3 +75,10 @@
 
 # v25 (del52.py)
 - Startsiden har én angreliste (hjH) for flytting, avkryssing og endringer i panelet. Den tømmes ikke når panelet lukkes. Ctrl + Z overlates til nettleseren bare når det står ulagret tekst i feltet.
+
+# v26 og v27 (del53.py, del54.py)
+- Logo: to forskjøvne blokker og navnet (logo.txt, tegnet i Libre Franklin). App-ikonet er de samme blokkene. Forsidebildene lages lyse og mørke med bilde.py.
+- Alt skal være ferdig dagen før fristen. Det gjelder oppgavens egen frist og prosjektets.
+- Spørsmålstegnet ligger ved Meny på alle sider der det er noe å forklare: startsiden, nytt prosjekt, avtal møte, møtesiden og prosjektet. Ikke innlogging, profil, varsler og innstillinger.
+- Møtesiden: «Opprett møte» bruker den beste tiden, «Velg annen tid» lar eieren merke et område.
+- Åpne faner laster seg selv på nytt når en ny utgave er lagt ut, men ikke mens noe skrives eller venter på å bli lagret.
