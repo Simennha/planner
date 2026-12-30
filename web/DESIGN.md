@@ -69,6 +69,6 @@
 
 # v23 (del49.py, del50.py, db/v22.sql)
 - Eget fravær gjelder som standard alle prosjektene (gp.users.fravar, kopi i radene merket g). Grunnen vises bare der den ble skrevet.
-- Møtesirkelen ligger i nedre venstre hjørne av dagen. Flere møter samme dag vises som to eller tre lag.
+- Møtesirkelen ligger i nedre høyre hjørne av dagen, litt utenfor blokken. Flere møter samme dag vises som to eller tre lag.
 - Startsiden har ingen prosjektbokser: navnet på tidslinjen åpner prosjektet. Ferdige prosjekter står som lenker under.
 - Ctrl + Z virker også på startsiden, og et tomt svar fra databasen regnes ikke som nettbrudd.
