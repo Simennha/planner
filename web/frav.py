@@ -54,6 +54,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); w(p,1500); print(p.inner_text('body')[-700:]) if p.is_hidden('#fane') else 0; p.wait_for_selector('#fane:not([hidden]) button',timeout=5000); w(p)
 

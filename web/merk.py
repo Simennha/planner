@@ -54,6 +54,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
@@ -77,7 +78,7 @@ with sync_playwright() as pw:
     p.mouse.dblclick(X(6),y); w(p,300); p.keyboard.type('Kort'); p.keyboard.press('Enter'); w(p,800); ok('i mellomrom, én dag',dagb('Kort')==(6,1) and dagb('Nedbøyning')==(7,3),(dagb('Kort'),dagb('Nedbøyning')))
     p.keyboard.press('Control+z'); w(p,800); ok('kan angres',T(p,'Kort').count()==0 and dagb('Nedbøyning')==(7,3))
     p.mouse.click(X(12),y); w(p,200); p.keyboard.type('nytt navn'); ok('skrive rett etter markering',p.input_value('#nyb-t')=='nytt navn',p.input_value('#nyb-t')); p.keyboard.press('Escape'); w(p,300); ok('Escape avbryter',p.is_hidden('#nyb') and T(p,'nytt').count()==0)
-    p.mouse.move(X(11),y); p.mouse.down(); p.mouse.move(X(5),y,steps=6); p.mouse.up(); w(p,200); mb=p.locator('#merk').bounding_box(); ok('stopper ved nabo',abs(mb['x']-x0-10*D)<3 and abs(mb['width']-2*D+2)<3,(mb,x0,D)); p.click('#ny-k'); w(p,300); ok('Ny oppgave-knappen bruker markeringen',p.evaluate("document.activeElement.id")=='nyb-t' and p.is_hidden('#ark')); p.keyboard.type('Knapp'); p.mouse.click(300,30); w(p,800); ok('klikk utenfor lagrer',dagb('Knapp')==(10,2),T(p,'Knapp').count())
+    p.mouse.move(X(11),y); p.mouse.down(); p.mouse.move(X(5),y,steps=6); p.mouse.up(); w(p,200); mb=p.locator('#merk').bounding_box(); ok('stopper ved nabo',abs(mb['x']-x0-10*D)<3 and abs(mb['width']-2*D+2)<3,(mb,x0,D)); p.click('#ny-k'); w(p,300); ok('Ny oppgave-knappen bruker markeringen',p.evaluate("document.activeElement.id")=='nyb-t' and p.is_hidden('#ark')); p.keyboard.type('Knapp'); p.mouse.click(700,30); w(p,800); ok('klikk utenfor lagrer',dagb('Knapp')==(10,2),T(p,'Knapp').count())
     p.click('#ny-k'); w(p,300); ok('uten markering åpnes panelet',p.is_visible('#ny-navn')); p.click('#ark-x'); w(p,300)
     p.mouse.dblclick(X(9),Y2); w(p,300); p.keyboard.type('Hos Ola'); p.screenshot(path='/tmp/mk/x.png'); p.keyboard.press('Enter'); w(p,800); print(p.inner_text('#note'),p.inner_text('#toast'),p.locator('#bls .bl').all_inner_texts()); ok('leder kan lage hos andre',abs(T(p,'Hos Ola').bounding_box()['y']-T(p,'Geometri').bounding_box()['y'])<2 and dagb('Hos Ola')==(9,1),dagb('Hos Ola'))
     p.mouse.click(X(14),y); w(p,150); p.keyboard.press('Escape'); w(p,150); ok('Escape fjerner merket',p.is_hidden('#merk')); p.mouse.click(X(14),y); w(p,600); T(p,'Laster').click(); w(p,600); ok('trykk på blokk fjerner merket',p.is_hidden('#merk') and p.is_visible('#e-title'))

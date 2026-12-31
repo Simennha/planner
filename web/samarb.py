@@ -74,6 +74,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
@@ -90,7 +91,7 @@ with sync_playwright() as pw:
     # varsler
     v=rpc('gp_varsler',{'token':TK(q)})[1]; ok('varsel når noen setter deg på',any('satte deg på «Alfa»' in x['tekst'] for x in v),v)
     akt(p); B('Gamma').click(); w(p); p.fill('#k-t','Husk enheter'); p.click('#k-f button.b'); w(p,900); lag(p,alfa,{**hent()['tasks'][alfa],'done':True}); v=rpc('gp_varsler',{'token':TK(q)})[1]; ok('varsel om kommentar og klar oppgave',any('Husk enheter' in x['tekst'] for x in v) and any('er klart' in x['tekst'] for x in v),v); ok('ingen varsel til den som gjorde det',rpc('gp_varsler',{'token':TK(p)})[1]==[],rpc('gp_varsler',{'token':TK(p)})[1]); lag(p,alfa,{**hent()['tasks'][alfa],'done':False})
-    q.click('#hjem'); hjem(q); w(q,600); ok('merke på menyen',q.is_visible('#meny-p')); q.click('#meny-k'); q.screenshot(path='r1.png'); q.click('#meny [data-n="varsler"]'); w(q,900); t=q.inner_text('#v-l'); ok('varslene vises',t.count('Alfa')>=2,t); q.screenshot(path='r2.png'); ok('de er lest',not q.is_visible('#meny-p')); q.locator('#v-l .tr').last.click(); q.wait_for_selector('#plan .bl:visible'); w(q,900); ok('varselet åpner oppgaven','Alfa' in q.inner_text('#sel'),q.inner_text('#sel')[:200])
+    q.click('#hjem'); hjem(q); w(q,600); ok('merke på menyen',q.inner_text('#meny-v')!=''); (q.is_visible('#meny-k') and q.click('#meny-k')); q.screenshot(path='r1.png'); q.click('#meny [data-n="varsler"]'); w(q,900); t=q.inner_text('#v-l'); ok('varslene vises',t.count('Alfa')>=2,t); q.screenshot(path='r2.png'); ok('de er lest',not q.is_visible('#meny-p')); q.locator('#v-l .tr').last.click(); q.wait_for_selector('#plan .bl:visible'); w(q,900); ok('varselet åpner oppgaven','Alfa' in q.inner_text('#sel'),q.inner_text('#sel')[:200])
     # filer
     akt(p); w(p,500); B('Alfa').click(); w(p); p.set_input_files('#fil-i',{'name':'måling & data.csv','mimeType':'text/csv','buffer':b'a;b\n1;2\n'}); w(p,1800); ok('fil lastes opp','måling & data.csv' in p.inner_text('#fil-l') and len(lager)==1,(p.inner_text('#fil'),lager)); p.screenshot(path='r3.png'); p.click('#fil-l .lk'); w(p,900); ok('fil lastes ned',len(hentet)==1 and 'download=m%C3%A5ling' in hentet[0],hentet)
     akt(q); w(q,600); ok('andre ser filen',q.locator('#fil-l .lk').count()==1 and q.locator('#fil-l [data-fs]').count()==0); fid=hent()['filer'][0]['id']; ok('andre kan ikke slette den',rpc('gp_fil_slett',{'token':TK(q),'kode':kode,'id':fid})[0]==400); c.execute("select has_function_privilege('anon','public.gp_fil_klar(text,text,uuid,bigint)','execute')"); ok('nettleseren når ikke filregisteret direkte',c.fetchone()[0] is False)

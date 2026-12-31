@@ -54,6 +54,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
@@ -70,7 +71,7 @@ with sync_playwright() as pw:
     if p.is_visible('.velg [data-w]'): p.locator('[data-w]').first.click()
     ok('delt inn etter CSV',T(p,'Laster').locator('.in').count()==1 and P(p,'Laster')==.333,(P(p,'Laster'),T(p,'Laster').get_attribute('class')))
     ok('uten gjøremål er ikke delt',T(p,'Rapport').locator('.in').count()==0); ok('2 gjøremål hos Ola',P(p,'Geometri')==.5)
-    ok('strek er blå i blå blokk','134, 161, 220' in T(p,'Stavkrefter').locator('.in').evaluate("e=>getComputedStyle(e).backgroundImage")); ok('grå i grønn','163, 168, 176' in T(p,'Laster').locator('.in').evaluate("e=>getComputedStyle(e).backgroundImage"))
+    ok('strek er blå i blå blokk','134, 161, 220' in T(p,'Stavkrefter').locator('.in').evaluate("e=>getComputedStyle(e).backgroundImage")); ok('grå i grønn','163, 180, 196' in T(p,'Laster').locator('.in').evaluate("e=>getComputedStyle(e).backgroundImage"))
     ta(p,'pc1'); ok('neste i nå-feltet',p.locator('.naa-g label').all_inner_texts()==['Egenlast','Snølast'],p.locator('.naa-g label').all_inner_texts())
     p.locator('.naa-g input').first.click(); w(p,700); ok('kryss i nå-feltet',P(p,'Laster')==.667,P(p,'Laster'))
     T(p,'Laster').click(position={'x':20,'y':30}); w(p,700); ok('teller','2 av 3' in p.inner_text('#sj-n'),p.inner_text('#sj-n')); ok('ligger under beskrivelsen',p.evaluate("document.querySelector('#e-desc').getBoundingClientRect().bottom-1<=document.querySelector('#sj').getBoundingClientRect().top+1"))
@@ -79,7 +80,7 @@ with sync_playwright() as pw:
     ta(p,'pc2'); h=p.locator('#sj-l .sj label').first.bounding_box()['height']; ok('radene er høye nok',h>=44,h)
     for i in (7,6,5): p.locator('#sj-l [data-sx]').nth(i).click(); w(p,400)
     ok('fjern virker',p.locator('#sj-l .sj').count()==5)
-    p.click('#ark-x'); w(p); T(p,'Laster').dblclick(position={'x':20,'y':30}); w(p,900); ok('dobbelttrykk gjør den ferdig og grå','k-done' in T(p,'Laster').get_attribute('class') and T(p,'Laster').evaluate("e=>getComputedStyle(e).backgroundColor+getComputedStyle(e).backgroundImage")=='rgb(198, 202, 210)none',T(p,'Laster').evaluate("e=>getComputedStyle(e).backgroundColor+getComputedStyle(e).backgroundImage")); ta(p,'pc3')
+    p.click('#ark-x'); w(p); T(p,'Laster').dblclick(position={'x':20,'y':30}); w(p,900); ok('dobbelttrykk gjør den ferdig og grå','k-done' in T(p,'Laster').get_attribute('class') and T(p,'Laster').evaluate("e=>getComputedStyle(e).backgroundColor+getComputedStyle(e).backgroundImage")=='rgb(203, 214, 224)none',T(p,'Laster').evaluate("e=>getComputedStyle(e).backgroundColor+getComputedStyle(e).backgroundImage")); ta(p,'pc3')
     T(p,'Laster').dblclick(position={'x':20,'y':30}); w(p,900); ok('dobbelttrykk igjen husker kryssene',P(p,'Laster')==.4 and 'k-green' in T(p,'Laster').get_attribute('class'),(P(p,'Laster'),T(p,'Laster').get_attribute('class')))
     T(p,'Laster').click(position={'x':20,'y':30}); w(p,600)
     while p.locator('#sj-l input:not(:checked)').count(): p.locator('#sj-l input:not(:checked)').first.click(); w(p,500)

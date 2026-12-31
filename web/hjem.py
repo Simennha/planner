@@ -54,6 +54,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
@@ -83,7 +84,7 @@ with sync_playwright() as pw:
     p.keyboard.press('Escape'); w(p,400); T('Rapport').dblclick(position={'x':20,'y':12}); w(p,1000); ok('dobbelttrykk på startsiden','k-done' in T('Rapport').get_attribute('class') and p.is_hidden('#ark'),T('Rapport').get_attribute('class')); ta(p,'f'); T('Rapport').dblclick(position={'x':20,'y':12}); w(p,1000); ok('og tilbake','k-done' not in T('Rapport').get_attribute('class'))
     T('Regne').click(position={'x':20,'y':30}); w(p,900); p.keyboard.press('Escape'); w(p,400); ok('Escape lukker',p.is_hidden('#ark') and not p.evaluate("document.body.classList.contains('ark')"))
     p.locator('#alt-c .dm').click(); w(p,1000); ok('møtet åpnes i panelet','Statusmøte' in p.inner_text('#mo') and p.is_visible('#me-n') and p.is_visible('#alt-c'),p.inner_text('#ark')[:200]); p.fill('#me-n','Referat her'); w(p,1500); ta(p,'4'); p.click('#ark-x'); w(p,600); ok('lukket',p.is_hidden('#ark'))
-    p.reload(); hjem(p); w(p,800); ok('lagret',T('Laster 2').count()==1); bx=p.locator('#alt-b').bounding_box(); sl=lambda:p.evaluate("document.querySelector('#alt-b').scrollLeft"); a=sl(); p.mouse.move(700,bx['y']+30); p.mouse.down(); p.mouse.move(500,bx['y']+30,steps=5); p.mouse.up(); w(p,200); c1=sl(); ok('dra i datolinjen blar',abs(c1-a-200)<3,(a,c1)); p.mouse.move(400,bx['y']+30); p.mouse.down(); p.mouse.move(1200,bx['y']+30,steps=5); p.mouse.up(); w(p,200); ok('også bakover',sl()<a,(a,sl())); ta(p,'5')
+    p.reload(); hjem(p); w(p,800); ok('lagret',T('Laster 2').count()==1); p.locator('#alt-b').scroll_into_view_if_needed(); bx=p.locator('#alt-b').bounding_box(); sl=lambda:p.evaluate("document.querySelector('#alt-b').scrollLeft"); a=sl(); p.mouse.move(700,bx['y']+30); p.mouse.down(); p.mouse.move(500,bx['y']+30,steps=5); p.mouse.up(); w(p,200); c1=sl(); ok('dra i datolinjen blar',abs(c1-a-200)<3,(a,c1)); p.mouse.move(400,bx['y']+30); p.mouse.down(); p.mouse.move(1200,bx['y']+30,steps=5); p.mouse.up(); w(p,200); ok('også bakover',sl()<a,(a,sl())); ta(p,'5')
     p.mouse.dblclick(700,bx['y']+30); w(p,900); nx=p.evaluate("(()=>{const e=document.querySelector('#alt-c .now').getBoundingClientRect();return e.x})()"); ok('dobbelttrykk går til i dag',200<nx<900,nx)
     p.locator('#alt .pn:visible').first.click(); p.wait_for_selector('#fane:not([hidden]) button'); w(p,800); ok('prosjektet åpnes fortsatt',p.is_visible('#cv') and p.is_hidden('#alt')); ok('referatet er lagret',1)
     p.click('#hjem'); hjem(p); w(p,500); m=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='Europe/Oslo',storage_state=p.context.storage_state()); m.route('**/*',serve); q=m.new_page(); q.on('pageerror',lambda e:errs.append(str(e))); q.goto(url); hjem(q); w(q,800); q.locator('#alt-u .dm').scroll_into_view_if_needed(); ta(q,'uke'); ok('mobil: møtering',q.locator('#alt-u .dm').count()==1); T('Laster 2',q).tap(); w(q,1200); ok('mobil: panel',q.is_visible('#e-title') and q.is_visible('#alt-u') and bred(q)); ta(q,'m1')

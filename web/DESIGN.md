@@ -82,3 +82,23 @@
 - Spørsmålstegnet ligger ved Meny på alle sider der det er noe å forklare: startsiden, nytt prosjekt, avtal møte, møtesiden og prosjektet. Ikke innlogging, profil, varsler og innstillinger.
 - Møtesiden: «Opprett møte» bruker den beste tiden, «Velg annen tid» lar eieren merke et område.
 - Åpne faner laster seg selv på nytt når en ny utgave er lagt ut, men ikke mens noe skrives eller venter på å bli lagret.
+
+# v28 Fag (fag.js, del55.py, db/v23.sql)
+- «Fag og notater» (#fag, #fag/<fag eller notat>, #fag/repetisjon) er en side som profil og varsler: `under === 'fag'`.
+- Ingenting kobles for hånd: prosjekter, oppgaver, gjøremål og forelesninger hører til et fag når emnekoden eller navnet står i dem. Hver ting finnes bare ett sted.
+- Alt lagres mens du skriver. Siste utgave av hver ting ligger i køen (gp-c-stko) og sendes når du tar en pause eller får nett. Er notatet endret på en annen enhet i mellomtiden, blir din utgave en egen kopi.
+- Ingen KI i appen: «Lag kort» kopierer en bestilling, og svaret limes inn (S: og V:).
+- Notater er Markdown. All tekst går gjennom esc/lenk i mdT. Formler blir MathML, så siden trenger ingen nye skrifter eller unntak i CSP.
+
+# v29 Uttrykket (del56.py). Går foran det som står om farger og skrift lenger opp
+- Ruteark om dagen, blåkopi om natten. Barlow i teksten, Barlow Semi Condensed i overskrifter. Lyse streker (--str). Fylte knapper er mørke (--ink), aldri blå. «Legg til» er en hvit rute i samme ramme som feltet.
+- Rutene er en skala, ikke pynt: på dagen er én rute et kvarter. Bruk dem ikke andre steder.
+- Fagfargene (--f0 til --f7) er bare en liten rute ved navnet, og en svak tone i dagen. Hele fylte blokker er alltid status.
+- Fra 1100 px står menyen fast til venstre. Det er samme meny som på mobil (#meny), så nye valg legges bare inn ett sted.
+- Startsiden: hurtigfeltet, dagen, oppgavene. Stiplede blokker i dagen er forslag fra appen.
+- Kalenderen: navn og rom lagres bare for undervisning og eksamen.
+
+# v30 Hvem appen er for (del57.py)
+- Appen er én studieplass for hver enkelt. Gruppeprosjekter er noe man kobler på. «Bare for meg» er standard, og en fil med flere personer gir gruppeprosjekt av seg selv.
+- I gruppa er appen et verktøy for å koordinere: hvem har ansvar for hva, og ett sted for beskjeder, lenker, filer og møter («Felles»). Vis aldri hvem som har brukt mest tid eller gjort mest.
+- «Be om gjennomlesing» lager en vanlig oppgave hos en annen, så varsel, avhengighet og angre virker som ellers.

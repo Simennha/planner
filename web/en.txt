@@ -937,3 +937,116 @@ Gul ramme rundt en dag betyr at du ikke har svart på den.|A yellow frame around
 Tallet viser hvor mange som kan. Mørkere grønt betyr flere.|The number shows how many can. Darker green means more.
 Trykk på en dato for å merke hele dagen.|Press a date to mark the whole day.
 Dra over tidene du kan. Hver rute er et kvarter.|Drag over the times you can make. Each cell is a quarter of an hour.
+kort er lagt til.|cards added.
+Ett kort er lagt til.|One card added.
+Fant ingen kort. Hvert kort trenger en linje med S: og en med V:.|Found no cards. Each card needs one line with Q: and one with A:.
+Notatet er tomt.|The note is empty.
+Faget er slettet. Notatene ligger under «Alle».|The course is deleted. The notes are under “All”.
+Faget er endret.|The course is changed.
+S: Hvorfor må en funksjon være kontinuerlig for å være deriverbar?|Q: Why must a function be continuous to be differentiable?
+V: Grenseverdien av differenskvotienten finnes bare hvis $f(x) \to f(a)$.|A: The limit of the difference quotient only exists if $f(x) \to f(a)$.
+Svar med én kodeblokk der hvert kort ser slik ut:|Answer with one code block where each card looks like this:
+Spør om forståelse og bruk framfor definisjoner. Ett poeng per spørsmål, med korte svar som kan sjekkes. Bruk bare det som står i notatet, og si fra utenfor kodeblokken hvis noe der er feil. Skriv matematikk i LaTeX med $...$. Skriv på samme språk som notatet.|Ask about understanding and use rather than definitions. One point per question, with short answers that can be checked. Only use what is in the note, and say so outside the code block if something there is wrong. Write mathematics in LaTeX with $...$. Write in the same language as the note.
+Lag 5 til 10 spørsmål for aktiv gjenkalling fra notatet nederst.|Make 5 to 10 active recall questions from the note at the bottom.
+Notat:|Note:
+Økten er ferdig.|The session is over.
+Uten fag|No course
+Avslutt|Stop
+Fokusøkt|Focus session
+Ferdig for i dag.|Done for today.
+Tilbake til notatene|Back to the notes
+Slett kortet|Delete card
+Kortet er slettet.|The card is deleted.
+Vis svaret|Show answer
+Kunne ikke|Did not know
+Kunne det|Knew it
+Siste kort|Last card
+kort igjen|cards left
+Rediger|Edit
+Lagret|Saved
+Åpne et notat og trykk «Lag kort».|Open a note and press “Make cards”.
+Ingenting å repetere i dag.|Nothing to review today.
+Repeter|Review
+kort|cards
+kort til sammen|cards in total
+Oppgaver og gjøremål med|Tasks and to-dos with
+i navnet kommer her.|in the name show up here.
+Ingen notater ennå.|No notes yet.
+Søk for å finne de|Search to find the
+eldste.|oldest.
+Notater|Notes
+Nytt fag|New course
+Alle|All
+Lagrer …|Saving …
+Neste gang|Next time
+Kommer igjen i morgen.|Comes back tomorrow.
+Notatet ble også endret på en annen enhet. Din utgave ligger som en egen kopi.|The note was also changed on another device. Your version is kept as a separate copy.
+Notatet er for langt. Del det i to.|The note is too long. Split it in two.
+Det er ikke plass til flere notater og kort. Slett noe du ikke trenger.|There is no room for more notes and cards. Delete something you do not need.
+kort å repetere.|cards to review.
+Under repetisjon viser mellomrom svaret. 1 er «Kunne ikke» og 2 er «Kunne det».|During review, space shows the answer. 1 is “Did not know” and 2 is “Knew it”.
+Kort du kan, kommer igjen etter 1, 3, 7, 16 og 35 dager. Kort du ikke kan, kommer igjen i morgen.|Cards you know come back after 1, 3, 7, 16 and 35 days. Cards you do not know come back tomorrow.
+«Lag kort» kopierer notatet med en bestilling til Claude. Lim inn svaret, så får du spørsmål til repetisjon.|“Make cards” copies the note with a request for Claude. Paste the answer to get questions for review.
+Alt lagres mens du skriver, også uten nett.|Everything is saved as you write, also offline.
+Notater skrives i Markdown: # gir overskrift, - gir punktliste, **fet** gir fet skrift. Formler skrives i LaTeX mellom $ og $, eller $$ for en egen linje.|Notes are written in Markdown: # makes a heading, - makes a list, **bold** makes bold text. Formulas are written in LaTeX between $ and $, or $$ for a separate line.
+Skriv emnekoden først, for eksempel «TMA4100 Matematikk 1». Prosjekter og gjøremål med koden i navnet dukker opp i faget av seg selv.|Write the course code first, for example “TMA4100 Mathematics 1”. Projects and to-dos with the code in the name show up in the course by themselves.
+TMA4100 Matematikk 1|TMA4100 Mathematics 1
+Velg fag|Choose course
+Dagens notat|Today’s note
+Søk i notatene|Search the notes
+Nytt notat|New note
+Oppgaver i faget|Tasks in the course
+Endre faget|Change the course
+Slett faget|Delete the course
+Lag kort|Make cards
+Kopier notatet, lim det inn i en chat med Claude, og lim svaret inn her.|Copy the note, paste it into a chat with Claude, and paste the answer here.
+Kopier for Claude|Copy for Claude
+Svaret|The answer
+S: Spørsmål&#10;V: Svar|Q: Question&#10;A: Answer
+Legg til kortene|Add the cards
+Tittel|Title
+Notat|Note
+Fag og notater|Courses and notes
+På overtid|Overdue
+Neste sju dager|Next seven days
+Uten frist|No deadline
+Eksamener|Exams
+Noe du vil huske fra i dag|Something to remember from today
+Annenhver uke|Every other week
+Lagt til i dagens notat.|Added to today’s note.
+Hva vil du lagre?|What do you want to save?
+Dagsnotat|Daily note
+Dagen|The day
+Forrige dag|Previous day
+Neste dag|Next day
+Lim inn kalenderlenken én gang. I Canvas finner du den under Kalender, «Kalenderstrøm». Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.|Paste the calendar link once. In Canvas you find it under Calendar, “Calendar feed”. Names and rooms are only stored for teaching and exams. For other events, only the time is stored.
+Alt studiearbeidet ditt på ett sted.|All your study work in one place.
+Alt studiearbeidet ditt på ett sted: timeplan, oppgaver, notater og repetisjon. Gruppeprosjekter gjør dere sammen.|All your study work in one place: timetable, tasks, notes and review. Do group projects together.
+Fagene samler alt|Courses bring it together
+Timeplan, oppgaver, notater og repetisjon finner hverandre på emnekoden.|Timetable, tasks, notes and review find each other by course code.
+Blir noe forsinket, ser du med en gang når alt trolig er ferdig.|If something is delayed, you see at once when everything will probably be finished.
+Gruppeoppgaver gjør dere sammen|Do group work together
+Send en lenke. De andre trenger ikke lage bruker, og din del ligger sammen med resten av studiet ditt.|Send a link. The others do not need an account, and your part sits with the rest of your studies.
+Les gjennom:|Read through:
+er bedt om å lese gjennom.|has been asked to read it through.
+Be om gjennomlesing|Ask for a read-through
+Prosjekter|Projects
+Gruppe|Group
+Nytt prosjekt i faget|New project in the course
+Senere|Later
+Hver uke|Every week
+Felles|Shared
+Beskjeder|Messages
+Til hele gruppa|To the whole group
+Hvem gjør hva|Who does what
+Sett opp eller åpne møter|Set up or open meetings
+Lenker og filer|Links and files
+Ingen har skrevet noe ennå.|Nobody has written anything yet.
+Lenker og filer dere legger i oppgaver, beskjeder og møter, samles her.|Links and files you put in tasks, messages and meetings are collected here.
+Ingen avtalte møter.|No meetings planned.
+Ingen åpne oppgaver.|No open tasks.
+Står fast,|Stuck,
+Holder på,|Working on it,
+Etterpå,|Next,
+Er med|Helping
+oppgaver ferdig.|tasks finished.

@@ -1,4 +1,4 @@
-// Henter en kalenderlenke for brukeren og lagrer bare opptatt tid og frister. Titlene på avtalene lagres ikke
+// Henter en kalenderlenke for brukeren og lagrer opptatt tid og frister. Navn og rom lagres bare for undervisning og eksamen, ikke for andre avtaler
 type O = Record<string, any>;
 const two = (n: number) => String(n).padStart(2, "0"), DAG = 864e5;
 // Alt regnes i norsk veggtid, som om den var UTC. Da virker gjentakelser riktig over sommertid
@@ -10,17 +10,19 @@ export const les = (tekst: string, naa = new Date()) => {
   const alle = (b: string, k: string) => [...b.matchAll(new RegExp("^" + k + "(?:;[^:\\r\\n]*)?:(.*)$", "gm"))].map((x) => x[1].trim()), en = (b: string, k: string) => alle(b, k)[0] || "";
   const H = f.split("BEGIN:VEVENT").slice(1).map((b) => b.split("END:VEVENT")[0].split("BEGIN:VALARM")[0]), flyttet: Record<string, Set<number>> = {};
   for (const b of H) { const r = tid(en(b, "RECURRENCE-ID")); if (r) (flyttet[en(b, "UID")] ??= new Set()).add(+r); }
-  const legg = (a: Date, z: Date) => { if (z > fra && a < til && opptatt.length < 2000) opptatt.push([iso(a), iso(z)]); };
+  const legg = (a: Date, z: Date, s: string[]) => { if (z > fra && a < til && opptatt.length < 2000) opptatt.push([iso(a), iso(z), ...s]); };
+  // Studiet kjennes igjen på en emnekode eller et undervisningsord
+  const studie = (b: string) => { const t = un(en(b, "SUMMARY")); return /(?<![\p{L}\d])[A-ZÆØÅ]{2,6}[- ]?\d{3,4}[A-Z]?(?![\p{L}\d])/u.test(t) || /(?<!\p{L})(eksamen|exam|forelesning|lecture|øvingstime|øvingsforelesning|datalab|regneøving)/iu.test(t) ? [t.slice(0, 120), un(en(b, "LOCATION")).slice(0, 80)] : []; };
   for (const b of H) {
     if (/CANCELLED/.test(en(b, "STATUS"))) continue; const rs = en(b, "DTSTART"), a = tid(rs); if (!a) continue; const hel = !rs.includes("T"), uid = en(b, "UID");
     const w = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/.exec(en(b, "DURATION")), z = tid(en(b, "DTEND")) || new Date(+a + (w ? ((+w[1] || 0) * 1440 + (+w[2] || 0) * 60 + (+w[3] || 0)) * 6e4 : 0)), len = +z - +a, rr = en(b, "RRULE");
     // Innleveringer fra Canvas har «assignment» i id-en. Andre hendelser uten varighet regnes også som frister
     if (/assignment/i.test(uid) || (!hel && !len && !rr)) { if (a >= new Date(+fra + DAG) && a < til && frister.length < 300) { const t = un(en(b, "SUMMARY")), k = /\s*\[([^\]]+)\]$/.exec(t); frister.push({ u: uid.slice(0, 200), t: (k ? t.slice(0, k.index) : t).slice(0, 120) || "Uten navn", f: k ? k[1].slice(0, 60) : "", d: iso(a).slice(0, 10) }); } continue; }
-    if (hel || /TRANSPARENT/.test(en(b, "TRANSP")) || len <= 0) continue; if (!rr) { legg(a, z); continue; }
+    if (hel || /TRANSPARENT/.test(en(b, "TRANSP")) || len <= 0) continue; const s = studie(b); if (!rr) { legg(a, z, s); continue; }
     const r = Object.fromEntries(rr.split(";").map((x) => x.split("="))), int = +r.INTERVAL || 1, slutt = r.UNTIL ? tid(r.UNTIL.includes("T") ? r.UNTIL : r.UNTIL + "T235959") : null, ex = new Set(alle(b, "EXDATE").flatMap((x) => x.split(",")).map((x) => +(tid(x) || 0))), fl = flyttet[uid], ND = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], by = r.BYDAY ? r.BYDAY.split(",").map((x: string) => ND.indexOf(x.slice(-2))) : null, uke = (d: Date) => Math.floor((Math.floor(+d / DAG) + 3) / 7); let n = 0;
     for (let i = 0; i < 4000; i++) { const x = new Date(+a + i * DAG); if (x >= til || (slutt && x > slutt) || (r.COUNT && n >= +r.COUNT)) break; const mnd = (x.getUTCFullYear() - a.getUTCFullYear()) * 12 + x.getUTCMonth() - a.getUTCMonth();
       const ok = r.FREQ === "DAILY" ? i % int === 0 && (!by || by.includes(x.getUTCDay())) : r.FREQ === "WEEKLY" ? (uke(x) - uke(a)) % int === 0 && (by || [a.getUTCDay()]).includes(x.getUTCDay()) : r.FREQ === "MONTHLY" ? !by && x.getUTCDate() === a.getUTCDate() && mnd % int === 0 : x.getUTCDate() === a.getUTCDate() && x.getUTCMonth() === a.getUTCMonth();
-      if (!ok) continue; n++; if (!ex.has(+x) && !fl?.has(+x)) legg(x, new Date(+x + len)); }
+      if (!ok) continue; n++; if (!ex.has(+x) && !fl?.has(+x)) legg(x, new Date(+x + len), s); }
   }
   return { navn: un(en(f, "X-WR-CALNAME")).slice(0, 80), opptatt: opptatt.sort((p, q) => (p[0] < q[0] ? -1 : 1)), frister: frister.sort((p, q) => (p.d < q.d ? -1 : 1)) };
 };

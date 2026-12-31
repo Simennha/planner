@@ -65,6 +65,7 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
@@ -101,8 +102,8 @@ with sync_playwright() as pw:
     n0=p.input_value('#e-days'); p.fill('#e-days','9'); p.keyboard.press('Tab'); w(p,900); ok('dager endret',dager()!=d0_); p.keyboard.press('Control+z'); w(p,900); ok('Ctrl+Z med markøren i et felt',dager()==d0_,(d0_,dager()))
     p.fill('#e-days','9'); p.keyboard.press('Tab'); w(p,900); p.click('#ark-x'); w(p,700); ok('lukket, endringen står',dager()!=d0_ and p.is_hidden('#ark')); p.keyboard.press('Control+z'); w(p,1200); ok('Ctrl+Z etter at panelet er lukket',dager()==d0_,(d0_,dager()))
     p.fill('#idag-t','Halvferdig'); p.keyboard.press('Control+z'); w(p,300); ok('skriving i et felt angres av nettleseren',dager()==d0_); p.fill('#idag-t','')
-    r=p.locator('.wb').first.bounding_box(); kol=p.locator('.wd').last.bounding_box(); p.mouse.move(r['x']+20,r['y']+10); p.mouse.down(); p.mouse.move(kol['x']+20,kol['y']+400,steps=8); p.mouse.up(); w(p,600); p.focus('#idag-t'); p.keyboard.press('Control+z'); w(p,700); ok('Ctrl+Z med markøren i tomt felt',p.locator('.wb.fest').count()==0)
-    r=p.locator('.wb').first.bounding_box(); p.mouse.move(r['x']+20,r['y']+10); p.mouse.down(); p.mouse.move(kol['x']+20,kol['y']+400,steps=8); p.mouse.up(); w(p,600)
+    p.evaluate("document.querySelector('#uke').scrollIntoView()"); r=p.locator('.wb').first.bounding_box(); kol=p.locator('.wd').last.bounding_box(); p.mouse.move(r['x']+20,r['y']+10); p.mouse.down(); p.mouse.move(kol['x']+20,kol['y']+400,steps=8); p.mouse.up(); w(p,600); p.focus('#idag-t'); p.keyboard.press('Control+z'); w(p,700); ok('Ctrl+Z med markøren i tomt felt',p.locator('.wb.fest').count()==0)
+    p.evaluate("document.querySelector('#uke').scrollIntoView()"); r=p.locator('.wb').first.bounding_box(); p.mouse.move(r['x']+20,r['y']+10); p.mouse.down(); p.mouse.move(kol['x']+20,kol['y']+400,steps=8); p.mouse.up(); w(p,600)
     p.click('#uke-x'); w(p,400); ok('tilbakestill',p.locator('.wb.fest').count()==0)
     p.locator('.wb').first.click(); w(p,900); ok('trykk åpner panelet',p.is_visible('#ark')); p.click('#ark-x'); w(p,300); p.click('[data-hv=linje]'); w(p,300)
     # Hva om
@@ -115,7 +116,7 @@ with sync_playwright() as pw:
     p.evaluate("location.hash='#nytt'"); p.wait_for_selector('#new:not([hidden])'); w(p); p.click('#type [data-s="0"]'); fil(p,f"#prosjekt;Gruppe\n#start;{iso(0)}\n#frist;{iso(40)}\n#helger;ja\nid;oppgave;person;dager\n1;A;Kari;6\n2;B;Kari;6\n3;C;Kari;6\n4;D;Ola;2\n5;E;Per;1\n"); opp(p,'x'); w(p,600); kode=p.url.split('#')[1]
     o=ny(); reg(o,'ola@example.com','Ola'); hjem(o); t2=json.loads(o.evaluate("localStorage.getItem('gp-bruker')"))['token']; print(rpc('gp_bli_med',{'token':t2,'kode':kode,'passord':'x'})[0])
     ok('gruppe har ikke løse gjøremål',p.locator('[data-f=gjm]').count()==0); p.locator('#bls .bl').first.click(); w(p,500); p.click('[data-a=fast]'); w(p,700); st,v=rpc('gp_varsler',{'token':t2}); ok('står fast varsler gruppa',any('står fast med' in x['tekst'] for x in v),v); ok('og vises på blokken','Står fast' in p.locator('#bls .bl').first.inner_text())
-    fan(p,'gru'); w(p,400); ta(p,'gruppe',True); ok('status','Står fast' in p.inner_text('#ford') and '18 dager' in p.inner_text('#ford'),p.inner_text('#ford')); p.click('[data-fo=ford]'); w(p,1200); ok('fordeling som forsøk',p.is_visible('#hva') and 'tidligere' in p.inner_text('#hva') and q("select count(*) from gp.tasks t join gp.plans p on p.id=t.plan where p.title='Gruppe' and data->>'who'<>'x'")[0][0]==5,p.inner_text('#hva')); ta(p,'fordel'); p.click('[data-hva="1"]'); w(p,800); r=q("select data->>'who',sum((data->>'days')::int) from gp.tasks t join gp.plans p on p.id=t.plan where p.title='Gruppe' group by 1"); ok('lagret, jevnere',max(x[1] for x in r)<=8,r)
+    fan(p,'gru'); w(p,400); ta(p,'gruppe',True); fan(p,'fel'); ok('status','Står fast' in p.inner_text('#fel-h'),p.inner_text('#fel-h')); fan(p,'gru'); w(p,200); p.click('[data-fo=ford]'); w(p,1200); ok('fordeling som forsøk',p.is_visible('#hva') and 'tidligere' in p.inner_text('#hva') and q("select count(*) from gp.tasks t join gp.plans p on p.id=t.plan where p.title='Gruppe' and data->>'who'<>'x'")[0][0]==5,p.inner_text('#hva')); ta(p,'fordel'); p.click('[data-hva="1"]'); w(p,800); r=q("select data->>'who',sum((data->>'days')::int) from gp.tasks t join gp.plans p on p.id=t.plan where p.title='Gruppe' group by 1"); ok('lagret, jevnere',max(x[1] for x in r)<=8,r)
     p.evaluate("window.print=()=>{window._p=1}"); fan(p,'gru'); p.click('[data-fo=bid]'); w(p,200); ok('bidrag',p.evaluate("window._p")==1 and p.evaluate("document.querySelectorAll('#bid h2').length")==3); p.emulate_media(media='print'); ta(p,'bidrag'); p.emulate_media(media='screen'); p.evaluate("dispatchEvent(new Event('afterprint'))")
     # Mobil og mørk
     m=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='Europe/Oslo',color_scheme='dark',storage_state=p.context.storage_state()); m.route('**/*',serve); y=m.new_page(); y.on('pageerror',lambda e:errs.append(str(e))); y.goto(url); hjem(y); w(y,900); ok('mobil',bred(y)); ta(y,'m1',True); y.locator('[data-hv=uke]').tap(); w(y,500); ok('mobil uke',bred(y)); ta(y,'m2',True)

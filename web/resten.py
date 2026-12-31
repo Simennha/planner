@@ -75,11 +75,12 @@ with sync_playwright() as pw:
     def opp(p,pw='x',navn=None):
         p.click('#np-k'); 
         if navn: p.fill('#np-t',navn)
+        if pw and not p.is_visible('#np-p'): p.click('#type [data-s="0"]')
         if pw: p.fill('#np-p',pw)
         p.click('#np-ok'); p.wait_for_selector('#fane:not([hidden]) button'); w(p)
 
 
-    p=ny(); reg(p,'kari@example.com','Kari'); hjem(p); w(p,500); ok('tom forside tilbyr eksempel',p.is_visible('#pl a[href="#eksempel"]')); p.click('#pl a'); p.wait_for_selector('#plan .bl:visible'); w(p,500); ok('eksempelet åpnes','fagverksbro' in p.inner_text('#title')); p.click('#hjem'); hjem(p); ok('tilbake til egne prosjekter','Hei, Kari' in p.inner_text('#title'))
+    p=ny(); reg(p,'kari@example.com','Kari'); hjem(p); w(p,500); ok('tom forside tilbyr eksempel',p.is_visible('#pl a[href="#eksempel"]')); p.click('#pl a'); p.wait_for_selector('#plan .bl:visible'); w(p,500); ok('eksempelet åpnes','fagverksbro' in p.inner_text('#title')); p.click('#hjem'); hjem(p); ok('tilbake til egne prosjekter',p.is_visible('#idag-s'))
     sett=lambda i,v:p.evaluate("([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}",[i,v])
     for nr,(navn,ant,a,b2,helg,solo) in enumerate((('Labrapport',4,'2027-01-11','2027-02-05',False,False),('Prosjektoppgave',3,'2027-01-11','2027-04-16',False,False),('Bacheloroppgave',2,'2027-01-11','2027-05-20',False,False),('Labrapport',1,'2027-01-11','2027-01-29',True,True))):
         p.evaluate("location.hash='#nytt'"); p.wait_for_selector('#new:not([hidden])'); w(p,300); p.click(f'#type [data-s="{int(solo)}"]'); p.set_checked('#helg',helg); p.click('#new [data-o="mal"]'); p.select_option('#ma-v',label=navn)
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
         if nr in(0,2): p.screenshot(path=f'u{nr+2}.png',full_page=True)
         p.click('#hjem'); hjem(p); w(p,300)
     # utseende
-    p.evaluate("location.hash='#profil'"); p.wait_for_selector('#mork'); w(p,300); p.click('#mork [data-mm="dark"]'); bg=lambda:p.evaluate("getComputedStyle(document.body).backgroundColor"); m1=bg(); p.reload(); p.wait_for_selector('#mork'); ok('mørkt huskes',m1==bg()=='rgb(23, 26, 32)',(m1,bg()))
+    p.evaluate("location.hash='#profil'"); p.wait_for_selector('#mork'); w(p,300); p.click('#mork [data-mm="dark"]'); bg=lambda:p.evaluate("getComputedStyle(document.body).backgroundColor"); m1=bg(); p.reload(); p.wait_for_selector('#mork'); ok('mørkt huskes',m1==bg()=='rgb(16, 35, 61)',(m1,bg()))
     if __import__('os').path.exists('/tmp/lf/axe/package/axe.min.js'):
         ax=open('/tmp/lf/axe/package/axe.min.js').read()
         for sti,m in(('#eksempel','dark'),('','dark'),('#eksempel','light'),('','light')):
