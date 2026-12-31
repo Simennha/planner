@@ -102,3 +102,12 @@
 - Appen er én studieplass for hver enkelt. Gruppeprosjekter er noe man kobler på. «Bare for meg» er standard, og en fil med flere personer gir gruppeprosjekt av seg selv.
 - I gruppa er appen et verktøy for å koordinere: hvem har ansvar for hva, og ett sted for beskjeder, lenker, filer og møter («Felles»). Vis aldri hvem som har brukt mest tid eller gjort mest.
 - «Be om gjennomlesing» lager en vanlig oppgave hos en annen, så varsel, avhengighet og angre virker som ellers.
+
+## v31: Fokus
+
+- Treet og skogen kommer fra artefactet Focus. `fokus.js` er tegneren og timerreglene derfra, lastet bare når noen bruker dem. `skog.js` er koblingen til siden og legges inn av `del58.py`.
+- Bildet er pikselkunst på blåkopi, også om dagen. Bare trærne har farge. Rammen, knappene og skriften er sidens egne.
+- Hver bruker har sin egen skog (`gp.studie`, `slag = 'tre'`). Den vises aldri til andre, og det finnes ingen sammenligning.
+- Klokka følger virkelig tid, også når siden er lukket. Økten som går, ligger på enheten. Ferdige trær ligger på kontoen.
+- Avbrytes økten tidlig, spør siden først og sier om treet blir med i skogen.
+- Sperring av nettsteder og programmer er ikke med, fordi en nettside ikke kan se hva som ellers er åpent.

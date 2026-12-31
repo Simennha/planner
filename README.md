@@ -18,6 +18,7 @@ Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen, vedleggene og se
 | `vercel.json`, `verktoy/vercel.sh` | Byggeskript og innstillinger for Vercel |
 | `web/*.py` ellers | Tester i nettleser mot en lokal database |
 | `web/katex.js` | KaTeX 0.19.6 (MIT), uendret. Tegner formlene i notatene, og hentes bare når et notat har en formel |
+| `web/fokus.js`, `web/skog.js` | Fokus: `fokus.js` tegner treet og styrer timeren (fra artefactet Focus, hentes bare ved bruk), `skog.js` kobler det til siden. Skogen lagres per bruker, se `db/v24.sql` |
 | `web/DESIGN.md` | Regler for utseende og oppførsel |
 | `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen |
 | `db/*.ts` | Serverfunksjonene `epost`, `fil`, `kalender` og `hent` |

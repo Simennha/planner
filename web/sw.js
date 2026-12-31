@@ -1,5 +1,5 @@
 // Siden virker uten nett: nettet brukes først, og siste kopi når det ikke svarer
-const K = 'gp-1', FAST = ['/', '/app.js', '/manifest.webmanifest', '/ikon-192.png'];
+const K = 'gp-1', FAST = ['/', '/app.js', '/fokus.js', '/manifest.webmanifest', '/ikon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(K).then((c) => c.addAll(FAST)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k !== K).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

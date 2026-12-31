@@ -1,11 +1,11 @@
 // Fag: notater, repetisjon og fokusøkt. Alt ligger på enheten, og sendes i bakgrunnen
 Object.assign(FEIL, { studie_fullt: 'Det er ikke plass til flere notater og kort. Slett noe du ikke trenger.', notat_langt: 'Notatet er for langt. Del det i to.' });
-const tomSt = () => ({ fag: {}, notat: {}, kort: {} }), lesLs = (k, t) => { try { return JSON.parse(ls.get(k)) || t; } catch { return t; } };
-let stu = tomSt(), stKo = {}, stKlar = false, stSender = false, stT = 0, stEn = false, rep = {}, fagV = '', stHentet = false, notV = null, notR = false, repV = null, repS = false, okt = null, fagNy = false;
+const tomSt = () => ({ fag: {}, notat: {}, kort: {}, tre: {} }), lesLs = (k, t) => { try { return JSON.parse(ls.get(k)) || t; } catch { return t; } };
+let stu = tomSt(), stKo = {}, stKlar = false, stSender = false, stT = 0, stEn = false, rep = {}, fagV = '', stHentet = false, notV = null, notR = false, repV = null, repS = false, fagNy = false;
 const stLagreLokalt = () => { ls.set('c-studie', JSON.stringify(stu)); ls.set('c-stko', JSON.stringify(stKo)); };
 const stLegg = (q, d) => { const [c, id] = q.split('/'); if (d) stu[c][id] = { ...d, rev: stu[c][id]?.rev || d.rev || 0, e: d.e || new Date().toISOString() }; else delete stu[c][id]; };
-const stApneLokalt = () => { if (stKlar) return; stKlar = true; stu = { ...tomSt(), ...lesLs('c-studie', {}) }; stKo = { ...lesLs('c-stko', {}), ...stKo }; okt = lesLs('c-okt', null); for (const q in stKo) stLegg(q, stKo[q]); stSend(); };
-const stTom = () => { clearTimeout(stT); stu = tomSt(); stKo = {}; stKlar = false; rep = {}; notV = repV = okt = null; fagV = ''; stHentet = false; };
+const stApneLokalt = () => { if (stKlar) return; stKlar = true; stu = { ...tomSt(), ...lesLs('c-studie', {}) }; stKo = { ...lesLs('c-stko', {}), ...stKo }; for (const q in stKo) stLegg(q, stKo[q]); stSend(); };
+const stTom = () => { clearTimeout(stT); stu = tomSt(); stKo = {}; stKlar = false; rep = {}; notV = repV = null; fokTom(); fagV = ''; stHentet = false; };
 // Siste utgave av hver ting ligger i køen, så et langt notat skrevet uten nett blir én endring
 const stSend = async () => {
   clearTimeout(stT); if (stSender || !user || user.gjest) return; stSender = true; const tok = user.token;
@@ -89,15 +89,9 @@ const drawFag = () => {
   // Kortene
   const k = repV && stu.kort[repV[0]]; $('rp').hidden = !repV; if (repV) html('rp', k ? `<p class="gjo"><span>${repV.length === 1 ? 'Siste kort' : repV.length + ' kort igjen'}</span><span>${esc([stu.fag[k.f] && fagK(stu.fag[k.f].t), stu.notat[k.n]?.t].filter(Boolean).join(', '))}</span></p><div class="md rk">${mdT(k.s)}</div>${repS ? `<div class="md rk">${mdT(k.v)}</div><div class="row"><button type="button" class="b" data-kan="0">Kunne ikke</button><button type="button" class="b p" data-kan="1">Kunne det</button></div>` : '<div class="row"><button type="button" class="b p" data-svar="1">Vis svaret</button></div>'}<div class="rb"><button type="button" class="pl-k" data-slutt="1">Avslutt</button><button type="button" class="pl-k" data-kslett="1">Slett kortet</button></div>` : '<p class="nl">Ferdig for i dag.</p><div class="row"><button type="button" class="b" data-slutt="1">Tilbake til notatene</button></div>');
 };
-// Fokusøkt. Slutten er et klokkeslett, så en sovende fane ikke stopper tiden
-const drawOkt = () => { html('fg-f', `<p class="gjo"><span>Fokusøkt</span></p>${okt ? '<p class="ok-t"><b id="ok-t" role="timer"></b></p><div class="row"><button type="button" class="b" data-okt="0">Avslutt</button></div>' : '<div class="row"><button type="button" class="b" data-okt="25">25 min</button><button type="button" class="b" data-okt="50">50 min</button></div>'}`); tikk(); };
-const oktSlutt = () => { okt = null; ls.set('c-okt', ''); document.title = 'Gruppeplan'; render(); };
-let lyd = null;
 // En annen leser gjennom før det regnes som ferdig: den med minst igjen får oppgaven, og varselet kommer av seg selv
 const LES = 'Les gjennom: ', lesere = (m) => m.people.filter((w) => w.tatt && w.id !== me).map((w) => ({ id: w.id, n: m.base[w.id].filter((k) => !m.T[k].done).reduce((a, k) => a + m.T[k].days, 0) })).sort((a, b) => a.n - b.n), harLes = (m, id) => Object.values(m.T).some((t) => t.title.startsWith(LES) && (t.deps || []).includes(id)), kanLes = (m, id) => !solo && !hva && !m.T[id].title.startsWith(LES) && !harLes(m, id) && lesere(m).length > 0;
 const beLes = (id) => { const m = M, w = lesere(m)[0], t = m.T[id]; if (!w) return; commit([['tasks/t' + rid(), { title: (LES + t.title).slice(0, 60), days: 1, who: w.id, home: w.id, av: me, pos: lastPos(w.id), done: false, desc: '', deps: [id], sjekk: [] }]]); toast(m.name[w.id] + ' er bedt om å lese gjennom.'); }; const pip = () => { try { for (const t of [0, 0.35, 0.7]) { const o = lyd.createOscillator(), g = lyd.createGain(); g.gain.value = 0.12; o.frequency.value = 660; o.connect(g).connect(lyd.destination); o.start(lyd.currentTime + t); o.stop(lyd.currentTime + t + 0.2); } } catch {} };
-const tikk = () => { if (!okt) return; const r = Math.ceil((okt.s + okt.m * 6e4 - Date.now()) / 1000); if (r <= 0) { pip(); oktSlutt(); toast('Økten er ferdig.'); return; } const t = two(Math.floor(r / 60)) + ':' + two(r % 60); if ($('ok-t')) $('ok-t').textContent = t; document.title = t + ' | Gruppeplan'; };
-setInterval(() => { if (user && !user.gjest) tikk(); }, 1000);
 
 // Kort lages av Claude utenfor appen: kopier notatet, lim inn svaret
 const kortP = (n) => ['Lag 5 til 10 spørsmål for aktiv gjenkalling fra notatet nederst.', 'Spør om forståelse og bruk framfor definisjoner. Ett poeng per spørsmål, med korte svar som kan sjekkes. Bruk bare det som står i notatet, og si fra utenfor kodeblokken hvis noe der er feil. Skriv matematikk i LaTeX med $...$. Skriv på samme språk som notatet.', 'Svar med én kodeblokk der hvert kort ser slik ut:', '', 'S: Hvorfor må en funksjon være kontinuerlig for å være deriverbar?', 'V: Grenseverdien av differenskvotienten finnes bare hvis $f(x) \\to f(a)$.', '', 'Notat: ' + n.t, '', n.x].join('\n');
@@ -154,7 +148,6 @@ $('fg-ol').onclick = async (e) => { const q = e.target.closest('[data-o]')?.data
 $('fg-nb').onclick = () => { const t = $('fg-nn').value.replace(/\s+/g, ' ').trim(), f = stu.fag[fagV]; if (t && f && t !== f.t) angre('Faget er endret.', stLagre([['fag/' + fagV, { ...f, t }]])); };
 $('fg-sl').onclick = () => { const f = stu.fag[fagV]; if (f) angre('Faget er slettet. Notatene ligger under «Alle».', stLagre([['fag/' + fagV, null]])); };
 $('fg-r').onclick = (e) => { if (!e.target.dataset.rep) return; stNaa(); repV = repNaa(fagV === '' ? undefined : fagV); repS = false; notV = null; fagHash('#fag/repetisjon'); render(); if (uk()) scrollTo({ top: 0 }); };
-$('fg-f').onclick = (e) => { const m = e.target.dataset.okt; if (m === undefined) return; if (m === '0') { oktSlutt(); return; } try { lyd ??= new AudioContext(); } catch {} okt = { s: Date.now(), m: +m }; ls.set('c-okt', JSON.stringify(okt)); render(); };
 $('nt-x').oninput = $('nt-t').oninput = notSkriv; $('nt-x').onblur = $('nt-t').onblur = stNaa;
 $('nt-b').onclick = lukkNot; $('nt-r').onclick = () => { stNaa(); notR = !notR; render(); if (notR) $('nt-x').focus(); };
 $('nt-f').onchange = (e) => { const n = stu.notat[notV]; if (n) stLagre([['notat/' + notV, { ...n, f: e.target.value }], ...Object.entries(stu.kort).filter(([, k]) => k.n === notV).map(([id, k]) => ['kort/' + id, { ...k, f: e.target.value }])]); };

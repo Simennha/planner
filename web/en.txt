@@ -1050,3 +1050,47 @@ Holder på,|Working on it,
 Etterpå,|Next,
 Er med|Helping
 oppgaver ferdig.|tasks finished.
+Fokus|Focus
+Lind|Linden
+Gran|Spruce
+Bjørk|Birch
+Kirsebær|Cherry
+Lønn|Maple
+Pil|Willow
+Skogen din|Your forest
+Åpne fokusøkten|Open the focus session
+Alle rundene er ferdige. Treet står i skogen din.|All rounds are done. The tree stands in your forest.
+Økten er ferdig. Treet står i skogen din.|The session is over. The tree stands in your forest.
+Runde|Round
+Runder|Rounds
+Pausen er over.|The break is over.
+Klar for neste runde|Ready for the next round
+Lang pause|Long break
+Pause|Break
+Satt på pause|Paused
+Treet blir med i skogen slik det er nå.|The tree joins the forest as it is now.
+Treet blir ikke med i skogen.|The tree does not join the forest.
+Ja, avslutt|Yes, stop
+Hopp over pausen|Skip the break
+Start neste runde|Start next round
+Fullskjerm|Full screen
+Trykk på et tre for å se når det vokste.|Press a tree to see when it grew.
+Fullfør en økt, så står det første treet her. Lengre økter gir større trær.|Finish a session and the first tree stands here. Longer sessions give bigger trees.
+Endre rundene|Change the rounds
+Minutter per runde|Minutes per round
+Treet vokser mens klokka går. Når økten er ferdig, blir det stående i skogen din.|The tree grows while the clock runs. When the session is over, it stays in your forest.
+Skogen er bare din. Ingen andre ser den.|The forest is yours alone. Nobody else sees it.
+Lengre økter gir større trær. I pomodoro vokser det samme treet gjennom alle rundene.|Longer sessions give bigger trees. In Pomodoro, the same tree grows through all the rounds.
+Dra i bildet for å se treet fra en annen side.|Drag the picture to see the tree from another side.
+Klokka går videre selv om du lukker siden.|The clock keeps running even if you close the page.
+Treet ditt|Your tree
+Type økt|Type of session
+Én økt|One session
+Lyd når en økt eller pause er over|Sound when a session or break is over
+runder på|rounds of
+minutter, med|minutes, with
+minutter pause mellom. Hele settet gir ett tre.|minute breaks between. The whole set gives one tree.
+er ferdig. Ta en pause.|is done. Take a break.
+tre|tree
+trær|trees
+Pomodoro|Pomodoro
