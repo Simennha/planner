@@ -1,0 +1,6 @@
+{
+  "name": "gruppeplan",
+  "private": true,
+  "scripts": { "bygg": "sh verktoy/bygg.sh", "test": "sh tester/kjor.sh" },
+  "devDependencies": { "acorn": "8.15.0", "axe-core": "4.11.0" }
+}

@@ -664,7 +664,6 @@ Legg om planen med Claude|Rework the plan with Claude
 Lim planen inn i en chat med Claude, og skriv endringene du vil ha nederst. Filen du får tilbake, blir et nytt prosjekt.|Paste the plan into a chat with Claude, and write the changes you want at the bottom. The file you get back becomes a new project.
 Planen som CSV|The plan as CSV
 Oppgaver, personer og frister|Tasks, people and deadlines
-Gjøremål|To-dos
 Filer|Files
 Legg ved fil|Attach file
 Kommentarer|Comments
@@ -1094,3 +1093,191 @@ er ferdig. Ta en pause.|is done. Take a break.
 tre|tree
 trær|trees
 Pomodoro|Pomodoro
+Ingen feil er logget siste uke.|No errors were logged in the last week.
+feil er logget siste uke. De ligger i tabellen gp.feil.|errors were logged in the last week. They are in the table gp.feil.
+Høyest|Highest
+på en uke|in a week
+Som for en uke siden|Same as a week ago
+Trær|Trees
+Prosjekter i bruk siste 7 dager|Projects in use, last 7 days
+Gruppeprosjekter|Group projects
+Nye brukere per dag|New users per day
+Brukere i alt|Users in total
+Aktive i dag|Active today
+Aktive siste 7 dager|Active, last 7 days
+For eksempel «Øving 3 TMA4100 fredag».|For example “Exercise 3 TMA4100 friday”.
+Skriv inn den første fristen|Enter your first deadline
+Lim inn én lenke, så kommer undervisning og frister av seg selv.|Paste one link, and classes and deadlines arrive by themselves.
+Koble til timeplanen|Connect your timetable
+Da havner timeplan, oppgaver og notater på rett sted.|Then your timetable, tasks and notes end up in the right place.
+Legg til fagene dine|Add your courses
+Takk, meldingen er sendt.|Thank you, your message was sent.
+Ser du ikke filen? Trykk på navnet og logg inn i OneDrive, eller be eieren dele den med gruppa.|Can't see the file? Press its name and sign in to OneDrive, or ask the owner to share it with the group.
+Skal filen vises her, legg inn innbyggingskoden fra OneDrive i stedet for lenken.|To show the file here, add the embed code from OneDrive instead of the link.
+Fil i OneDrive|File in OneDrive
+Mappe|Folder
+Video|Video
+Bilde|Image
+Åpne i OneDrive|Open in OneDrive
+Feil passord. Ingenting er endret.|Wrong password. Nothing was changed.
+Passordet er for lett å gjette. Velg noe andre ikke kommer på.|The password is too easy to guess. Choose something others won't think of.
+Prosjektet har plass til 300 lenker. Fjern noen først.|The project has room for 300 links. Remove some first.
+Lenken må være fra OneDrive eller SharePoint. Kopier den fra «Del» i OneDrive.|The link must be from OneDrive or SharePoint. Copy it from “Share” in OneDrive.
+Hopp til innhold|Skip to content
+Gi tilbakemelding|Give feedback
+Minst 8 tegn.|At least 8 characters.
+Kontakt|Contact
+Kom i gang|Get started
+Telles én gang i døgnet. Bare antall lagres, ikke hvem.|Counted once a day. Only totals are stored, not who.
+Kopier tallene til Excel|Copy the numbers to Excel
+Meldinger|Messages
+Slik finner du lenkene|How to find the links
+Canvas: åpne «Kalender» i menyen, trykk «Kalenderstrøm» og kopier adressen. Den gir deg fristene.|Canvas: open “Calendar” in the menu, press “Calendar Feed” and copy the address. It gives you the deadlines.
+Timeplanen: logg inn i TP, velg fagene dine, trykk «Abonner» og kopier adressen. Den gir deg undervisning og rom.|Timetable: sign in to TP, choose your courses, press “Subscribe” and copy the address. It gives you classes and rooms.
+Lim inn én om gangen i feltet under. Ikke del adressene med andre.|Paste one at a time in the field below. Do not share the addresses with others.
+Dataene dine|Your data
+Alt som er lagret om deg: notater, kort, oppgaver, møter og skogen.|Everything stored about you: notes, cards, tasks, meetings and the forest.
+Last ned alt|Download everything
+Spørsmål eller feil|Questions or problems
+Logg ut på alle enheter|Sign out on all devices
+Passordet ditt nå|Your current password
+Hva gjelder det?|What is it about?
+Noe virker ikke|Something doesn't work
+Innhold som bør fjernes|Content that should be removed
+Melding|Message
+E-post, hvis du vil ha svar|Email, if you want a reply
+Filer i OneDrive|Files in OneDrive
+Lenke eller innbyggingskode fra OneDrive|Link or embed code from OneDrive
+Slik finner du lenken|How to find the link
+Åpne filen i OneDrive på nett og velg «Del».|Open the file in OneDrive on the web and choose “Share”.
+Velg at gruppa di, eller alle med lenken, kan se den. Kopier lenken.|Let your group, or anyone with the link, view it. Copy the link.
+For PDF og bilder velger du «Bygg inn» i stedet og kopierer koden, så vises filen her.|For PDFs and images, choose “Embed” instead and copy the code, and the file shows here.
+Statistikk|Statistics
+Ingen meldinger ennå.|No messages yet.
+Personvern|Privacy
+Innhold|Content
+Forslag|Suggestion
+Feil|Error
+Brukeren er slettet.|The user is deleted.
+Slett for alltid|Delete forever
+Dette blir borte for alltid: notatene, kortene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This is gone forever: your notes, cards, forest, to-dos, comments, and projects where nobody else has an account.
+Oppgavene dine i gruppeprosjekter blir stående, men navnet ditt byttes til «Tidligere medlem».|Your tasks in group projects stay, but your name changes to “Tidligere medlem” (former member).
+Bytt e-post|Change email
+etterpå.|from then on.
+Du logger inn med|You sign in with
+Bytt passord|Change password
+Skriv passordet du har nå. Du blir logget ut på andre enheter.|Enter your current password. You will be signed out on other devices.
+Ved å lage bruker godtar du|By creating an account you accept
+vilkårene|the terms
+Vilkår|Terms
+Ingen andre har bruker, så prosjektet legges i papirkurven for alle. Du kan hente det tilbake fra startsiden i 30 dager.|Nobody else has an account, so the project goes to the trash for everyone. You can restore it from the home page for 30 days.
+Du mister tilgangen. Oppgavene dine blir stående hos gruppa.|You lose access. Your tasks stay with the group.
+Slipp inn igjen|Let in again
+En ledig person kan fjernes når raden er tom. Den du fjerner, kommer ikke inn igjen før du slipper vedkommende inn.|An open place can be removed when its row is empty. Someone you remove cannot rejoin until you let them in.
+Nytt passord, minst 8 tegn|New password, at least 8 characters
+det den venter på|what it waits for
+hvem som er med|who takes part
+rekkefølgen|the order
+navnet|the name
+personen|the person
+varigheten|the duration
+beskrivelsen|the description
+fristen|the deadline
+tidligste start|the earliest start
+Oppgavene ville ventet på hverandre i ring. Fjern en av avhengighetene først.|The tasks would wait for each other in a circle. Remove one of the dependencies first.
+Bare gruppelederen og den som laget møtet, kan slette det.|Only the group leader and the person who made the meeting can delete it.
+Gruppelederen har fjernet deg fra prosjektet. Be om å bli sluppet inn igjen.|The group leader has removed you from the project. Ask to be let in again.
+Passordet for prosjektet må ha minst 8 tegn.|The project password must have at least 8 characters.
+Passord for prosjektet, minst 8 tegn|Project password, at least 8 characters
+er fjernet|has been removed
+skulle vært ferdig|should have been finished
+Ta vare på passordet. Glemmer du det, kan det ikke tilbakestilles ennå.|Keep your password safe. If you forget it, it cannot be reset yet.
+Laget av en student, ikke av NTNU.|Made by a student, not by NTNU.
+Laget og drevet av|Made and run by
+Ikke en del av NTNU.|Not part of NTNU.
+Gratis for studenter.|Free for students.
+Les om|Read about
+Flashcards|Flashcards
+Kortstokker|Decks
+Flashcards du øver på til eksamen. Importer en fil, eller skriv dem selv.|Flashcards to practise before the exam. Import a file, or write them yourself.
+Lag en kortstokk|Make a deck
+Dette blir borte for alltid: kortstokkene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This will be gone for good: your decks, forest, to-dos, comments and projects where nobody else has an account.
+Kortet er endret.|Card changed.
+Kortet er lagt til.|Card added.
+Fyll ut begge sidene.|Fill in both sides.
+Kortstokken er endret.|Deck changed.
+Kortstokken ligger i biblioteket. Alle kan søke den opp.|The deck is in the library. Anyone can search for it.
+Kortstokken er fjernet fra biblioteket. De som har lagt den til, beholder den.|The deck is removed from the library. Those who have added it keep it.
+Filen er for stor.|The file is too big.
+Ny kortstokk|New deck
+Fant ingen kort. Hver linje skal ha forside og bakside, med semikolon mellom.|Found no cards. Each line needs a front and a back, with a semicolon between.
+Kortstokken er laget.|Deck made.
+Ingen treff. Prøv emnekoden eller et kortere ord.|No matches. Try the course code or a shorter word.
+Det ligger ingen ferdige kortstokker her ennå.|There are no ready-made decks here yet.
+Biblioteket kan bare åpnes når du er på nett.|The library only opens when you are online.
+Kommer igjen om litt.|Coming back shortly.
+Til kortstokkene|To the decks
+Ta|Take
+Ingenting å øve på i dag.|Nothing to practise today.
+Ferdig for nå. Du gikk gjennom|Done for now. You went through
+Mellomrom viser svaret. 1 til 4 velger.|Space shows the answer. 1 to 4 choose.
+Lett|Easy
+Bra|Good
+Vanskelig|Hard
+Igjen|Again
+Bakside|Back
+Forside|Front
+Fjern fra biblioteket|Remove from the library
+Legg i biblioteket|Add to the library
+Oppdater i biblioteket|Update in the library
+Endre navn|Rename
+Last ned CSV|Download CSV
+Ferdig for i dag|Done for today
+Øv på|Practise
+å repetere|to review
+Du har ingen kortstokker ennå. Lag en selv, importer en fil eller hent en ferdig under.|You have no decks yet. Make one, import a file or get a ready-made one below.
+Du har ingen kortstokker ennå. Lag dem på en PC, så kan du øve på dem her.|You have no decks yet. Make them on a computer, and you can practise here.
+ikke øvd på|not practised
+- Bruk bare det som står i notatene, og skriv på samme språk. Er noe i notatene feil, si fra utenfor filen.|- Use only what is in the notes, and write in the same language. If something in the notes is wrong, say so outside the file.
+- Skriv matematikk i LaTeX mellom $ og $.|- Write maths in LaTeX between $ and $.
+- Sett anførselstegn rundt begge feltene, og skriv "" for anførselstegn inni et felt.|- Put quotation marks around both fields, and write "" for quotation marks inside a field.
+- Korte svar som kan sjekkes.|- Short answers that can be checked.
+- Ett poeng per kort. Spør om forståelse og bruk framfor definisjoner.|- One point per card. Ask about understanding and use rather than definitions.
+kort. Ta det viktigste først.|cards. Start with the most important.
+- Rundt|- About
+Regler:|Rules:
+Notatene:|The notes:
+Navn på kortstokken|Name of the deck
+"Hva er betingelsen for likevekt i et plant fagverk?";"Summen av krefter og momenter er null: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M = 0$"|"What is the condition for equilibrium in a plane truss?";"The sum of forces and moments is zero: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M = 0$"
+Lag flashcards av fagnotatene mine. Notatene ligger ved eller står nederst.|Make flashcards from my course notes. The notes are attached or at the bottom.
+Andre kort|Other cards
+Kortstokken finnes ikke lenger.|The deck no longer exists.
+Det er ikke plass til flere kort. Slett en kortstokk du ikke trenger.|There is no room for more cards. Delete a deck you do not need.
+En CSV-fil har forside og bakside på hver linje, med semikolon mellom. Tekstfiler fra Anki kan også importeres.|A CSV file has front and back on each line, with a semicolon between. Text files from Anki can be imported too.
+Formler skrives i LaTeX mellom $ og $.|Formulas are written in LaTeX between $ and $.
+Du får høyst 20 nye kort om gangen.|You get at most 20 new cards at a time.
+Svar for deg selv før du ser baksiden. «Igjen» viser kortet om litt, og de andre valgene viser hvor lenge det er til neste gang.|Answer before you see the back. “Again” shows the card shortly, and the other choices show how long until next time.
+En kortstokk kan være et fag, et tema eller noe helt annet.|A deck can be a course, a topic or something else entirely.
+Kortstokker lages og endres på en PC.|Decks are made and changed on a computer.
+Svar for deg selv før du ser baksiden. «Igjen» viser kortet om litt, «Lett» venter lengst.|Answer before you see the back. “Again” shows the card shortly, “Easy” waits the longest.
+Trykk på en kortstokk for å øve.|Tap a deck to practise.
+Flashcards til eksamen|Flashcards for the exam
+Lag egne kortstokker, importer dem eller hent ferdige. Kortene kommer igjen når du er i ferd med å glemme dem.|Make your own decks, import them or get ready-made ones. Cards come back when you are about to forget them.
+Lag kortstokker|Make decks
+Prompt til KI|Prompt for AI
+Fag eller tema, valgfritt|Course or topic, optional
+Fag eller tema|Course or topic
+Lag kortstokk|Make deck
+Velg en CSV-fil, eller lim inn teksten. Hver linje har forside og bakside, med semikolon mellom.|Choose a CSV file, or paste the text. Each line has a front and a back, with a semicolon between.
+Hva er enheten for spenning?;Pascal|What is the unit of stress?;Pascal
+Importer teksten|Import the text
+Velg fil|Choose file
+Velg fil med kort|Choose a file with cards
+Kopier prompten, lim den inn i en KI-chat og legg ved notatene dine. Svaret importerer du over.|Copy the prompt, paste it into an AI chat and attach your notes. Then import the answer above.
+Antall kort|Number of cards
+Ferdige kortstokker|Ready-made decks
+Søk på fag eller emnekode|Search by course or course code
+Legg til kort|Add card
+Søk i kortene|Search the cards
+Alt som er lagret om deg: kortstokker, oppgaver, møter og skogen.|Everything stored about you: decks, tasks, meetings and the forest.
+om den er ferdig|whether it is done

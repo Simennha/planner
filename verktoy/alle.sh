@@ -1,1 +1,0 @@
-cd /home/claude/gp/web; for t in uten idagt solo slett merk hjem gj ny nytt plan samarb resten tid engelsk skyv mote gjest dobb fiks frav frist velgtid fag; do timeout 170 sh kjor.sh $t; done > /tmp/alle.log 2>&1; echo FERDIG >> /tmp/alle.log

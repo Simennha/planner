@@ -28,8 +28,11 @@ export const les = (tekst: string, naa = new Date()) => {
 };
 // Bare vanlige nettadresser: ikke IP-er, porter, innlogging i adressen eller interne navn
 export const lovlig = (s: string) => { let x: URL; try { x = new URL(String(s).trim().replace(/^webcals?:/i, "https:")); } catch { return null; } const h = x.hostname.toLowerCase(); return x.protocol === "https:" && !x.port && !x.username && !x.password && /^[a-z0-9.-]+\.[a-z][a-z0-9-]+$/.test(h) && !/(^|\.)(localhost|local|internal|localdomain|lan|home|arpa|test|example|invalid|onion)$/.test(h) ? x : null; };
+// Et vanlig navn kan peke på en intern adresse
+export const intern = (ip: string) => /^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01])|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\./.test(ip) || /^(::1?$|f[cde]|::ffff:)/i.test(ip);
+const trygg = async (h: string) => { const D = (globalThis as any).Deno; for (const t of ["A", "AAAA"]) { let l: string[] = []; try { l = await D.resolveDns(h, t); } catch { continue; } if (l.some(intern)) return false; } return true; };
 const hentTekst = async (s: string) => {
-  let x = lovlig(s); for (let i = 0; i < 5; i++) { if (!x) throw { kode: "ugyldig_kalender" };
+  let x = lovlig(s); for (let i = 0; i < 5; i++) { if (!x) throw { kode: "ugyldig_kalender" }; if (!(await trygg(x.hostname))) throw { kode: "ugyldig_kalender" };
     const r = await fetch(x, { redirect: "manual", headers: { Accept: "text/calendar, text/plain;q=0.5", "User-Agent": "Gruppeplan/1.0 (kalenderabonnement)" }, signal: AbortSignal.timeout(12000) }).catch(() => { throw { kode: "kalender_nede" }; });
     if (r.status >= 300 && r.status < 400) { const l = r.headers.get("location"); await r.body?.cancel(); x = l ? lovlig(new URL(l, x).href) : null; continue; }
     if (!r.ok || !r.body) throw { kode: r.status === 404 || r.status === 401 || r.status === 403 || r.status === 410 ? "kalender_avvist" : "kalender_nede" };

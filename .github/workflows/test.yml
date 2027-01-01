@@ -1,0 +1,28 @@
+# Bygger siden og kjører alle testene ved hver push. Alt går mot en lokal database med testdata, aldri mot produksjon
+name: Bygg og test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TZ: Europe/Oslo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Bygg, og sjekk at de bygde filene er lagt med
+        run: sh verktoy/bygg.sh && git diff --exit-code
+      - name: Det Vercel gjør
+        run: sh verktoy/vercel.sh
+      - name: Databasen
+        run: |
+          [ -x /usr/lib/postgresql/16/bin/initdb ] || (sudo apt-get update && sudo apt-get install -y postgresql-16)
+          sudo pip3 install --break-system-packages playwright psycopg2-binary
+      - name: Testene
+        run: sudo env "PATH=$PATH" TZ="$TZ" sh tester/kjor.sh
+      - name: Sikkerhetskopi og gjenoppretting
+        run: sudo env "PATH=$PATH" sh tester/kopi.sh

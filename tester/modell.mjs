@@ -1,0 +1,25 @@
+import fs from 'fs'; import vm from 'vm'; const kal=await import('../db/kalender.ts');
+const src=fs.readFileSync(new URL('../pc/modell.js',import.meta.url),'utf8')+'\n;globalThis.ut=(d)=>{D=d;me="k";const m=model(d);return {L:m.L,ende:fmt(m,m.ende-1),kind:m.kind,bad:m.bad,feil:[...m.feil]}};globalThis.hu=hurtig';
+const RD=Date; const F=(iso)=>class extends RD{constructor(...a){a.length?super(...a):super(iso)}static now(){return +new RD(iso)}};
+export const app=(d,iso)=>{const c={Date:F(iso),Math,Object,Set,Map,JSON,Infinity,RegExp,String,Number,console,performance};c.globalThis=c;vm.createContext(c);vm.runInContext('let me;'+src,c);return c.ut(d)};
+export const hu=(v,iso)=>{const c={Date:F(iso),Math,Object,Set,Map,JSON,Infinity,RegExp,String,Number,performance};c.globalThis=c;vm.createContext(c);vm.runInContext('let me;'+src,c);return JSON.parse(JSON.stringify(c.hu(v)))};
+let feil=0; const ok=(t,a,b)=>{const g=JSON.stringify(a)===JSON.stringify(b); if(!g) feil++; console.log(g?'OK  ':'FEIL',t,g?'':JSON.stringify(a)+' ventet '+JSON.stringify(b))};
+const P=(p,pp,T)=>{const d={plan:{helg:true,end:'',milepaeler:[],...p}};for(const k in pp)d['people/'+k]=pp[k];for(const t of T)d['tasks/'+t.id]=t;return d};
+const t=(id,title,who,days,deps,pos,x={})=>({id,title,who,days,deps,pos,done:false,due:'',fra:'',gjort:'',sjekk:[],...x});
+const pp={k:{name:'Kari',pos:1,borte:[]},o:{name:'Ola',pos:2,borte:[]},s:{name:'Siri',pos:3,borte:[]}};
+const T=[t('1','Laster','k',3,[],1),t('2','Geometri','o',4,[],1),t('3','Stavkrefter','k',4,['1','2'],2),t('4','Rapport','s',4,['3'],1),t('5','Tegninger','o',4,['2'],2),t('6','Konklusjon','k',2,['4'],3)];
+const r=app(P({start:'2026-12-26',end:'2027-01-25'},pp,T),'2027-01-01T12:00:00');
+ok('prognosen venter på andre',r.ende,'11. jan.'); ok('Stavkrefter, Rapport, Konklusjon',['3','4','6'].map(k=>[r.L[k].s,r.L[k].e]),[[7,11],[11,15],[15,17]]); ok('ingenting i konflikt',[r.bad.length,r.feil.length],[0,0]); ok('det som venter, er ikke i gang',[r.kind[3],r.kind[4]],['blue','blue']);
+ok('før prosjektstart er ingenting i gang',Object.values(app(P({start:'2027-02-01'},pp,T),'2027-01-01T12:00:00').kind).every(k=>k==='blue'),true);
+{ const q=app(P({start:'2026-12-26'},pp,[t('a','A','k',2,['b'],1),t('b','B','k',2,[],2)]),'2026-12-26T12:00:00'); ok('feil rekkefølge i raden er en ekte konflikt',q.bad,[['b','a']]); const z=app(P({start:'2026-12-26'},pp,[t('a','A','k',2,['b'],1),t('b','B','o',2,['a'],1)]),'2026-12-26T12:00:00'); ok('ring stopper ikke utregningen',z.bad.length,1); }
+const fr='2027-01-01T08:00:00',ti='2027-01-05T08:00:00'; // fredag og tirsdag
+ok('kl med kolon',hu('Levere øving i dag 13:00',fr),{t:'Levere øving',d:'2027-01-01',k:'13:00'}); ok('kl 13',hu('Levere øving i morgen kl 13',fr),{t:'Levere øving',d:'2027-01-02',k:'13:00'}); ok('møte',hu('Møte med Per mandag kl. 10.15',fr),{t:'Møte med Per',d:'2027-01-04',k:'10:15',h:true});
+ok('neste fredag på en fredag',hu('Rapport neste fredag',fr),{t:'Rapport',d:'2027-01-08'}); ok('neste fredag på en tirsdag',hu('Rapport neste fredag',ti),{t:'Rapport',d:'2027-01-08'}); ok('next friday',hu('Report next friday',fr),{t:'Report',d:'2027-01-08'}); ok('fredag på en fredag',hu('Rapport fredag',fr),{t:'Rapport',d:'2027-01-01'}); ok('dato er ikke klokkeslett',hu('Rapport 12.1',fr),{t:'Rapport',d:'2027-01-12'}); ok('hver tirsdag',hu('Øving hver tirsdag kl 12',fr),{t:'Øving',d:'2027-01-05',g:'1',k:'12:00'}); ok('uten tid',hu('Les kapittel 13',fr),{t:'Les kapittel 13'}); ok('innen kl',hu('Lever innen kl. 14.00 torsdag',fr),{t:'Lever',d:'2027-01-07',k:'14:00'});
+// tilfeldige planer: appen og kalenderen skal gi samme datoer
+let n=0,ulik=0; const rnd=(k)=>Math.floor(Math.random()*k);
+for(let r=0;r<400;r++){ const helg=!!rnd(2),pid=['k','o','s'],pe={};for(const k of pid)pe[k]={name:k,pos:rnd(3),fra:rnd(4)?'':'2027-01-0'+(1+rnd(8)),borte:rnd(2)?[]:[{fra:'2027-01-0'+(1+rnd(6)),til:'2027-01-1'+rnd(5),t:'B'}]};
+ const N=3+rnd(9),TT=Array.from({length:N},(_,i)=>{const dn=!rnd(4);return t('t'+i,'T'+i,pid[rnd(3)],1+rnd(6),Array.from({length:rnd(3)},()=>'t'+rnd(N)).filter(x=>x!=='t'+i),rnd(5),{done:dn,gjort:dn&&rnd(2)?'2027-01-0'+(1+rnd(7)):'',fra:rnd(5)?'':'2027-01-'+(10+rnd(9))})});
+ const now='2027-01-'+(10+rnd(5))+'T12:00:00',a=app(P({start:'2026-12-29',helg},pe,TT),now), ics=kal.lag([{kode:'K',tittel:'X',start:'2026-12-29',slutt:null,helg,meg:'k',milepaeler:[],personer:pe,oppgaver:TT.map(x=>({...x,med:x.who==='k'?[]:['k']})),moter:[]}],new RD(now));
+ const dag0=Date.UTC(2026,11,29),dato=(i)=>{ if(helg)return new RD(dag0+i*864e5).toISOString().slice(0,10).replace(/-/g,''); const k=i+1; return new RD(dag0+(k-1+2*Math.floor(k/5))*864e5).toISOString().slice(0,10).replace(/-/g,'')};
+ for(const x of TT){ n++; const m=new RegExp('UID:K-'+x.id+'@[^]*?DTSTART;VALUE=DATE:(\\d+)\\r\\nDTEND;VALUE=DATE:(\\d+)').exec(ics); if(!m||m[1]!==dato(a.L[x.id].s)){ulik++; if(ulik<4)console.log('ULIK',x.id,m?.[1],dato(a.L[x.id].s))} } }
+ok(n+' tilfeldige oppgaver gir samme dato i appen og kalenderen',ulik,0); console.log('sjekker. FEIL:',feil); process.exit(feil?1:0);
