@@ -1,6 +1,6 @@
 # Henter regnestykket fra nettsiden, så PC-appen alltid viser den samme planen
 import re
-A=open('../web/app.js').read().split('\n'); I=open('../web/idag.js').read().split('\n')
+A=open('../web/app.js').read().split('\n'); I=A
 def l(p,S=A): return next(x for x in S if x.startswith(p))
 def mellom(a,b,S=A): i=next(n for n,x in enumerate(S) if x.startswith(a)); j=next(n for n,x in enumerate(S) if n>i and x==b); return '\n'.join(S[i:j+1])
 u='const u = {\n'+'\n'.join(l(p).rstrip()+',' for p in('iso(t) {','index(start, d) {','week(d) {'))+'\n};'

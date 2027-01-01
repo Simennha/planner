@@ -1,6 +1,6 @@
 # Personvern og vilkår. Publiseres først når navn og e-post står i ansvarlig.json
 import json as _j, os as _o, html as _h
-_w='/home/claude/gp/web/'; _a=_j.load(open(_w+'ansvarlig.json')) if _o.path.exists(_w+'ansvarlig.json') else {}
+_w=_o.path.dirname(_o.path.abspath(__file__))+'/'; _a=_j.load(open(_w+'ansvarlig.json')) if _o.path.exists(_w+'ansvarlig.json') else {}
 _kl=bool(_a.get('navn') and _a.get('epost')); _n=_h.escape(_a.get('navn') or '[navn]'); _e=_h.escape(_a.get('epost') or '[e-post]'); _e=f'<a href="mailto:{_e}">{_e}</a>'; _L=lambda u,t:f'<a href="{u}" rel="noopener noreferrer">{t}</a>'
 def _side(t,b): return '''<!DOCTYPE html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'''+t+''' | Gruppeplan</title><meta name="robots" content="noindex">

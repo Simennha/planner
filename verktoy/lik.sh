@@ -1,1 +1,0 @@
-cd /home/claude/gp/web; for i in 1 2 3 4 5 6 7 8; do sleep 8; n=0; for f in index.html: app.js:app.js en/app.js:en/app.js en/index.html:en forside.png:forside.png; do a=$(curl -s https://gruppeplan.vercel.app/${f#*:} | sha256sum); [ "$a" = "$(sha256sum < ${f%%:*})" ] && n=$((n+1)); done; [ $n = 5 ] && break; done; echo "$n av 5 like"

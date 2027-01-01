@@ -1,6 +1,6 @@
 // Finner all norsk tekst i appen: tekstbiter i maler og strenger i app.js, og tekst og attributter i index.html
 import fs from 'node:fs'; import {createRequire} from 'node:module';
-const req=createRequire('/tmp/x/'); const ac=req('acorn');
+const req=createRequire(import.meta.url); const ac=req('acorn');
 const js=fs.readFileSync('app.js','utf8'), ut=new Map(), legg=(t,h)=>{ if(!ut.has(t)) ut.set(t,h); };
 const ast=ac.parse(js,{ecmaVersion:'latest'}); const biter=[];
 const gaa=(n,f)=>{ if(!n||typeof n!=='object') return; if(Array.isArray(n)){ n.forEach((x)=>gaa(x,f)); return; } if(n.type==='Literal'&&typeof n.value==='string'&&f?.type!=='Property'|| n.type==='Literal'&&typeof n.value==='string'&&f?.value===n) biter.push([n.start,n.end,n.value]); if(n.type==='TemplateElement') biter.push([n.start,n.end,n.value.raw]); for(const k in n) if(k!=='type') gaa(n[k],n); };

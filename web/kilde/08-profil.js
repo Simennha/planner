@@ -1,0 +1,58 @@
+// Språk: valget huskes, og lenker fra andre åpnes på det språket du har valgt
+const SPRAK = 'nb'; { const v = ls.get('sprak'), til = v === 'en' ? '/en' : '/'; if (v && v !== SPRAK && ['/', '/en', '/en/'].includes(location.pathname)) location.replace(til + location.hash); }
+for (const a of document.querySelectorAll('[data-sprak]')) { a.toggleAttribute('aria-current', a.dataset.sprak === SPRAK); a.onclick = () => ls.set('sprak', a.dataset.sprak); }
+const dbT = (t) => t;
+// Mørkt eller lyst
+const SKRIPT = document.currentScript?.src; let utgave = '';
+const nyUtgave = async () => { if (!SKRIPT || !navigator.onLine) return; try { const e = (await fetch(SKRIPT, { method: 'HEAD', cache: 'no-cache' })).headers.get('etag'); if (!e || e === utgave) return; if (!utgave) { utgave = e; return; } const t = document.activeElement; if (pending || drag || under || lagret.ko().length || ark === 'ny' || (t && iFelt(t))) return; location.reload(); } catch {} };
+nyUtgave(); document.addEventListener('visibilitychange', () => { if (!document.hidden) nyUtgave(); }); setInterval(nyUtgave, 9e5);
+const LOGO = $('title').innerHTML;
+const visMork = () => { const v = ls.get('mork') || ''; v ? (document.documentElement.dataset.m = v) : delete document.documentElement.dataset.m; for (const b of $('mork').children) b.setAttribute('aria-pressed', b.dataset.mm === v); };
+$('mork').onclick = (e) => { const v = e.target.dataset.mm; if (v === undefined) return; ls.set('mork', v); visMork(); }; visMork();
+
+// Leselenke: planen uten bruker, kommentarer, filer og møter
+const lesInn = async (l) => { if (lesL === l) return; clear(); note(''); lesL = l; D = {}; pid = 'lese'; side = 'plan'; render(); try { await load(); } catch (e) { lesL = null; show('inn'); note(msg(e)); } };
+const drawLese = () => { $('lese').hidden = !owner; if (!owner) return; const a = leseA && location.origin + location.pathname + '#l=' + leseA; setHTML('lese-v', leseA ? `<div class="lenke" style="margin-top:12px"><input id="ll" readonly aria-label="Leselenke" value="${esc(a)}"><button type="button" class="b p" id="ll-k" data-ll="kopi">Kopier</button></div><p role="status" id="ll-s" class="small" style="margin-top:4px"></p><button type="button" class="b" id="ll-a" data-ll="av" style="margin-top:6px">Slå av lenken</button>` : `<div class="row"><button type="button" class="b" id="ll-h" data-ll="hent">${leseA === null ? 'Lag leselenke' : 'Hent leselenke'}</button></div>`); };
+$('lese').onclick = async (e) => { const l = e.target.dataset.ll; if (!l) return; if (l === 'kopi') { copy($('ll').value, $('ll-s'), $('ll')); return; } try { leseA = (await rpc('leselenke', { kode: pid, paa: l === 'av' ? false : null })).lenke; if (l === 'hent' && !leseA) leseA = (await rpc('leselenke', { kode: pid, paa: true })).lenke; e.target.blur(); render(); } catch (x) { note(msg(x)); } };
+
+// Historikk og papirkurv
+const drawHist = () => { const h = hist2; html('his-v', !h ? '<div class="row"><button type="button" class="b" data-his="0">Vis historikk</button></div>' : (h.kurv.length ? `<h3>Slettede oppgaver</h3><p class="small">Kan hentes tilbake i 30 dager.</p>${h.kurv.map((x) => `<div class="hl"><span>${esc(x.title)}<small>Slettet av ${esc(x.hvem)}, ${tidNaa(x.at)}</small></span><button type="button" class="b" data-kurv="${x.id}" aria-label="Hent tilbake ${esc(x.title)}">Hent tilbake</button></div>`).join('')}<h3 style="margin-top:18px">Endringer</h3>` : '') + (h.logg.length ? h.logg.map((x) => `<div class="hl"><span><strong>${esc(x.hvem)}</strong> ${esc(dbT(x.tekst))}<small>${tidNaa(x.at)}</small></span></div>`).join('') : '<p>Ingen endringer ennå.</p>') + (h.mer ? '<div class="row"><button type="button" class="b" data-his="1">Vis eldre</button></div>' : '')); };
+const hentHist = async (mer) => { const k = pid; try { const j = await rpc('historikk', { kode: k, eldre: mer ? hist2.logg.at(-1).id : null }); if (pid !== k) return; hist2 = { logg: mer ? hist2.logg.concat(j.logg) : j.logg, kurv: j.kurv, mer: j.logg.length === 40 }; drawHist(); } catch (x) { note(msg(x)); } };
+$('his').onclick = async (e) => { const { his, kurv } = e.target.dataset; if (his !== undefined) hentHist(his === '1'); else if (kurv) { e.target.disabled = true; try { await chain; await rpc('gjenopprett_oppgave', { kode: pid, id: +kurv }); await load(); await hentHist(); } catch (x) { note(msg(x)); hentHist(); } } };
+$('sl-l').onclick = async (e) => { const k = e.target.dataset.sl; if (!k) return; try { await rpc('gjenopprett_prosjekt', { kode: k }); await hentHjem(); } catch (x) { note(msg(x)); } };
+
+// Varsler: i menyen, og på enheten mens siden er åpen
+const settUleste = (n) => { const flere = n > uleste && varslK; uleste = n; varslK = true; $('meny-v').textContent = n || ''; $('meny-p').hidden = !n; $('meny-k').setAttribute('aria-label', n ? 'Meny, ' + n + (n === 1 ? ' nytt varsel' : ' nye varsler') : 'Meny'); if (flere) { if (side === 'hjem' && under === 'var') hentVarsler(); else if (document.hidden && ls.get('varsle') === '1') enhet(); } };
+let varslK = false; const enhet = async () => { try { const v = (await rpc('varsler', {})).find((x) => !x.lest); if (v && Notification.permission === 'granted') { const q = new Notification(v.prosjekt, { body: dbT(v.tekst), tag: 'gp-' + v.id }); q.onclick = () => { focus(); q.close(); location.hash = v.kode; }; } } catch {} };
+const drawVarsler = () => { const v = varsl; if (!v) return; html('v-l', v.length ? v.map((x, i) => `<button type="button" class="tr${x.lest ? '' : ' ny'}" data-vi="${i}"><i></i><span><b>${esc(dbT(x.tekst))}</b><small>${esc(x.prosjekt)}, ${tidNaa(x.at)}</small></span></button>`).join('') : '<p>Ingen varsler ennå. Du får beskjed når noen gir deg en oppgave, kommenterer, eller blir ferdig med noe du venter på.</p>'); };
+const hentVarsler = async () => { try { varsl = await rpc('varsler', {}); drawVarsler(); if (varsl.some((x) => !x.lest)) { await rpc('varsler_lest', {}); settUleste(0); } } catch (x) { if (x.kode !== 'ingen_bruker') note(msg(x)); } };
+$('v-l').onclick = async (e) => { const v = varsl?.[e.target.closest('[data-vi]')?.dataset.vi]; if (!v) return; await open(v.kode); if (v.oppgave && D['tasks/' + v.oppgave]) gaaTil(v.oppgave); };
+const visVp = () => { const kan = 'Notification' in window && !/Android|iPhone|iPad/.test(navigator.userAgent), paa = kan && ls.get('varsle') === '1' && Notification.permission === 'granted'; $('v-p').parentNode.hidden = !kan; $('v-p').textContent = paa ? 'Slå av varsler på denne enheten' : 'Vis varsler på denne enheten'; $('v-s').textContent = paa ? 'Varslene vises når Gruppeplan er åpen i en annen fane.' : ''; return paa; }; visVp();
+$('v-p').onclick = async () => { if (visVp()) ls.set('varsle', ''); else if (await Notification.requestPermission() === 'granted') ls.set('varsle', '1'); if (visVp()) return; if (Notification.permission === 'denied') $('v-s').textContent = 'Nettleseren blokkerer varsler fra siden. Du kan endre det i nettleserens innstillinger.'; };
+setInterval(() => { if (!user || user.gjest || lesL) return; if (side === 'hjem' && !document.hidden && under !== 'new') hentHjem(); else if (ls.get('varsle') === '1' && document.hidden) rpc('hjem', {}).then((j) => settUleste(j.varsler || 0), () => {}); }, 60000);
+
+// Filer på oppgaver
+// Søk og filter
+const FILT = { alle: ['Alle oppgaver', () => true], mine: ['Mine', (m, t) => t.who === me || t.med?.includes(me)], apne: ['Ikke ferdige', (m, t) => !t.done], sen: ['Forsinket', (m, t) => ['yellow', 'red'].includes(m.kind[t.id])], feil: ['Går ikke opp', (m, t) => m.feil.has(t.id)] };
+const drawSok = () => { if (ark !== 'sok') return; const m = M, q = $('sok-t').value.trim().toLowerCase(), v = $('sok-v').value || 'alle'; html('sok-v', Object.keys(FILT).filter((k) => me || k !== 'mine').map((k) => `<option value="${k}">${FILT[k][0]}</option>`).join('') + (solo ? '' : m.people.map((w) => `<option value="p:${esc(w.id)}">${esc(vn(w))}</option>`).join(''))) && ($('sok-v').value = v);
+  const f = v.startsWith('p:') ? (m2, t) => t.who === v.slice(2) || t.med?.includes(v.slice(2)) : (FILT[v] || FILT.alle)[1], l = Object.keys(m.L).filter((k) => f(m, m.T[k]) && (!q || (m.T[k].title + ' ' + (m.T[k].desc || '')).toLowerCase().includes(q))).sort((a, b) => m.L[a].s - m.L[b].s || m.L[a].k - m.L[b].k);
+  $('sok-n').textContent = l.length ? l.length + (l.length === 1 ? ' oppgave' : ' oppgaver') : 'Ingen treff.'; html('sok-l', l.slice(0, 200).map((k) => `<button type="button" class="tr" data-gaa="${esc(k)}"><i class="k-${m.kind[k]}"></i><span><b>${esc(m.T[k].title)}</b><small>${esc(m.name[m.T[k].who])}, ${fmt(m, m.L[k].s)} til ${fmt(m, m.L[k].e - 1)}</small></span></button>`).join('')); };
+$('sok-t').oninput = $('sok-v').onchange = () => drawSok();
+const gaaTil = (id) => { if (!M.L[id]) return; sel = id; visArk('opp'); if (uk()) { const w = $('uker').querySelector('.ub.on'); if (!w && !ukT[pid]) { ukT[pid] = true; render(); } $('uker').querySelector('.ub.on')?.scrollIntoView({ block: 'center' }); return; } $('box').scrollTo({ left: G.pad + M.L[id].s * G.D - 120 }); const y = $('box').getBoundingClientRect().top + M.L[id].k * G.pitch + G.top; if (y < 60 || y > innerHeight - 120) scrollBy({ top: y - innerHeight * 0.4 }); };
+$('sok-l').onclick = (e) => { const k = e.target.closest('[data-gaa]')?.dataset.gaa; if (k) gaaTil(k); };
+$('sok-k').onclick = () => visArk(ark === 'sok' ? null : 'sok');
+
+// Hele siden
+$('leg').innerHTML = $('alt-l').innerHTML = Object.keys(KIND).map((k) => `<span><i class="k-${k}"></i>${KIND[k]}</span>`).join('') + '<span><i class="feil"></i>Går ikke opp</span>';
+let feilN = 0; const feilet = (x) => { if (feilN++ > 2 || !x) return; const t = ((x.message || String(x)) + ' | ' + String(x.stack || '').split('\n').slice(0, 4).join(' ')).replace(/#[^\s:)]*/g, '').replace(/[0-9a-f]{16,}/g, '…').replace(/«[^»]*»/g, '«…»'); rpc('feil', { side: side + '/' + (fane || ''), melding: t.slice(0, 900), agent: navigator.userAgent }).catch(() => {}); };
+addEventListener('error', (e) => { if (e.error) feilet(e.error); }); addEventListener('unhandledrejection', (e) => { if (e.reason instanceof Error) feilet(e.reason); });
+// Prosjektet som er åpnet i sidepanelet på startsiden. Endringer der skal synes i tidslinjen med en gang
+let hjP = false; const pan = () => side === 'hjem' && !under && hjP && !!D.plan;
+const synkHjem = () => { const x = home.find((q) => q.code === pid); if (!x) return; const T = {}; for (const k in D) if (k.startsWith('tasks/')) T[k.slice(6)] = D[k]; const l = Object.values(T); x.oppgaver = T; x.tasks = l.length; x.done = l.filter((t) => t.done).length; x.moter = col('meetings'); };
+const tegnPan = () => { M = model(); if (me && !M.name[me]) me = null; const a = ark; $('sel').hidden = a !== 'opp'; $('ny').hidden = $('sok').hidden = true; $('mo').hidden = a !== 'mote'; $('ark').setAttribute('aria-label', a === 'mote' ? 'Møter' : 'Oppgave'); $('ark').hidden = false; drawSel(); drawSj(); drawFil(); drawKomm(); if (a === 'mote') drawMeet(); };
+const lukkPan = () => { nlagre(); unlive(); hjP = false; pid = null; D = {}; sel = null; ark = null; hist = []; $('sel').after($('sj')); };
+const hjApne = async (kode, oppg, mote) => {
+  if (hjP && pid === kode && D.plan) { if (oppg) { sel = oppg; visArk('opp'); } else visMote(mote); return; }
+  clear(); hjP = true; pid = kode; D = {}; sel = oppg; ark = oppg ? 'opp' : null; note(''); await chain; if (!hjP || pid !== kode) return;
+  try { await load(); if (mote && pid === kode) visMote(mote); else if (!uk()) $('alt-c').querySelector('.bl.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { if (pid === kode && hjP) { lukkPan(); render(); note(msg(e)); } }
+};
