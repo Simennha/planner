@@ -12,7 +12,7 @@ PERS=f"""<p>Gruppeplan er et gratis planleggingsverktøy for studenter. Her stå
 <h2>Hvem har ansvaret?</h2><p>{_n} er behandlingsansvarlig. Gruppeplan drives ikke av NTNU. Spørsmål sendes til {_e}.</p>
 <h2>Hva lagres, og hvor lenge?</h2><table><tr><th>Hva</th><th>Hvor lenge</th></tr>
 <tr><td>Navn, e-post og passord. Passordet lagres bare som en hash som ikke kan leses. Gjester oppgir bare navn.</td><td>Til du sletter brukeren</td></tr>
-<tr><td>Fag, notater, kort til repetisjon, gjøremål og trærne fra Fokus. Bare du ser dem.</td><td>Til du sletter dem eller brukeren</td></tr>
+<tr><td>Kortstokker, gjøremål og trærne fra Fokus, og fag og notater du har skrevet tidligere. Bare du ser dem.</td><td>Til du sletter dem eller brukeren</td></tr>
 <tr><td>Oppgaver, møter, referater, fravær, beskjeder og lenker i prosjekter. Andre kan skrive inn navnet ditt før du selv blir med.</td><td>Til prosjektet slettes. Slettede prosjekter kan hentes tilbake i 30 dager</td></tr>
 <tr><td>Kalenderlenken din, kryptert. Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.</td><td>Til du fjerner den</td></tr>
 <tr><td>Hvem som gjorde hva i et prosjekt.</td><td>60 dager</td></tr>
@@ -28,7 +28,7 @@ PERS=f"""<p>Gruppeplan er et gratis planleggingsverktøy for studenter. Her stå
 <h2>Hvem hjelper til med driften?</h2><ul><li>{_L('https://supabase.com/privacy','Supabase')} lagrer databasen. Den ligger i Stockholm.</li><li>{_L('https://vercel.com/legal/privacy-policy','Vercel')} leverer nettsiden.</li><li>{_L('https://www.brevo.com/legal/privacypolicy/','Brevo')} sender koder på e-post.</li></ul>
 <p>Supabase og Vercel er amerikanske selskaper, så opplysninger kan bli behandlet utenfor EØS. Overføringen bygger på EUs beslutning om USA eller på EUs standardvilkår.</p>
 <h2>Filer i OneDrive</h2><p>Gruppeplan lagrer ikke filer, bare lenken og navnet. Når en oppgave eller et notat viser en fil, henter nettleseren din den fra {_L('https://privacy.microsoft.com/privacystatement','Microsoft')}. Microsoft får da IP-adressen din og kan bruke egne informasjonskapsler. Hvem som får se filen, bestemmer eieren i OneDrive.</p>
-<h2>Lagring i nettleseren</h2><p>Nettleseren lagrer innloggingen, innstillinger og en kopi av dine egne fag og notater, så siden virker uten nett. Det er nødvendig for at siden skal virke, og kopien slettes når du logger ut. Gruppeplan bruker ingen informasjonskapsler selv.</p>
+<h2>Lagring i nettleseren</h2><p>Nettleseren lagrer innloggingen, innstillinger og en kopi av dine egne kort, så siden virker uten nett. Det er nødvendig for at siden skal virke, og kopien slettes når du logger ut. Gruppeplan bruker ingen informasjonskapsler selv.</p>
 <h2>Rettighetene dine</h2><p>Under «Profil» kan du laste ned alt som er lagret om deg, rette opplysninger og slette brukeren. Sletter du brukeren, byttes navnet ditt i prosjekter til «Tidligere medlem». Du kan også be om begrensning og protestere mot behandling som bygger på berettiget interesse. Skriv til {_e}, så får du svar innen en måned. Det gjelder også hvis noen har skrevet inn navnet ditt uten at du har bruker.</p>
 <p>Mener du at opplysningene behandles feil, kan du klage til {_L('https://www.datatilsynet.no','Datatilsynet')}.</p>"""
 VILK=f"""<p>Gruppeplan drives av {_n} og er gratis. Ved å bruke siden godtar du dette.</p>
@@ -43,7 +43,7 @@ PERS_EN=f"""<p>Gruppeplan is a free planning tool for students. This page explai
 <h2>Who is responsible?</h2><p>{_n} is the data controller. Gruppeplan is not run by NTNU. Send questions to {_e}.</p>
 <h2>What is stored, and for how long?</h2><table><tr><th>What</th><th>How long</th></tr>
 <tr><td>Name, email and password. The password is stored only as a hash that cannot be read. Guests give only a name.</td><td>Until you delete the account</td></tr>
-<tr><td>Subjects, notes, revision cards, to-dos and the trees from Focus. Only you see them.</td><td>Until you delete them or the account</td></tr>
+<tr><td>Flashcard decks, to-dos and the trees from Focus, and subjects and notes you wrote earlier. Only you see them.</td><td>Until you delete them or the account</td></tr>
 <tr><td>Tasks, meetings, minutes, absence, messages and links in projects. Others can enter your name before you join.</td><td>Until the project is deleted. Deleted projects can be restored for 30 days</td></tr>
 <tr><td>Your calendar link, encrypted. Name and room are stored only for teaching and exams. For other events, only the time is stored.</td><td>Until you remove it</td></tr>
 <tr><td>Who did what in a project.</td><td>60 days</td></tr>
@@ -59,7 +59,7 @@ PERS_EN=f"""<p>Gruppeplan is a free planning tool for students. This page explai
 <h2>Who helps run it?</h2><ul><li>{_L('https://supabase.com/privacy','Supabase')} stores the database. It is in Stockholm.</li><li>{_L('https://vercel.com/legal/privacy-policy','Vercel')} delivers the website.</li><li>{_L('https://www.brevo.com/legal/privacypolicy/','Brevo')} sends codes by email.</li></ul>
 <p>Supabase and Vercel are American companies, so data may be processed outside the EEA. The transfer rests on the EU decision on the United States or on the EU standard contractual clauses.</p>
 <h2>Files in OneDrive</h2><p>Gruppeplan does not store files, only the link and the name. When a task or a note shows a file, your browser fetches it from {_L('https://privacy.microsoft.com/privacystatement','Microsoft')}. Microsoft then receives your IP address and may use its own cookies. The owner decides in OneDrive who can see the file.</p>
-<h2>Storage in the browser</h2><p>The browser stores your login, settings and a copy of your own subjects and notes, so the site works offline. This is necessary for the site to work, and the copy is deleted when you log out. Gruppeplan uses no cookies of its own.</p>
+<h2>Storage in the browser</h2><p>The browser stores your login, settings and a copy of your own cards, so the site works offline. This is necessary for the site to work, and the copy is deleted when you log out. Gruppeplan uses no cookies of its own.</p>
 <h2>Your rights</h2><p>Under “Profile” you can download everything stored about you, correct it and delete the account. If you delete the account, your name in projects is changed to “Tidligere medlem” (former member). You can also ask for restriction and object to processing based on legitimate interest. Write to {_e} and you will get an answer within a month. This also applies if someone entered your name and you have no account.</p>
 <p>If you think the data is handled wrongly, you can complain to the Norwegian Data Protection Authority, {_L('https://www.datatilsynet.no/en/','Datatilsynet')}.</p>"""
 VILK_EN=f"""<p>Gruppeplan is run by {_n} and is free. By using the site you accept these terms.</p>

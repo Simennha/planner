@@ -1197,3 +1197,87 @@ Laget og drevet av|Made and run by
 Ikke en del av NTNU.|Not part of NTNU.
 Gratis for studenter.|Free for students.
 Les om|Read about
+Flashcards|Flashcards
+Kortstokker|Decks
+Flashcards du øver på til eksamen. Importer en fil, eller skriv dem selv.|Flashcards to practise before the exam. Import a file, or write them yourself.
+Lag en kortstokk|Make a deck
+Dette blir borte for alltid: kortstokkene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This will be gone for good: your decks, forest, to-dos, comments and projects where nobody else has an account.
+Kortet er endret.|Card changed.
+Kortet er lagt til.|Card added.
+Fyll ut begge sidene.|Fill in both sides.
+Kortstokken er endret.|Deck changed.
+Kortstokken ligger i biblioteket. Alle kan søke den opp.|The deck is in the library. Anyone can search for it.
+Kortstokken er fjernet fra biblioteket. De som har lagt den til, beholder den.|The deck is removed from the library. Those who have added it keep it.
+Filen er for stor.|The file is too big.
+Ny kortstokk|New deck
+Fant ingen kort. Hver linje skal ha forside og bakside, med semikolon mellom.|Found no cards. Each line needs a front and a back, with a semicolon between.
+Kortstokken er laget.|Deck made.
+Ingen treff. Prøv emnekoden eller et kortere ord.|No matches. Try the course code or a shorter word.
+Det ligger ingen ferdige kortstokker her ennå.|There are no ready-made decks here yet.
+Biblioteket kan bare åpnes når du er på nett.|The library only opens when you are online.
+Kommer igjen om litt.|Coming back shortly.
+Til kortstokkene|To the decks
+Ta|Take
+Ingenting å øve på i dag.|Nothing to practise today.
+Ferdig for nå. Du gikk gjennom|Done for now. You went through
+Mellomrom viser svaret. 1 til 4 velger.|Space shows the answer. 1 to 4 choose.
+Lett|Easy
+Bra|Good
+Vanskelig|Hard
+Igjen|Again
+Bakside|Back
+Forside|Front
+Fjern fra biblioteket|Remove from the library
+Legg i biblioteket|Add to the library
+Oppdater i biblioteket|Update in the library
+Endre navn|Rename
+Last ned CSV|Download CSV
+Ferdig for i dag|Done for today
+Øv på|Practise
+å repetere|to review
+Du har ingen kortstokker ennå. Lag en selv, importer en fil eller hent en ferdig under.|You have no decks yet. Make one, import a file or get a ready-made one below.
+Du har ingen kortstokker ennå. Lag dem på en PC, så kan du øve på dem her.|You have no decks yet. Make them on a computer, and you can practise here.
+ikke øvd på|not practised
+- Bruk bare det som står i notatene, og skriv på samme språk. Er noe i notatene feil, si fra utenfor filen.|- Use only what is in the notes, and write in the same language. If something in the notes is wrong, say so outside the file.
+- Skriv matematikk i LaTeX mellom $ og $.|- Write maths in LaTeX between $ and $.
+- Sett anførselstegn rundt begge feltene, og skriv "" for anførselstegn inni et felt.|- Put quotation marks around both fields, and write "" for quotation marks inside a field.
+- Korte svar som kan sjekkes.|- Short answers that can be checked.
+- Ett poeng per kort. Spør om forståelse og bruk framfor definisjoner.|- One point per card. Ask about understanding and use rather than definitions.
+kort. Ta det viktigste først.|cards. Start with the most important.
+- Rundt|- About
+Regler:|Rules:
+Notatene:|The notes:
+Navn på kortstokken|Name of the deck
+"Hva er betingelsen for likevekt i et plant fagverk?";"Summen av krefter og momenter er null: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M = 0$"|"What is the condition for equilibrium in a plane truss?";"The sum of forces and moments is zero: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M = 0$"
+Lag flashcards av fagnotatene mine. Notatene ligger ved eller står nederst.|Make flashcards from my course notes. The notes are attached or at the bottom.
+Andre kort|Other cards
+Kortstokken finnes ikke lenger.|The deck no longer exists.
+Det er ikke plass til flere kort. Slett en kortstokk du ikke trenger.|There is no room for more cards. Delete a deck you do not need.
+En CSV-fil har forside og bakside på hver linje, med semikolon mellom. Tekstfiler fra Anki kan også importeres.|A CSV file has front and back on each line, with a semicolon between. Text files from Anki can be imported too.
+Formler skrives i LaTeX mellom $ og $.|Formulas are written in LaTeX between $ and $.
+Du får høyst 20 nye kort om gangen.|You get at most 20 new cards at a time.
+Svar for deg selv før du ser baksiden. «Igjen» viser kortet om litt, og de andre valgene viser hvor lenge det er til neste gang.|Answer before you see the back. “Again” shows the card shortly, and the other choices show how long until next time.
+En kortstokk kan være et fag, et tema eller noe helt annet.|A deck can be a course, a topic or something else entirely.
+Kortstokker lages og endres på en PC.|Decks are made and changed on a computer.
+Svar for deg selv før du ser baksiden. «Igjen» viser kortet om litt, «Lett» venter lengst.|Answer before you see the back. “Again” shows the card shortly, “Easy” waits the longest.
+Trykk på en kortstokk for å øve.|Tap a deck to practise.
+Flashcards til eksamen|Flashcards for the exam
+Lag egne kortstokker, importer dem eller hent ferdige. Kortene kommer igjen når du er i ferd med å glemme dem.|Make your own decks, import them or get ready-made ones. Cards come back when you are about to forget them.
+Lag kortstokker|Make decks
+Prompt til KI|Prompt for AI
+Fag eller tema, valgfritt|Course or topic, optional
+Fag eller tema|Course or topic
+Lag kortstokk|Make deck
+Velg en CSV-fil, eller lim inn teksten. Hver linje har forside og bakside, med semikolon mellom.|Choose a CSV file, or paste the text. Each line has a front and a back, with a semicolon between.
+Hva er enheten for spenning?;Pascal|What is the unit of stress?;Pascal
+Importer teksten|Import the text
+Velg fil|Choose file
+Velg fil med kort|Choose a file with cards
+Kopier prompten, lim den inn i en KI-chat og legg ved notatene dine. Svaret importerer du over.|Copy the prompt, paste it into an AI chat and attach your notes. Then import the answer above.
+Antall kort|Number of cards
+Ferdige kortstokker|Ready-made decks
+Søk på fag eller emnekode|Search by course or course code
+Legg til kort|Add card
+Søk i kortene|Search the cards
+Alt som er lagret om deg: kortstokker, oppgaver, møter og skogen.|Everything stored about you: decks, tasks, meetings and the forest.
+om den er ferdig|whether it is done

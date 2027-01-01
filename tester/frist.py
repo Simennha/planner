@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     p=ny(); reg(p,'kari@example.com','Kari'); hjem(p); w(p); p.fill('#bek-k',brev()[-1]['subject'][:6]); p.click('#bek-f .p'); w(p)
     def lag(navn,rader):
         p.evaluate("location.hash='#nytt'"); p.wait_for_selector('#new:not([hidden])'); w(p); fil(p,f"#prosjekt;{navn}\n#start;{iso(-3)}\n#frist;{iso(30)}\n#helger;ja\nid;oppgave;person;dager;avhengig_av;beskrivelse;gjøremål\n"+rader); opp(p,'gruppe12'); w(p,500)
-    u_=ny(url); w(u_,600); ok('logo i stedet for tekst',u_.locator('#title svg.logo').is_visible() and u_.locator('#title svg').get_attribute('aria-label')=='Gruppeplan'); ok('knappen er borte',u_.locator('#vis .b').count()==0 and 'laste ned' not in u_.inner_text('body'))
+    u_=ny(url); w(u_,600); ok('logo i stedet for tekst',u_.locator('#title svg.logo').is_visible() and u_.locator('#title svg').get_attribute('aria-label')=='Gruppeplan'); ok('bare eksempelknappen',u_.locator('#vis .b').all_inner_texts()==['Se et eksempel'] and 'laste ned' not in u_.inner_text('body'))
     u_.emulate_media(color_scheme='dark'); ok('mørkt bilde',u_.is_visible('#vis .mork') and not u_.is_visible('#vis .lys')); u_.emulate_media(color_scheme='light'); ok('lyst bilde',u_.is_visible('#vis .lys') and not u_.is_visible('#vis .mork'))
     # prosjektfrist: siste dag er dagen før
     lag('Bru','1;Laster;Kari;2;;;\n2;Geometri;Kari;2;;;\n'); c.execute('reset role'); c.execute("select start from gp.plans"); s0=c.fetchone()[0]; c.execute("update gp.plans set helg=true,\"end\"=current_date+3"); c.execute('set role anon'); p.reload(); p.wait_for_selector('#bls .bl:visible'); w(p,1200)

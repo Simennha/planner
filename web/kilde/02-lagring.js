@@ -39,7 +39,7 @@ const tomKo = async () => { const l = lagret.ko(); if (!l.length || !user) retur
 addEventListener('online', () => { if (side === 'plan') refresh(); else if (side === 'hjem') hentHjem(); });
 // fra er oppgaven slik den var da du endret den, så databasen kan flette med det andre har gjort
 const tilRad = (ops, fra = []) => ops.map(([p, d], i) => (p === 'plan' ? { c: 'plan', data: d } : { c: p.split('/')[0], id: p.slice(p.indexOf('/') + 1), data: d, ...(d && fra[i] && p.startsWith('tasks/') ? { fra: fra[i] } : {}) }));
-const FELT = { title: 'navnet', who: 'personen', days: 'varigheten', pos: 'rekkefølgen', done: 'ferdig', desc: 'beskrivelsen', due: 'fristen', fra: 'tidligste start', med: 'hvem som er med', deps: 'det den venter på', fast: 'står fast' };
+const FELT = { title: 'navnet', who: 'personen', days: 'varigheten', pos: 'rekkefølgen', done: 'om den er ferdig', desc: 'beskrivelsen', due: 'fristen', fra: 'tidligste start', med: 'hvem som er med', deps: 'det den venter på', fast: 'står fast' };
 const krasj = (k) => Object.entries(k || {}).map(([id, f]) => `«${task(id)?.title}»: dere endret ${f.map((x) => FELT[x] || x).join(' og ')} samtidig. Din endring gjelder.`).join(' ');
 const save = (ops, fra) => {
   if (hva) { hva.push(...ops); drawHva(M); return Promise.resolve(true); }

@@ -1,8 +1,8 @@
 # Gruppeplan
 
-Studieplass for ingeniørstudenter, med timeplan, oppgaver, notater, repetisjon og gruppeprosjekter på ett sted: [gruppeplan.vercel.app](https://gruppeplan.vercel.app).
+Studieplass for studenter, med timeplan, oppgaver, flashcards, fokusøkter og gruppeprosjekter på ett sted: [gruppeplan.vercel.app](https://gruppeplan.vercel.app).
 
-Oppgavene ligger som blokker på en tidslinje. Planen regnes ut på nytt når noe blir forsinket, og startsiden viser hva som gjelder i dag på tvers av prosjektene.
+Oppgavene ligger som blokker på en tidslinje. Planen regnes ut på nytt når noe blir forsinket, også når det er noen andre man venter på. Startsiden viser hva som gjelder i dag på tvers av prosjektene.
 
 Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen og serverfunksjonene ligger i Supabase. Filer ligger i brukernes egen OneDrive.
 
@@ -10,35 +10,49 @@ Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen og serverfunksjon
 
 | Mappe | Innhold |
 | --- | --- |
-| `app/index.html` | Grunnlaget nettsiden bygges fra |
-| `web/del*.py`, `web/idag.js`, `web/fag.js` | Endringene som legges oppå, i rekkefølge |
-| `web/bygg.py` | Slår sammen alt til `web/index.html` og `web/app.js` |
-| `web/lag_en.mjs`, `web/en.txt` | Den engelske utgaven, `web/en/` |
-| `web/pc/`, `web/pc.js` | Den lille PC-appen på `/pc` |
-| `vercel.json`, `verktoy/vercel.sh` | Byggeskript og innstillinger for Vercel |
-| `web/*.py` ellers | Tester i nettleser mot en lokal database |
-| `web/katex.js` | KaTeX 0.19.6 (MIT), uendret. Tegner formlene i notatene, og hentes bare når et notat har en formel |
-| `web/fokus.js`, `web/skog.js` | Fokus: `fokus.js` tegner treet og styrer timeren (fra artefactet Focus, hentes bare ved bruk), `skog.js` kobler det til siden. Skogen lagres per bruker, se `db/v24.sql` |
-| `web/klar.js` | OneDrive-lenker, passordspørsmål, egne data, meldinger, kom i gang og statistikk |
-| `web/skrift/` | Barlow og Barlow Semi Condensed (SIL Open Font License 1.1) |
-| `web/sider.py` | Personvern og vilkår. Legg `{"navn": "…", "epost": "…"}` i `web/ansvarlig.json` for å publisere dem |
-| `web/DESIGN.md` | Regler for utseende og oppførsel |
-| `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen |
+| `web/kilde/` | Kilden: `index.html`, og JavaScript i nummererte filer som settes sammen i rekkefølge |
+| `web/bygg.py`, `web/sider.py` | Lager `web/index.html`, `web/app.js`, personvern og vilkår |
+| `web/lag_en.mjs`, `web/en.txt` | Den engelske utgaven, `web/en/`. Byggingen stopper hvis en tekst mangler oversettelse |
+| `web/fokus.js` | Trærne og skogen i Fokus. Hentes bare når noen bruker dem |
+| `web/katex.js`, `web/skrift/` | KaTeX 0.19.6 (MIT) og Barlow (SIL OFL 1.1), uendret |
+| `web/sw.js` | Gjør at siden åpner uten nett |
+| `pc/`, `web/pc/` | PC-appen. Den henter regnestykket fra nettsiden når den bygges |
+| `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen, `lokal.sql` er bare for tester |
 | `db/*.ts` | Serverfunksjonene `epost`, `kalender` og `hent` |
-| `pc/` | PC-appen som artifact i Claude |
-| `verktoy/` | Bygging, utrulling og testkjøring |
+| `tester/` | Testene |
+| `verktoy/` | Bygging, sikkerhetskopi og gjenoppretting |
+| `web/DESIGN.md` | Regler for utseende og oppførsel |
 
-`index.html`, `app.js` og `en/` er bygget. Endre kilden, kjør `verktoy/bygg.sh`, og legg med de bygde filene. Vercel kopierer dem til nettsiden og bygger ikke fra kilden.
+`web/index.html`, `web/app.js`, `web/en/` og `web/pc-*.js` er bygget. Endre kilden, bygg, og legg med de bygde filene. Vercel kopierer dem og bygger ikke fra kilden. GitHub Actions stopper hvis de ikke stemmer med kilden.
 
 ## Bygge og teste
 
-Skriptene bruker faste stier, `/home/claude/gp` og `/tmp`. Legg prosjektet der, eller bytt stiene.
-
 ```sh
-sh verktoy/bygg.sh             # bygger norsk og engelsk
-cd web && sh kjor.sh hjem ny   # kjører to av testsettene
+npm ci
+sh verktoy/bygg.sh              # bygger norsk, engelsk og PC-appen
+sudo sh tester/kjor.sh          # alle testene
+sudo sh tester/kjor.sh kort uu  # to av dem
+sudo sh tester/kopi.sh          # sikkerhetskopi og gjenoppretting
 ```
 
-Testene trenger PostgreSQL, Python med Playwright og psycopg2, og Node 22. Den engelske byggingen trenger pakken `acorn` i `/tmp/x`.
+Bygging trenger Python 3 og Node 22. Testene trenger også PostgreSQL 16, Chrome og Python-pakkene `playwright` og `psycopg2-binary`. De kjører mot en egen database i `/var/tmp`, aldri mot produksjon, og må kjøres som root fordi databasen startes av brukeren `postgres`.
 
-Nøkkelen som står i `app.js`, er den offentlige nøkkelen til Supabase. Tilgangen styres av databasefunksjonene.
+## Personvern og vilkår
+
+Tekstene skrives i `web/sider.py`. De publiseres når `web/ansvarlig.json` finnes, med navnet og adressen til den som har ansvaret: `{"navn": "…", "epost": "…"}`. Uten filen lages bare utkast, som ikke legges i repoet.
+
+## Sikkerhetskopi
+
+`verktoy/sikkerhetskopi.sh` lager en kryptert kopi av databasen og sletter kopier eldre enn 30 dager. Den kjøres av cron på en maskin du eier. **Dette repoet er offentlig, så verken kopier, tilkoblingen til databasen eller den private nøkkelen skal ligge her.**
+
+1. Lag nøkkelen på din egen PC: `gpg --quick-generate-key gruppeplan default default never`. Ta vare på den private nøkkelen to steder. Uten den kan ingen kopi leses.
+2. Legg den offentlige nøkkelen på maskinen som tar kopien: `gpg --armor --export gruppeplan > nokkel.asc`.
+3. Legg dette i crontab, med tilkoblingen fra Supabase («Session pooler»):
+   `15 4 * * * GP_DB='postgresql://…' GP_NOKKEL=/sti/nokkel.asc GP_MAPPE=/sti/kopier sh /sti/sikkerhetskopi.sh`
+4. Prøv å hente tilbake en kopi: `sh verktoy/gjenopprett.sh kopi.dump.gpg "postgresql://…"` mot en tom database.
+
+Kalenderlenkene er kryptert med en nøkkel i Supabase Vault som ikke følger med kopien. De må kobles til på nytt etter en gjenoppretting.
+
+## Hemmeligheter
+
+Nøkkelen i `app.js` er den offentlige nøkkelen til Supabase. Tilgangen styres av databasefunksjonene. `epost` trenger `BREVO_API_KEY` og `BREVO_AVSENDER` som hemmeligheter i Supabase. Uten dem er bekreftelse av e-post og «Glemt passordet?» slått av.

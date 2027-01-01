@@ -28,6 +28,8 @@ KROPP='''
             try: nav(p,n_); sjekk(p,navn+'-'+n_)
             except Exception as e: ok('side '+n_,False,str(e)[:200])
             if p.is_visible('dialog[open]'): p.keyboard.press('Escape')
+        if navn!='mobil':
+            p.evaluate("location.hash='#kort'"); w(p,500); p.click('[data-kp="imp"]'); p.fill('#ki-t','#kortstokk;Mekanikk\\nHva er spenning?;Kraft per areal\\nHookes lov?;Spenning er proporsjonal med tøyning'); p.click('#kp-imp .b.p'); w(p,500); sjekk(p,navn+'-kortstokk'); p.click('[data-ke="ov"]'); w(p,200); p.keyboard.press('Space'); w(p,200); sjekk(p,navn+'-ov'); p.click('#hjem'); sjekk(p,navn+'-kort')
         g=ny(url+'#eksempel',**o); w(g,900); sjekk(g,navn+'-eksempel'); g.context.close(); p.context.close()
     b.close()
 node.kill(); print(n[0],'sjekker. FEIL:',errs)

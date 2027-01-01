@@ -258,7 +258,7 @@ create function gp.tell() returns jsonb language sql stable set search_path = ''
   'dag', (select count(*) from gp.users where not gjest and sist >= current_date), 'uke', (select count(*) from gp.users where not gjest and sist > current_date - 7), 'mnd', (select count(*) from gp.users where not gjest and sist > current_date - 30),
   'nye', (select count(*) from gp.users where not gjest and created >= current_date),
   'grupper', (select count(*) from gp.plans where not solo and slettet is null), 'alene', (select count(*) from gp.plans where solo and slettet is null), 'iBruk', (select count(distinct l.plan) from gp.logg l where l.at > now() - interval '7 days'),
-  'fag', (select count(*) from gp.studie where slag = 'fag'), 'notater', (select count(*) from gp.studie where slag = 'notat'), 'kort', (select count(*) from gp.studie where slag = 'kort'), 'trar', (select count(*) from gp.studie where slag = 'tre'), 'kalendere', (select count(distinct usr) from gp.kalendere)) $$;
+  'fag', (select count(*) from gp.studie where slag = 'fag'), 'notater', (select count(*) from gp.studie where slag = 'notat'), 'bunker', (select count(*) from gp.studie where slag = 'bunke'), 'kort', (select count(*) from gp.studie where slag = 'kort'), 'trar', (select count(*) from gp.studie where slag = 'tre'), 'kalendere', (select count(distinct usr) from gp.kalendere)) $$;
 create function gp.lagre_statistikk() returns void language sql set search_path = '' as $$ insert into gp.statistikk values (current_date, gp.tell()) on conflict (dag) do update set tall = excluded.tall $$;
 create function public.gp_statistikk(token text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare u gp.users := gp.auth(token); begin if not u.admin then raise exception 'ingen_tilgang'; end if;
@@ -277,6 +277,47 @@ create function gp.rydd() returns void language sql security definer set search_
   delete from gp.meldinger where at < now() - interval '1 year';
   delete from gp.filer q where q.plan is null or (q.at < now() - interval '31 days' and not exists (select 1 from gp.tasks t where t.plan = q.plan and t.id = q.oppgave) and not exists (select 1 from gp.papirkurv t where t.plan = q.plan and t.oppgave = q.oppgave)) $$;
 do $$ begin if exists (select 1 from pg_available_extensions where name = 'pg_cron') then create extension if not exists pg_cron; perform cron.schedule('gp-rydd', '17 2 * * *', 'select gp.rydd()'); perform cron.schedule('gp-statistikk', '55 23 * * *', 'select gp.lagre_statistikk()'); end if; end $$;
+
+-- Flashcards: kortstokker (slag «bunke»), avstand og letthet på kortene, og et bibliotek med ferdige kortstokker
+alter table gp.studie drop constraint studie_slag_check;
+alter table gp.studie add constraint studie_slag_check check (slag in ('fag', 'notat', 'kort', 'tre', 'bunke'));
+do $do$ declare r record; s text; n text; begin
+  for r in select * from (values
+    ('gp.studie_rad(text,jsonb)', $a$  if slag = 'tre' then$a$, $b$  if slag = 'bunke' then return jsonb_strip_nulls(jsonb_build_object('t', gp.navn(d->>'t', 80), 'tema', nullif(left(btrim(coalesce(d->>'tema', '')), 80), ''), 'kilde', nullif(left(coalesce(d->>'kilde', ''), 40), ''))); end if;
+  if slag = 'tre' then$b$),
+    ('gp.studie_rad(text,jsonb)', $a$'d', gp.dato(d->>'d'))$a$, $b$'d', gp.dato(d->>'d')) || case when d ? 'i' then jsonb_build_object('i', greatest(0, least(365, coalesce((d->>'i')::int, 0))), 'l', greatest(130, least(300, coalesce((d->>'l')::int, 250)))) else '{}' end$b$),
+    ('public.gp_studie(text)', $a$'kort', 'tre'])$a$, $b$'kort', 'tre', 'bunke'])$b$),
+    ('public.gp_studie_lagre(text,jsonb)', $a$'kort', 'tre')$a$, $b$'kort', 'tre', 'bunke')$b$),
+    ('public.gp_hjem(text)', $a$x.slag = 'kort' group by 1$a$, $b$x.slag = 'kort' and (x.data ? 'i' or (x.data->>'b')::int > 0) group by 1$b$)) v(f, a, b) loop
+    s := pg_get_functiondef(r.f::regprocedure); n := replace(s, r.a, r.b); if n = s then raise exception 'fant ikke % i %', r.a, r.f; end if; execute n; end loop; end $do$;
+
+create table gp.bibliotek (id uuid primary key default gen_random_uuid(), t text not null, tema text not null default '', kort jsonb not null, endret timestamptz not null default now());
+alter table gp.bibliotek enable row level security; revoke all on gp.bibliotek from public, anon, authenticated;
+create function public.gp_bib_sok(token text, q text) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare u gp.users := gp.bruker(token); begin
+  return (select jsonb_build_object('n', (select count(*) from gp.bibliotek), 'treff', coalesce(jsonb_agg(jsonb_build_object('id', x.id, 't', x.t, 'tema', x.tema, 'n', x.n)), '[]'::jsonb)) from (
+    select b.id, b.t, b.tema, jsonb_array_length(b.kort) as n from gp.bibliotek b
+    where not exists (select 1 from regexp_split_to_table(lower(btrim(left(coalesce(q, ''), 80))), '\s+') o where o <> '' and position(o in lower(b.t || ' ' || b.tema)) = 0) order by b.tema, b.t limit 60) x); end $$;
+create function public.gp_bib_hent(token text, id uuid) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare u gp.users := gp.bruker(token); r jsonb; begin
+  select jsonb_build_object('id', b.id, 't', b.t, 'tema', b.tema, 'kort', b.kort) into r from gp.bibliotek b where b.id = gp_bib_hent.id;
+  if r is null then raise exception 'finnes_ikke'; end if; return r; end $$;
+-- Bare den som driver siden, legger ferdige kortstokker i biblioteket
+create function public.gp_bib_legg(token text, id uuid, navn text, tema text, kort jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.bruker(token); r uuid; k jsonb; begin
+  if not u.admin then raise exception 'ingen_tilgang'; end if;
+  if jsonb_typeof(kort) is distinct from 'array' or jsonb_array_length(kort) not between 1 and 2000 then raise exception 'ugyldig'; end if;
+  select jsonb_agg(jsonb_build_object('s', left(x->>'s', 2000), 'v', left(x->>'v', 4000)) order by o) into k from jsonb_array_elements(kort) with ordinality as e(x, o) where btrim(coalesce(x->>'s', '')) <> '' and btrim(coalesce(x->>'v', '')) <> '';
+  if k is null then raise exception 'ugyldig'; end if;
+  insert into gp.bibliotek as b (id, t, tema, kort) values (coalesce(gp_bib_legg.id, gen_random_uuid()), gp.navn(navn, 80), left(btrim(coalesce(gp_bib_legg.tema, '')), 80), k)
+    on conflict on constraint bibliotek_pkey do update set t = excluded.t, tema = excluded.tema, kort = excluded.kort, endret = now() returning b.id into r;
+  return jsonb_build_object('id', r); end $$;
+create function public.gp_bib_slett(token text, id uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.bruker(token); begin
+  if not u.admin then raise exception 'ingen_tilgang'; end if;
+  delete from gp.bibliotek b where b.id = gp_bib_slett.id; return '{"ok":true}'; end $$;
+revoke all on function public.gp_bib_sok(text, text), public.gp_bib_hent(text, uuid), public.gp_bib_legg(text, uuid, text, text, jsonb), public.gp_bib_slett(text, uuid) from public, anon, authenticated;
+grant execute on function public.gp_bib_sok(text, text), public.gp_bib_hent(text, uuid), public.gp_bib_legg(text, uuid, text, text, jsonb), public.gp_bib_slett(text, uuid) to anon;
 
 revoke all on all functions in schema gp from public, anon, authenticated;
 revoke all on function public.gp_fil_ny(text, text, text, text, text), public.gp_fil_slett(text, text, uuid), public.gp_bytt_brukerpassord(text, text, text), public.gp_bytt_epost(text, text, text), public.gp_logg_ut(text, boolean), public.gp_slett_bruker(text, text), public.gp_mine_data(text), public.gp_statistikk(text), public.gp_melding(text, text, text, text, text) from public, anon, authenticated;
