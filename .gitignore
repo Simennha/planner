@@ -3,6 +3,5 @@ __pycache__/
 *.zip
 .env*
 /web/ut*/public/
-/web/personvern.html
-/web/vilkar.html
 /public/
+/web/utkast-*.html

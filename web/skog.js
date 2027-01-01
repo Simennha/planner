@@ -12,7 +12,7 @@ const fkTre = (h, at = Date.now()) => { const id = 't' + h.sid, d = { kind: h.ki
 const fkGaa = () => {
   if (!fkS || !Fk()) return; const naa = Date.now(); let dt = Math.max(0, (naa - fkT) / 1000); fkT = naa;
   while (dt > 0 && fkS) { const S = fkS, rest = S.phase === 'focus' && !S.paused ? S.len - S.prog : S.phase === 'break' ? S.left : 0; if (rest <= 0) break; const d = Math.min(dt, rest + 0.002); dt -= d;
-    for (const e of Fk().tick(S, fkC, d, {})) { if (e.tree) { fkPip('tre'); fkTre(e.tree, Math.round(naa - dt * 1000)); toast(S.mode === 'pomo' ? 'Alle rundene er ferdige. Treet står i skogen din.' : 'Økten er ferdig. Treet står i skogen din.'); } else if (e.round) { fkPip('p'); toast(`Runde ${e.round} av ${S.rounds} er ferdig. Ta en pause.`); } else if (e.breakOver) { fkPip('p'); toast('Pausen er over.'); } }
+    for (const e of Fk().tick(S, fkC, d, {})) { if (e.tree) { fkPip('tre'); fkTre(e.tree, Math.round(naa - dt * 1000)); sifra(S.mode === 'pomo' ? 'Alle rundene er ferdige. Treet står i skogen din.' : 'Økten er ferdig. Treet står i skogen din.'); } else if (e.round) { fkPip('p'); sifra(`Runde ${e.round} av ${S.rounds} er ferdig. Ta en pause.`); } else if (e.breakOver) { fkPip('p'); sifra('Pausen er over.'); } }
     if (S.phase === 'done' || S.phase === 'idle') fkLagre(); }
 };
 const fkStart = async (len) => { try { lyd ??= new AudioContext(); lyd.resume(); } catch {} try { await fkLast(); } catch (e) { note(msg(e)); return; } if (len) { fkC.len = len; ls.set('fokus', JSON.stringify(fkC)); if (!fkGaar()) fkS = Fk().fresh('focus'); } if (!fkS) fkS = Fk().fresh('focus'); fkTur = null; fkSikker = false; Fk().plant(fkS, fkC); fkT = Date.now(); fkP.g = null; fkLagre(); render(); };

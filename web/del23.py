@@ -3,7 +3,7 @@ import json as _j, os as _o
 _a={'navn':'','epost':''}
 if _o.path.exists('/home/claude/gp/web/ansvarlig.json'): _a.update(_j.load(open('/home/claude/gp/web/ansvarlig.json')))
 PUBLISERBAR=bool(_a['navn'] and _a['epost'])
-FOT='' if not (PUBLISERBAR or _o.environ.get('FOT')) else '<footer class="band fot"><a href="/personvern.html">Personvern</a><a href="/vilkar.html">Vilkår</a></footer>\n'
+FOT=''
 R("#tid-b .prow{",".fot{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:40px;padding-block:14px 22px!important;font-size:14px}.fot a{color:inherit;display:inline-block;padding:10px 0;text-underline-offset:3px}#tid-b .prow{")
 i=s.rindex('<script>'); s=s[:i]+FOT+s[i:]
 def side(tittel,innhold):
@@ -53,5 +53,5 @@ VILK=f'''<p>Gruppeplan drives av {_n}. Ved å bruke appen godtar du dette.</p>
 <h2>Ansvar</h2><p>Du er selv ansvarlig for å holde frister og levere oppgaver. Så langt loven tillater det, dekkes ikke tap som skyldes feil eller nedetid i appen. Rettigheter du har etter ufravikelig lov, gjelder uansett.</p>
 <h2>Endringer og avslutning</h2><p>Du kan slutte når du vil og slette brukeren under «Profil». Blir appen lagt ned eller vilkårene vesentlig endret, blir det varslet i appen på forhånd. Norsk lov gjelder.</p>
 <h2>Kontakt</h2><p>{_e}. Se også <a href="/personvern.html">personvernerklæringen</a>.</p>'''
-open('/home/claude/gp/web/personvern.html','w').write(side('Personvern',PERS)); open('/home/claude/gp/web/vilkar.html','w').write(side('Vilkår',VILK))
-print('Klar til publisering' if PUBLISERBAR else 'IKKE publiser: navn og e-post mangler')
+pass
+pass

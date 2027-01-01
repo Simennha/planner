@@ -4,7 +4,7 @@ Studieplass for ingeniørstudenter, med timeplan, oppgaver, notater, repetisjon 
 
 Oppgavene ligger som blokker på en tidslinje. Planen regnes ut på nytt når noe blir forsinket, og startsiden viser hva som gjelder i dag på tvers av prosjektene.
 
-Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen, vedleggene og serverfunksjonene ligger i Supabase.
+Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen og serverfunksjonene ligger i Supabase. Filer ligger i brukernes egen OneDrive.
 
 ## Mapper
 
@@ -19,9 +19,12 @@ Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen, vedleggene og se
 | `web/*.py` ellers | Tester i nettleser mot en lokal database |
 | `web/katex.js` | KaTeX 0.19.6 (MIT), uendret. Tegner formlene i notatene, og hentes bare når et notat har en formel |
 | `web/fokus.js`, `web/skog.js` | Fokus: `fokus.js` tegner treet og styrer timeren (fra artefactet Focus, hentes bare ved bruk), `skog.js` kobler det til siden. Skogen lagres per bruker, se `db/v24.sql` |
+| `web/klar.js` | OneDrive-lenker, passordspørsmål, egne data, meldinger, kom i gang og statistikk |
+| `web/skrift/` | Barlow og Barlow Semi Condensed (SIL Open Font License 1.1) |
+| `web/sider.py` | Personvern og vilkår. Legg `{"navn": "…", "epost": "…"}` i `web/ansvarlig.json` for å publisere dem |
 | `web/DESIGN.md` | Regler for utseende og oppførsel |
 | `db/*.sql` | Databasen. `ny_db.sh` viser rekkefølgen |
-| `db/*.ts` | Serverfunksjonene `epost`, `fil`, `kalender` og `hent` |
+| `db/*.ts` | Serverfunksjonene `epost`, `kalender` og `hent` |
 | `pc/` | PC-appen som artifact i Claude |
 | `verktoy/` | Bygging, utrulling og testkjøring |
 

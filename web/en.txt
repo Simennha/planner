@@ -1094,3 +1094,81 @@ er ferdig. Ta en pause.|is done. Take a break.
 tre|tree
 trær|trees
 Pomodoro|Pomodoro
+Ingen feil er logget siste uke.|No errors were logged in the last week.
+feil er logget siste uke. De ligger i tabellen gp.feil.|errors were logged in the last week. They are in the table gp.feil.
+Høyest|Highest
+på en uke|in a week
+Som for en uke siden|Same as a week ago
+Trær|Trees
+Prosjekter i bruk siste 7 dager|Projects in use, last 7 days
+Gruppeprosjekter|Group projects
+Nye brukere per dag|New users per day
+Brukere i alt|Users in total
+Aktive i dag|Active today
+Aktive siste 7 dager|Active, last 7 days
+For eksempel «Øving 3 TMA4100 fredag».|For example “Exercise 3 TMA4100 friday”.
+Skriv inn den første fristen|Enter your first deadline
+Lim inn én lenke, så kommer undervisning og frister av seg selv.|Paste one link, and classes and deadlines arrive by themselves.
+Koble til timeplanen|Connect your timetable
+Da havner timeplan, oppgaver og notater på rett sted.|Then your timetable, tasks and notes end up in the right place.
+Legg til fagene dine|Add your courses
+Takk, meldingen er sendt.|Thank you, your message was sent.
+Ser du ikke filen? Trykk på navnet og logg inn i OneDrive, eller be eieren dele den med gruppa.|Can't see the file? Press its name and sign in to OneDrive, or ask the owner to share it with the group.
+Skal filen vises her, legg inn innbyggingskoden fra OneDrive i stedet for lenken.|To show the file here, add the embed code from OneDrive instead of the link.
+Fil i OneDrive|File in OneDrive
+Mappe|Folder
+Video|Video
+Bilde|Image
+Åpne i OneDrive|Open in OneDrive
+Feil passord. Ingenting er endret.|Wrong password. Nothing was changed.
+Passordet er for lett å gjette. Velg noe andre ikke kommer på.|The password is too easy to guess. Choose something others won't think of.
+Prosjektet har plass til 300 lenker. Fjern noen først.|The project has room for 300 links. Remove some first.
+Lenken må være fra OneDrive eller SharePoint. Kopier den fra «Del» i OneDrive.|The link must be from OneDrive or SharePoint. Copy it from “Share” in OneDrive.
+Hopp til innhold|Skip to content
+Gi tilbakemelding|Give feedback
+Minst 8 tegn.|At least 8 characters.
+Gratis for studenter. Laget av en student, ikke av NTNU.|Free for students. Made by a student, not by NTNU.
+Kontakt|Contact
+Kom i gang|Get started
+Telles én gang i døgnet. Bare antall lagres, ikke hvem.|Counted once a day. Only totals are stored, not who.
+Kopier tallene til Excel|Copy the numbers to Excel
+Meldinger|Messages
+Slik finner du lenkene|How to find the links
+Canvas: åpne «Kalender» i menyen, trykk «Kalenderstrøm» og kopier adressen. Den gir deg fristene.|Canvas: open “Calendar” in the menu, press “Calendar Feed” and copy the address. It gives you the deadlines.
+Timeplanen: logg inn i TP, velg fagene dine, trykk «Abonner» og kopier adressen. Den gir deg undervisning og rom.|Timetable: sign in to TP, choose your courses, press “Subscribe” and copy the address. It gives you classes and rooms.
+Lim inn én om gangen i feltet under. Ikke del adressene med andre.|Paste one at a time in the field below. Do not share the addresses with others.
+Dataene dine|Your data
+Alt som er lagret om deg: notater, kort, oppgaver, møter og skogen.|Everything stored about you: notes, cards, tasks, meetings and the forest.
+Last ned alt|Download everything
+Spørsmål eller feil|Questions or problems
+Logg ut på alle enheter|Sign out on all devices
+Passordet ditt nå|Your current password
+Hva gjelder det?|What is it about?
+Noe virker ikke|Something doesn't work
+Innhold som bør fjernes|Content that should be removed
+Melding|Message
+E-post, hvis du vil ha svar|Email, if you want a reply
+Filer i OneDrive|Files in OneDrive
+Lenke eller innbyggingskode fra OneDrive|Link or embed code from OneDrive
+Slik finner du lenken|How to find the link
+Åpne filen i OneDrive på nett og velg «Del».|Open the file in OneDrive on the web and choose “Share”.
+Velg at gruppa di, eller alle med lenken, kan se den. Kopier lenken.|Let your group, or anyone with the link, view it. Copy the link.
+For PDF og bilder velger du «Bygg inn» i stedet og kopierer koden, så vises filen her.|For PDFs and images, choose “Embed” instead and copy the code, and the file shows here.
+Statistikk|Statistics
+Ingen meldinger ennå.|No messages yet.
+Personvern|Privacy
+Innhold|Content
+Forslag|Suggestion
+Feil|Error
+Brukeren er slettet.|The user is deleted.
+Slett for alltid|Delete forever
+Dette blir borte for alltid: notatene, kortene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This is gone forever: your notes, cards, forest, to-dos, comments, and projects where nobody else has an account.
+Oppgavene dine i gruppeprosjekter blir stående, men navnet ditt byttes til «Tidligere medlem».|Your tasks in group projects stay, but your name changes to “Tidligere medlem” (former member).
+Bytt e-post|Change email
+etterpå.|from then on.
+Du logger inn med|You sign in with
+Bytt passord|Change password
+Skriv passordet du har nå. Du blir logget ut på andre enheter.|Enter your current password. You will be signed out on other devices.
+Ved å lage bruker godtar du|By creating an account you accept
+vilkårene|the terms
+Vilkår|Terms

@@ -111,3 +111,12 @@
 - Klokka følger virkelig tid, også når siden er lukket. Økten som går, ligger på enheten. Ferdige trær ligger på kontoen.
 - Avbrytes økten tidlig, spør siden først og sier om treet blir med i skogen.
 - Sperring av nettsteder og programmer er ikke med, fordi en nettside ikke kan se hva som ellers er åpent.
+
+## v32: klar for flere brukere
+
+- Filer lagres ikke. En oppgave har lenker til OneDrive, og en lenke alene på en linje i et notat vises på samme måte. Rammen er sperret med `sandbox`, og bare SharePoint og OneDrive er lov i `vercel.json`. Kan filen ikke vises, sier siden hva som må til, i stedet for å vise en tom ramme.
+- Skriftene ligger i `web/skrift/`. Ingenting hentes fra Google.
+- Passord, e-post og sletting av bruker krever passordet på nytt. Dialoger bruker `<dialog>`.
+- «Kom i gang» ligger øverst til de tre stegene er gjort eller skjult.
+- Statistikk er bare antall, én linje per døgn, og vises bare for brukere med `admin = true`. Aldri tall per person.
+- Personvern og vilkår skrives i `sider.py` og publiseres først når `web/ansvarlig.json` har navn og e-post.

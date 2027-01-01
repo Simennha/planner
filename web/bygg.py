@@ -474,6 +474,7 @@ exec(open('/home/claude/gp/web/del55.py').read())
 exec(open('/home/claude/gp/web/del56.py').read())
 exec(open('/home/claude/gp/web/del57.py').read())
 exec(open('/home/claude/gp/web/del58.py').read())
+exec(open('/home/claude/gp/web/del59.py').read())
 # --- del i filer
 a=s.rindex('<script>'); b=s.rindex('</script>'); js=s[a+8:b].strip()+'\n'
 s=s[:a]+'<script src="app.js"></script>'+s[b+9:]
