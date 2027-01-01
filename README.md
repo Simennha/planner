@@ -35,7 +35,7 @@ sudo sh tester/kjor.sh kort uu  # to av dem
 sudo sh tester/kopi.sh          # sikkerhetskopi og gjenoppretting
 ```
 
-Bygging trenger Python 3 og Node 22. Testene trenger også PostgreSQL 16, Chrome og Python-pakkene `playwright` og `psycopg2-binary`. De kjører mot en egen database i `/var/tmp`, aldri mot produksjon, og må kjøres som root fordi databasen startes av brukeren `postgres`.
+Bygging trenger Python 3 og Node 22. Testene trenger også PostgreSQL 16, Chrome og Python-pakkene `playwright`, `psycopg2-binary` og `python-docx`. De kjører mot en egen database i `/var/tmp`, aldri mot produksjon, og må kjøres som root fordi databasen startes av brukeren `postgres`.
 
 ## Personvern og vilkår
 

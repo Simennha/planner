@@ -36,7 +36,7 @@ errs=[];url='https://gruppeplan.test/'
 UTE=[False]
 def serve(r):
     if UTE[0] and 'supabase' in r.request.url: r.abort(); return
-    u=r.request.url.split('#')[0]; f={url:('index.html','text/html'),url+'personvern.html':('personvern.html','text/html'),url+'vilkar.html':('vilkar.html','text/html'),url+'app.js':('app.js','text/javascript')}.get(u)
+    u=r.request.url.split('#')[0].split('?')[0]; f={url:('index.html','text/html'),url+'personvern.html':('personvern.html','text/html'),url+'vilkar.html':('vilkar.html','text/html'),url+'app.js':('app.js','text/javascript')}.get(u)
     if f: r.fulfill(body=open(f[0]).read(),content_type=f[1]+'; charset=utf-8')
     elif '/rpc/' in u:
         st,j=rpc(u.split('/rpc/')[1],json.loads(r.request.post_data)); r.fulfill(**(dict(status=204,body="") if st==200 and j is None else dict(status=st,body=json.dumps(j),content_type="application/json")))

@@ -4,7 +4,7 @@ errs=[]
 exe=glob.glob('/opt/pw-browsers/chromium-1243/*/chrome')
 def info(p): return p.evaluate('''()=>[...document.querySelectorAll('.who')].map(w=>w.textContent+': '+[...document.querySelectorAll('.bl')].filter(b=>Math.abs(parseFloat(b.style.top)-parseFloat(w.style.top)-28)<3).sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left)).map(b=>b.querySelector('b').textContent).join(', ')).join('\\n')''')
 def serve(r):
-    u=r.request.url.split('#')[0]
+    u=r.request.url.split('#')[0].split('?')[0]
     f={'https://gruppeplan.test/':('index.html','text/html'),'https://gruppeplan.test/app.js':('app.js','text/javascript')}.get(u)
     if f: r.fulfill(body=open(f[0]).read(),content_type=f[1]+'; charset=utf-8')
     elif 'supabase.co' in u or 'fonts.g' in u: r.continue_()
