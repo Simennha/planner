@@ -4,4 +4,4 @@ __pycache__/
 .env*
 /web/ut*/public/
 /public/
-/web/utkast-*.html
+utkast-*.html

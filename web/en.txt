@@ -664,7 +664,6 @@ Legg om planen med Claude|Rework the plan with Claude
 Lim planen inn i en chat med Claude, og skriv endringene du vil ha nederst. Filen du får tilbake, blir et nytt prosjekt.|Paste the plan into a chat with Claude, and write the changes you want at the bottom. The file you get back becomes a new project.
 Planen som CSV|The plan as CSV
 Oppgaver, personer og frister|Tasks, people and deadlines
-Gjøremål|To-dos
 Filer|Files
 Legg ved fil|Attach file
 Kommentarer|Comments
@@ -1127,7 +1126,6 @@ Lenken må være fra OneDrive eller SharePoint. Kopier den fra «Del» i OneDriv
 Hopp til innhold|Skip to content
 Gi tilbakemelding|Give feedback
 Minst 8 tegn.|At least 8 characters.
-Gratis for studenter. Laget av en student, ikke av NTNU.|Free for students. Made by a student, not by NTNU.
 Kontakt|Contact
 Kom i gang|Get started
 Telles én gang i døgnet. Bare antall lagres, ikke hvem.|Counted once a day. Only totals are stored, not who.
@@ -1193,3 +1191,9 @@ Passordet for prosjektet må ha minst 8 tegn.|The project password must have at 
 Passord for prosjektet, minst 8 tegn|Project password, at least 8 characters
 er fjernet|has been removed
 skulle vært ferdig|should have been finished
+Ta vare på passordet. Glemmer du det, kan det ikke tilbakestilles ennå.|Keep your password safe. If you forget it, it cannot be reset yet.
+Laget av en student, ikke av NTNU.|Made by a student, not by NTNU.
+Laget og drevet av|Made and run by
+Ikke en del av NTNU.|Not part of NTNU.
+Gratis for studenter.|Free for students.
+Les om|Read about
