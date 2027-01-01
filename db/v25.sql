@@ -115,17 +115,137 @@ declare w text := gp.ip(); t text := btrim(coalesce(tekst, '')); i uuid; begin
   insert into gp.attempts (kind, who) values ('melding', w); select q.usr into i from gp.tokens q where q.token_hash = extensions.digest(coalesce(token, ''), 'sha256');
   insert into gp.meldinger (usr, slag, tekst, svar, side) values (i, slag, t, left(coalesce(svar, ''), 200), left(coalesce(side, ''), 60)); return '{"ok":true}'; end $$;
 
+-- Prosjekter slettes aldri med en gang. Forlater den siste med bruker prosjektet, ligger det i papirkurven i 30 dager
+alter table gp.plans add column slettet_av uuid references gp.users on delete set null, add column slettet_person text;
+create or replace function gp.sikre_eier(p uuid) returns void language plpgsql set search_path = '' as $$
+begin
+  if not exists (select 1 from gp.members m join gp.users x on x.id = m.usr where m.plan = p and not x.gjest) then update gp.plans set slettet = coalesce(slettet, now()) where id = p; return; end if;
+  update gp.members set eier = true where plan = p and not exists (select 1 from gp.members where plan = p and eier)
+    and usr = (select m.usr from gp.members m join gp.users x on x.id = m.usr where m.plan = p and not x.gjest order by m.joined, m.usr limit 1); end $$;
+create or replace function public.gp_forlat(token text, kode text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.auth(token); p gp.plans := gp.plan(token, kode); k text; begin
+  perform 1 from gp.plans where id = p.id for update;
+  perform gp.loggfor(p.id, u.id, 'forlot prosjektet');
+  delete from gp.members m where m.plan = p.id and m.usr = u.id returning m.person into k;
+  perform gp.sikre_eier(p.id); update gp.plans set slettet_av = u.id, slettet_person = k where id = p.id and slettet is not null and not u.gjest;
+  perform gp.endret(p.id); return '{"ok":true}'; end $$;
+create or replace function public.gp_gjenopprett_prosjekt(token text, kode text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.bruker(token); p gp.plans; begin
+  select * into p from gp.plans x where x.code = upper(kode) and x.slettet is not null for update;
+  if p.id is null or not (gp.er_eier(p.id, u.id) or coalesce(p.slettet_av = u.id, false) or (exists (select 1 from gp.members m where m.plan = p.id and m.usr = u.id) and not exists (select 1 from gp.members m where m.plan = p.id and m.eier))) then raise exception 'ingen_tilgang'; end if;
+  insert into gp.members (plan, usr, person, eier, sett) select p.id, u.id, case when exists (select 1 from gp.people x where x.plan = p.id and x.id = p.slettet_person) and not exists (select 1 from gp.members m where m.plan = p.id and m.person = p.slettet_person) then p.slettet_person end, true, coalesce((select max(id) from gp.logg where plan = p.id), 0)
+    on conflict (plan, usr) do update set eier = true;
+  update gp.plans set slettet = null, slettet_av = null, slettet_person = null where id = p.id;
+  perform gp.loggfor(p.id, u.id, 'hentet tilbake prosjektet'); perform gp.endret(p.id); return jsonb_build_object('code', upper(kode)); end $$;
+
+-- Papirkurven tar også møter. Bare lederen og den som laget møtet, kan slette det
+alter table gp.papirkurv add column slag text not null default 'tasks' check (slag in ('tasks', 'meetings'));
+create or replace function public.gp_gjenopprett_oppgave(token text, kode text, id bigint) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.auth(token); p gp.plans := gp.plan(token, kode); q gp.papirkurv; w text; begin
+  delete from gp.papirkurv x where x.plan = p.id and x.id = gp_gjenopprett_oppgave.id returning * into q; if q.id is null then raise exception 'oppgave_slettet'; end if;
+  if q.slag = 'meetings' then insert into gp.meetings values (p.id, q.oppgave, q.data) on conflict do nothing;
+  else
+    w := q.data->>'who'; if not exists (select 1 from gp.people x where x.plan = p.id and x.id = w) then select x.id into w from gp.people x where x.plan = p.id order by x.pos limit 1; end if;
+    insert into gp.tasks values (p.id, q.oppgave, q.data || jsonb_build_object('who', w, 'deps', coalesce((select jsonb_agg(a) from jsonb_array_elements_text(q.data->'deps') a where not gp.nar(p.id, a, q.oppgave)), '[]'))) on conflict do nothing;
+  end if;
+  perform gp.loggfor(p.id, u.id, 'hentet tilbake «' || (q.data->>'title') || '»'); perform gp.endret(p.id); return '{"ok":true}'; end $$;
+
+-- Den lederen fjerner, kommer ikke inn igjen med det gamle passordet
+create table gp.sperret (plan uuid not null references gp.plans on delete cascade, usr uuid not null references gp.users on delete cascade, at timestamptz not null default now(), primary key (plan, usr));
+alter table gp.sperret enable row level security; create index on gp.sperret (usr);
+create or replace function public.gp_medlem(token text, kode text, bruker uuid, handling text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u gp.users := gp.auth(token); p gp.plans := gp.plan(token, kode); begin
+  if not gp.er_eier(p.id, u.id) then raise exception 'bare_eier'; end if;
+  if handling = 'fjern' and bruker <> u.id then
+    insert into gp.sperret (plan, usr) select p.id, m.usr from gp.members m join gp.users x on x.id = m.usr where m.plan = p.id and m.usr = bruker and not x.gjest on conflict do nothing;
+    delete from gp.members where plan = p.id and usr = bruker; update gp.plans set gjest_lenke = null where id = p.id;
+  elsif handling = 'slipp_inn' then delete from gp.sperret where plan = p.id and usr = bruker;
+  elsif handling = 'eier' and exists (select 1 from gp.users where id = bruker and gjest) then raise exception 'bare_bruker';
+  elsif handling in ('eier', 'ikke_eier') then update gp.members set eier = (handling = 'eier') where plan = p.id and usr = bruker;
+  else raise exception 'ugyldig'; end if;
+  if not exists (select 1 from gp.members where plan = p.id and eier) then raise exception 'siste_eier'; end if;
+  perform gp.endret(p.id); return '{"ok":true}'; end $$;
+
+-- Nye prosjektpassord må ha åtte tegn. De gamle virker fortsatt
+create or replace function gp.passord(p text) returns text language plpgsql set search_path = '' as $$
+begin if length(coalesce(p, '')) < 8 or length(p) > 200 then raise exception 'svakt_passord'; end if; return extensions.crypt(p, extensions.gen_salt('bf', 9)); end $$;
+
+-- Venter a på b, direkte eller gjennom andre?
+create function gp.nar(p uuid, a text, b text) returns boolean language sql stable set search_path = '' as $$
+  with recursive r(id) as (select a union select d from r join gp.tasks t on t.plan = p and t.id = r.id cross join jsonb_array_elements_text(t.data->'deps') d) select exists (select 1 from r where r.id = b) $$;
+
+-- Gjøremål har egen id, så to med samme navn kan krysses av hver for seg
+create function gp.med_id(s jsonb) returns jsonb language sql volatile set search_path = '' as $$
+  select coalesce(jsonb_agg(x.v || jsonb_build_object('id', case when coalesce(x.v->>'id', '') <> '' and not exists (select 1 from jsonb_array_elements(s) with ordinality y(v, i) where y.i < x.i and y.v->>'id' = x.v->>'id') then left(x.v->>'id', 20) else substr(md5(random()::text || x.i), 1, 8) end) order by x.i), '[]') from jsonb_array_elements(s) with ordinality x(v, i) $$;
+update gp.tasks set data = jsonb_set(data, '{sjekk}', gp.med_id(data->'sjekk')) where jsonb_typeof(data->'sjekk') = 'array' and data->'sjekk' <> '[]';
+update gp.papirkurv set data = jsonb_set(data, '{sjekk}', gp.med_id(data->'sjekk')) where jsonb_typeof(data->'sjekk') = 'array' and data->'sjekk' <> '[]';
+create or replace function public.gp_kryss(token text, kode text, oppgave text, gjoremal text, ok boolean, dato text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare p gp.plans := gp.plan(token, kode); d jsonb; s jsonb; n bigint; begin
+  select data into d from gp.tasks where plan = p.id and id = oppgave for update; if d is null then raise exception 'oppgave_slettet'; end if;
+  if gjoremal is null then d := d || jsonb_build_object('done', ok, 'gjort', case when ok then dato else '' end);
+  else
+    -- Gamle faner sender teksten. Da krysses bare det første som ikke står slik fra før
+    select x.i into n from jsonb_array_elements(d->'sjekk') with ordinality x(v, i) where x.v->>'id' = gjoremal or (x.v->>'t' = gjoremal and (x.v->>'ok')::boolean <> ok) order by (x.v->>'id' = gjoremal) desc, x.i limit 1;
+    select coalesce(jsonb_agg(case when x.i = n then x.v || jsonb_build_object('ok', ok) else x.v end order by x.i), '[]') into s from jsonb_array_elements(d->'sjekk') with ordinality x(v, i);
+    d := d || jsonb_build_object('sjekk', s);
+    if ok and n is not null and not exists (select 1 from jsonb_array_elements(s) x where not (x->>'ok')::boolean) then d := d || jsonb_build_object('done', true, 'gjort', dato);
+    elsif not ok and n is not null and (d->>'done')::boolean then d := d || '{"done":false,"gjort":""}'; end if;
+  end if;
+  return public.gp_lagre(token, kode, jsonb_build_array(jsonb_build_object('c', 'tasks', 'id', oppgave, 'data', d))); end $$;
+
+-- To som endrer samme oppgave: bare feltene du selv endret, lagres. o er databasen, b det du startet fra, d det du sendte
+create function gp.flett_sjekk(o jsonb, b jsonb, d jsonb) returns jsonb language sql immutable set search_path = '' as $$
+  select coalesce(jsonb_agg(v order by g, i), '[]') from (
+    select 0 g, x.i, case when b0.v = x.v and o0.v is not null then o0.v else x.v end v, b0.v is not null and o0.v is null and b0.v = x.v borte
+      from jsonb_array_elements(d) with ordinality x(v, i) left join lateral (select y v from jsonb_array_elements(b) y where y->>'id' = x.v->>'id' limit 1) b0 on true left join lateral (select y v from jsonb_array_elements(o) y where y->>'id' = x.v->>'id' limit 1) o0 on true
+    union all select 1, x.i, x.v, false from jsonb_array_elements(o) with ordinality x(v, i) where not exists (select 1 from jsonb_array_elements(b || d) y where y->>'id' = x.v->>'id')) q where not borte $$;
+create function gp.flett_oppgave(o jsonb, b jsonb, d jsonb) returns jsonb language plpgsql immutable set search_path = '' as $$
+declare r jsonb := o; k text; kr text[] := '{}'; begin
+  for k in select jsonb_object_keys(d || b) loop
+    if k in ('id', 'av', 'home', 'gjort') or d->k is not distinct from b->k then continue; end if;
+    if k = 'sjekk' and jsonb_typeof(o->k) = 'array' and jsonb_typeof(b->k) = 'array' and jsonb_typeof(d->k) = 'array' then r := r || jsonb_build_object(k, gp.flett_sjekk(o->k, b->k, d->k)); continue; end if;
+    if o->k is distinct from b->k and o->k is distinct from d->k then kr := kr || k; end if;
+    if d ? k then r := r || jsonb_build_object(k, d->k); else r := r - k; end if; end loop;
+  if d->'done' is distinct from b->'done' then r := r || jsonb_build_object('gjort', d->'gjort'); end if;
+  if d->'who' is distinct from b->'who' and d ? 'home' then r := r || jsonb_build_object('home', d->'home'); end if;
+  return jsonb_build_object('r', r, 'krasj', to_jsonb(kr)); end $$;
+
 -- Endringer i funksjoner som ellers er like. Mange studenter kan dele IP-adresse på campus, så grensene per adresse er romslige, mens de per konto står
 do $do$ declare r record; s text; n text; begin
   for r in select * from (values
     ('gp.auth(text)', $a$sha256');$a$, $b$sha256') and t.brukt > current_date - 90;$b$),
     ('public.gp_hjem(text)', ' STABLE', ' VOLATILE'), ('public.gp_hjem(text)', $a$begin$a$, $b$begin perform gp.i_bruk(token);$b$),
     ('public.gp_hjem(text)', $a$'name', u.name,$a$, $b$'name', u.name, 'admin', u.admin,$b$),
+    ('public.gp_hjem(text)', $a$from gp.members m join gp.plans p on p.id = m.plan where m.usr = u.id and m.eier and p.slettet > now() - interval '30 days'$a$, $b$from gp.plans p where p.slettet > now() - interval '30 days' and (p.slettet_av = u.id or exists (select 1 from gp.members m where m.plan = p.id and m.usr = u.id and (m.eier or not exists (select 1 from gp.members z where z.plan = p.id and z.eier))))$b$),
+    ('public.gp_gjest_se(text)', $a$'gjort', t.data->'gjort')$a$, $b$'gjort', t.data->'gjort', 'deps', t.data->'deps')$b$),
+    ('public.gp_innboks(text,jsonb)', $a$'u', left(d->>'u', 200)$a$, $b$'u', left(d->>'u', 200), 'k', case when d->>'k' ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' and gp.dato(d->>'d') <> '' then d->'k' end, 'h', case when d->'h' = 'true' and d->>'k' ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then true end$b$),
     ('public.gp_hent(text,text)', ' STABLE', ' VOLATILE'), ('public.gp_hent(text,text)', $a$begin$a$, $b$begin perform gp.i_bruk(token);$b$),
     ('public.gp_hent(text,text)', $a$'str', q.storrelse$a$, $b$'lenke', q.lenke$b$), ('public.gp_hent(text,text)', ' and q.klar', ''),
     ('public.gp_logg_inn(text,text)', $a$w, '1 hour') >= 60$a$, $b$w, '1 hour') >= 1000$b$),
     ('public.gp_ny_bruker(text,text,text)', '>= 200', '>= 1000'),
     ('public.gp_intern_kode(text,text,text,text)', $a$md5(coalesce(ip, 'ukjent'))$a$, 'gp.skjul(ip)'), ('public.gp_intern_kode(text,text,text,text)', '>= 20 ', '>= 500 '), ('public.gp_intern_kode(text,text,text,text)', 'md5(hvem)', 'gp.skjul(hvem)'),
+    ('gp.oppgave(jsonb)', ' IMMUTABLE', ' VOLATILE'), ('gp.oppgave(jsonb)', $a$jsonb_build_object('t', gp.navn(x.v->>'t', 120), 'ok', coalesce((x.v->>'ok')::boolean, false)) order by x.i) from jsonb_array_elements(coalesce(d->'sjekk', '[]'))$a$, $b$jsonb_build_object('id', x.v->>'id', 't', gp.navn(x.v->>'t', 120), 'ok', coalesce((x.v->>'ok')::boolean, false)) order by x.i) from jsonb_array_elements(gp.med_id(coalesce(d->'sjekk', '[]')))$b$),
+    ('public.gp_lagre(text,text,jsonb)', 'f0 jsonb; ', 'f0 jsonb; kr jsonb := ''{}''; nye text[] := ''{}''; '),
+    ('public.gp_lagre(text,text,jsonb)', $a$        d := gp.oppgave(d);$a$, $b$        if o is not null and jsonb_typeof(e->'fra') = 'object' then
+          f0 := gp.flett_oppgave(o, e->'fra', d); d := f0->'r'; if f0->'krasj' <> '[]' then kr := kr || jsonb_build_object(k, f0->'krasj'); end if; f0 := null; end if;
+        d := gp.oppgave(d); if exists (select 1 from jsonb_array_elements_text(d->'deps') x where not coalesce(o->'deps', '[]') ? x) then nye := nye || k; end if;$b$),
+    ('public.gp_lagre(text,text,jsonb)', $a$        delete from gp.meetings where plan = p.id and id = k;
+        if o is not null then$a$, $b$        if o is not null and not eier and (o->>'av' is null or o->>'av' is distinct from meg) then raise exception 'bare_mote'; end if;
+        delete from gp.meetings where plan = p.id and id = k;
+        if o is not null then delete from gp.papirkurv q where q.plan = p.id and q.oppgave = k; insert into gp.papirkurv (plan, oppgave, data, hvem, slag) values (p.id, k, o, u.name, 'meetings');$b$),
+    ('public.gp_lagre(text,text,jsonb)', $a$        d := gp.mote(coalesce(o, '{}'::jsonb) || d);$a$, $b$        if o is null then select q.data into f0 from gp.papirkurv q where q.plan = p.id and q.oppgave = k and q.slag = 'meetings' limit 1; delete from gp.papirkurv q where q.plan = p.id and q.oppgave = k and q.slag = 'meetings'; else f0 := o; end if;
+        d := gp.mote(coalesce(o, '{}'::jsonb) || d) || jsonb_build_object('av', case when f0 is null then meg else f0->>'av' end); f0 := null;$b$),
+    ('public.gp_lagre(text,text,jsonb)', $a$  update gp.plans set rev = rev + 1 where id = p.id returning * into p;$a$, $b$  if exists (select 1 from unnest(nye) y join gp.tasks t on t.plan = p.id and t.id = y cross join jsonb_array_elements_text(t.data->'deps') a where gp.nar(p.id, a, y)) then raise exception 'ring'; end if;
+  update gp.plans set rev = rev + 1 where id = p.id returning * into p;$b$),
+    ('public.gp_lagre(text,text,jsonb)', $a$'flettet', f)$a$, $b$'flettet', f, 'krasj', kr)$b$),
+    ('public.gp_nytt_prosjekt(text,jsonb,jsonb,jsonb,text)', $a$'1 day') >= 300$a$, $b$'1 day') >= 2000$b$),
+    ('public.gp_nytt_prosjekt(text,jsonb,jsonb,jsonb,text)', $a$  insert into gp.members (plan, usr, person, eier)$a$, $b$  if exists (select 1 from gp.tasks t cross join jsonb_array_elements_text(t.data->'deps') a where t.plan = p.id and gp.nar(p.id, a, t.id)) then raise exception 'ring'; end if;
+  insert into gp.members (plan, usr, person, eier)$b$),
+    ('public.gp_bli_med(text,text,text)', $a$  perform 1 from gp.plans where id = p.id for update;$a$, $b$  if exists (select 1 from gp.sperret s where s.plan = p.id and s.usr = u.id) then return '{"feil":"sperret"}'; end if;
+  perform 1 from gp.plans where id = p.id for update;$b$),
+    ('public.gp_bli_med_lenke(text,text)', $a$  if not exists (select 1 from gp.members$a$, $b$  if exists (select 1 from gp.sperret s where s.plan = p.id and s.usr = u.id) then return '{"feil":"sperret"}'; end if;
+  if not exists (select 1 from gp.members$b$),
+    ('public.gp_hent(text,text)', $a$'kommentarer', coalesce($a$, $b$'sperret', case when m.eier then coalesce((select jsonb_agg(jsonb_build_object('id', s.usr, 'name', x.name) order by s.at) from gp.sperret s join gp.users x on x.id = s.usr where s.plan = p.id), '[]') else '[]' end, 'kommentarer', coalesce($b$),
     ('public.gp_nytt_passord(text,text,text)', '>= 30 ', '>= 500 '), ('public.gp_gjest_inn(text,text,text)', '>= 60 ', '>= 1000 '), ('public.gp_finn_gjest(text,text)', '>= 60 ', '>= 1000 '),
     ('gp.finn_lenke(text)', '>= 60 ', '>= 500 '), ('public.gp_bli_med(text,text,text)', $a$w, '1 hour') >= 60$a$, $b$w, '1 hour') >= 500$b$)) v(f, a, b) loop
     s := pg_get_functiondef(r.f::regprocedure); n := case when r.a = 'begin' then regexp_replace(s, '\mbegin\M', r.b) else replace(s, r.a, r.b) end;

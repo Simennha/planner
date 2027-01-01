@@ -71,7 +71,7 @@ const fraFil = () => {
   at.forEach(([, k], i) => { tid[k] = 't' + i; });
   return { people: [{ id: 'm0', name: user.name, pos: 1 }], tasks: at.map(([, k], i) => opp(k, 'm0', i + 1)) };
 };
-$('np-f').onsubmit = async (e) => { e.preventDefault(); const title = $('np-t').value.trim(), passord = $('np-p').value, er = !title ? 'Skriv et navn.' : !alene && !passord ? 'Skriv et passord.' : ''; $('np-e').textContent = er; if (er || !klart()) return;
+$('np-f').onsubmit = async (e) => { e.preventDefault(); const title = $('np-t').value.trim(), passord = $('np-p').value, er = !title ? 'Skriv et navn.' : !alene && passord.length < 8 ? FEIL.svakt_passord : ''; $('np-e').textContent = er; if (er || !klart()) return;
   const mal2 = steg === 'mal' ? lagMal() : null, fil = steg === 'import', helg = $('helg').checked || (fil && !!imp.helg); let a = mal2 ? mal2.start : fil ? imp.start : u.iso($('b-a').value); while (!helg && a.getDay() % 6 === 0) a = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1);
   const x = mal2 || (fil ? fraFil() : { people: [{ id: 'm0', name: user.name, pos: 1 }], tasks: [] }); $('np-ok').disabled = true;
   try { const j = await rpc('nytt_prosjekt', { prosjekt: { title, start: isoS(a), end: fil ? (imp.frist ? isoS(imp.frist) : '') : mal2 ? isoS(mal2.end) : $('b-b').value, solo: alene, helg }, personer: x.people, oppgaver: x.tasks, passord }); if (mal2) await rpc('lagre', { kode: j.code, endringer: [{ c: 'plan', data: { title, start: isoS(a), end: isoS(mal2.end), helg, milepaeler: mal2.milepaeler } }] }); nullstill(); open(j.code); } catch (y) { $('np-e').textContent = msg(y); } $('np-ok').disabled = false; };

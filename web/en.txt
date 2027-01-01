@@ -1172,3 +1172,24 @@ Skriv passordet du har nå. Du blir logget ut på andre enheter.|Enter your curr
 Ved å lage bruker godtar du|By creating an account you accept
 vilkårene|the terms
 Vilkår|Terms
+Ingen andre har bruker, så prosjektet legges i papirkurven for alle. Du kan hente det tilbake fra startsiden i 30 dager.|Nobody else has an account, so the project goes to the trash for everyone. You can restore it from the home page for 30 days.
+Du mister tilgangen. Oppgavene dine blir stående hos gruppa.|You lose access. Your tasks stay with the group.
+Slipp inn igjen|Let in again
+En ledig person kan fjernes når raden er tom. Den du fjerner, kommer ikke inn igjen før du slipper vedkommende inn.|An open place can be removed when its row is empty. Someone you remove cannot rejoin until you let them in.
+Nytt passord, minst 8 tegn|New password, at least 8 characters
+det den venter på|what it waits for
+hvem som er med|who takes part
+rekkefølgen|the order
+navnet|the name
+personen|the person
+varigheten|the duration
+beskrivelsen|the description
+fristen|the deadline
+tidligste start|the earliest start
+Oppgavene ville ventet på hverandre i ring. Fjern en av avhengighetene først.|The tasks would wait for each other in a circle. Remove one of the dependencies first.
+Bare gruppelederen og den som laget møtet, kan slette det.|Only the group leader and the person who made the meeting can delete it.
+Gruppelederen har fjernet deg fra prosjektet. Be om å bli sluppet inn igjen.|The group leader has removed you from the project. Ask to be let in again.
+Passordet for prosjektet må ha minst 8 tegn.|The project password must have at least 8 characters.
+Passord for prosjektet, minst 8 tegn|Project password, at least 8 characters
+er fjernet|has been removed
+skulle vært ferdig|should have been finished

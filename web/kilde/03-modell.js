@@ -2,6 +2,22 @@
 const dagnr = (start, d, helg) => (helg ? Math.round((d - start) / 864e5) : u.index(start, d));
 let ark = null, arkT = 0, kommentarer = [], hjelp = false, toastT = 0, vissBytt = false, kalN; let trykk = {}, qfK = '', over = null, drag = null, pil = null, prk = null;
 let utenFra = null;
+// Regner ut når alt blir gjort. Hver rad gjøres i rekkefølge, og en oppgave starter først når alt den venter på, er ferdig, også hos andre.
+// Planen (ps, pe) er slik den ble lagt. Prognosen (s, e) flytter det som er forsinket: ingenting ugjort kan bli ferdig før i dag.
+// Et krav som ikke kan holdes fordi rekkefølgen eller en ring står i veien, kommer i brudd. Samme regnestykke står i db/kalender.ts
+const regn = (rad, T, off, et, now, gjort) => {
+  const foran = {}, hvem = {}, krav = {}, brudd = [], K = []; for (const w in rad) rad[w].forEach((id, i) => { hvem[id] = w; foran[id] = i ? rad[w][i - 1] : null; });
+  for (const id in hvem) if (!T[id].done) for (const a of T[id].deps || []) if (a in hvem && !T[a].done) K.push([a, id]);
+  K.sort((p, q) => (p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0));
+  const etter = (a, b) => { const sett = new Set(), st = [a]; while (st.length) { const x = st.pop(); if (x === b) return true; if (sett.has(x)) continue; sett.add(x); if (foran[x]) st.push(foran[x]); if (krav[x]) st.push(...krav[x]); } return false; };
+  for (const [a, b] of K) if (etter(a, b)) brudd.push([a, b]); else (krav[b] ??= []).push(a);
+  const L = {}, S = {}, ferdig = (id) => { const st = [id]; while (st.length) { const x = st[st.length - 1]; if (S[x]) { st.pop(); continue; } const m = [foran[x], ...(krav[x] || [])].filter((y) => y && !S[y]); if (m.length) { st.push(...m); continue; } st.pop();
+    const t = T[x], w = hvem[x], f = foran[x] ? S[foran[x]] : { x: off[w] || 0, px: off[w] || 0, forste: true }; let { x: fra, px, forste } = f, mp = 0, ms = 0; for (const a of krav[x] || []) { mp = Math.max(mp, L[a].pe); ms = Math.max(ms, L[a].e); }
+    const P = et(w, x, Math.max(px, mp)); let q = { ...P }, ne = P.e;
+    if (!t.done) { if (forste) { q = et(w, x, Math.max(P.s, fra, ms)); ne = q.e; if (now >= 0 && q.s < now) q.e = Math.max(q.e, now + 1); } else { q = et(w, x, Math.max(fra, ms, now >= 0 && P.s < now ? now : 0)); ne = q.e; } forste = false; } else if (!forste) { q = et(w, x, fra); ne = q.e; }
+    L[x] = { ...q, ne, ps: P.s, pe: P.e }; fra = q.e; if (t.done && t.gjort) fra = Math.max(fra, Math.min(gjort(t) + 1, Math.max(now, 0))); S[x] = { x: fra, px: P.e, forste }; } };
+  for (const id in hvem) ferdig(id); return { L, brudd };
+};
 const model = (S = D) => {
   const p = S.plan, helg = !!p.helg, idx = (d) => dagnr(start, d, helg), start = u.iso(p.start), today = new Date(), td = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const people = col(MC(), S).sort((a, b) => a.pos - b.pos || (a.id < b.id ? -1 : 1)), T = {}, order = {};
@@ -13,18 +29,17 @@ const model = (S = D) => {
   // Når en oppgave kan ligge: ikke før tidligste start, og ikke på dager personen er borte
   const inn = (w, x) => { const B = borte[w]; while (B?.has(x)) x++; return x; }, fram = (w, x, n) => { const B = borte[w]; while (n > 0) { if (!B?.has(x)) n--; x++; } return x; };
   const et = (w, id, x) => { const a = inn(w, Math.max(x, tidl[id])); return { s: a, e: fram(w, a, T[id].days) }; };
-  // Planen (ps, pe) er slik den ble lagt. Prognosen (s, e) flytter det som er forsinket: ingenting ugjort kan bli ferdig før i dag
-  const legg = (w, ids) => { let x = off[w] || 0, px = x, forste = true; const ut = {}; for (const id of ids) { const t = T[id]; if (!t?.days) continue; const P = et(w, id, px); let q = { ...P }, ne = P.e;
-    if (!t.done) { if (forste) { q = et(w, id, Math.max(P.s, x)); if (now >= 0 && q.s < now) { ne = q.e; q.e = Math.max(q.e, now + 1); } else ne = q.e; } else { q = et(w, id, Math.max(x, now >= 0 && P.s < now ? now : 0)); ne = q.e; } forste = false; } else if (!forste) { q = et(w, id, x); ne = q.e; }
-    ut[id] = { ...q, ne, ps: P.s, pe: P.e }; px = P.e; x = q.e; if (t.done && t.gjort) x = Math.max(x, Math.min(idx(u.iso(t.gjort)) + 1, Math.max(now, 0))); } return ut; };
-  people.forEach((w, k) => { const q = legg(w.id, use[w.id] || []); for (const id in q) L[id] = { who: w.id, k, ...q[id] }; });
+  const gyldig = (rad) => Object.fromEntries(people.map((w) => [w.id, (rad[w.id] || []).filter((id) => T[id]?.days)])), regnUt = (rad) => regn(gyldig(rad), T, off, et, now, (t) => idx(u.iso(t.gjort))), R0 = regnUt(use), legg = (w, ids) => regnUt(Object.fromEntries(people.map((x) => [x.id, x.id === w ? ids : (use[x.id] || []).filter((id) => !ids.includes(id))]))).L;
+  people.forEach((w, k) => { for (const id of use[w.id] || []) if (R0.L[id]) L[id] = { who: w.id, k, ...R0.L[id] }; });
+  // Det som venter på en annen, er verken i gang eller for sent startet
+  const venter = (id) => (T[id].deps || []).filter((a) => L[a] && !T[a].done && T[a].who !== T[id].who);
   const first = {}; for (const w of people) first[w.id] = (use[w.id] || []).find((id) => T[id] && !T[id].done);
-  const kind = {}; for (const id in L) kind[id] = T[id].done ? 'done' : T[id].due && u.iso(T[id].due) <= td ? 'red' : first[L[id].who] === id ? (L[id].pe <= now ? 'yellow' : tidl[id] > Math.max(now, 0) ? 'blue' : 'green') : L[id].ps < now ? 'red' : 'blue';
+  const kind = {}; for (const id in L) kind[id] = T[id].done ? 'done' : T[id].due && u.iso(T[id].due) <= td ? 'red' : venter(id).length ? 'blue' : first[L[id].who] === id ? (L[id].pe <= now ? 'yellow' : L[id].s > now ? 'blue' : 'green') : L[id].ps < now ? 'red' : 'blue';
   const forbi = new Set(Object.keys(L).filter((id) => !T[id].done && T[id].due && u.iso(T[id].due) <= td));
   const deps = []; for (const id in L) for (const a of T[id].deps || []) if (L[a]) deps.push([a, id]);
   const name = Object.fromEntries(people.map((w) => [w.id, vn(w)]));
   const apne = Object.keys(L).filter((id) => !T[id].done), ende = apne.length ? Math.max(...apne.map((id) => L[id].e)) : null, planE = Object.keys(L).length ? Math.max(...Object.values(L).map((l) => l.pe)) : null;
-  const ut = { p, helg, forbi, legg, et, plass: (w, x, n) => { const a = inn(w, x); return { s: a, e: fram(w, a, n) }; }, borte, tidl, ende, planE, mp: (p.milepaeler || []).map((x) => ({ ...x, i: idx(u.iso(x.d)) })), mt: Object.keys(S).filter((k) => k.startsWith('meetings/')).map((k) => ({ id: k.slice(9), t: S[k].title, d: S[k].at.slice(0, 10), at: S[k].at, i: idx(u.iso(S[k].at.slice(0, 10))) })).sort((a, b) => (a.at < b.at ? -1 : 1)), off, start, people, T, order: use, base, L, now, end: f ? idx(f) + 1 : null, first, kind, deps, name, workday: helg || td.getDay() % 6 !== 0, bad: deps.filter(([a, b]) => !T[a].done && !T[b].done && L[b].s < L[a].e) };
+  const ut = { p, helg, forbi, legg, regnUt, venter, et, plass: (w, x, n) => { const a = inn(w, x); return { s: a, e: fram(w, a, n) }; }, borte, tidl, ende, planE, mp: (p.milepaeler || []).map((x) => ({ ...x, i: idx(u.iso(x.d)) })), mt: Object.keys(S).filter((k) => k.startsWith('meetings/')).map((k) => ({ id: k.slice(9), t: S[k].title, d: S[k].at.slice(0, 10), at: S[k].at, i: idx(u.iso(S[k].at.slice(0, 10))) })).sort((a, b) => (a.at < b.at ? -1 : 1)), off, start, people, T, order: use, base, L, now, end: f ? idx(f) + 1 : null, first, kind, deps, name, workday: helg || td.getDay() % 6 !== 0, bad: deps.filter(([a, b]) => !T[a].done && !T[b].done && L[b].s < L[a].e) };
   ut.feil = new Set([...ut.bad.map((q) => q[1]), ...sent(ut)]); return ut;
 };
 // De ferdige forrest i raden ligger fast. En oppgave som er gjort ferdig før tiden, står i køen med de andre

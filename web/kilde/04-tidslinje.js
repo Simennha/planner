@@ -15,7 +15,7 @@ const place = () => {
   const H = G.H, nIn = {}, nOut = {}; let s = '';
   const strek = (d, x, y, v, hot, bad) => `<path d="${d}" stroke="var(--bg)" stroke-width="${hot ? 7 : 5}"/><path d="${d}" stroke="var(--${bad ? 'red' : 'ink'})" stroke-width="${hot ? 3 : 1.8}"${bad ? ' stroke-dasharray="6 5"' : ''}/><path d="M0 0L-6 10L6 10Z" transform="translate(${x} ${y}) rotate(${v})" fill="var(--${bad ? 'red' : 'ink'})"/>`;
   const navnB = [...$('rows').children].map((e) => e.firstElementChild.offsetWidth + 12);
-  for (const [a, b] of M.deps) { const A = pos(a), B = pos(b); if (!A || !B) continue;
+  for (const [a, b] of lesL === 'gj' ? [] : M.deps) { const A = pos(a), B = pos(b); if (!A || !B) continue;
     const i = nOut[a] = (nOut[a] ?? -1) + 1, j = nIn[b] = (nIn[b] ?? -1) + 1, x1 = Math.max(A.x + 6, A.x + A.w - 14 - 12 * i), kl = G.pad + (navnB[M.L[b]?.k] || 0), rad = Math.abs(A.y - B.y) < 6, ned = !rad && B.y > A.y, x2 = Math.min(B.x + B.w - 12, Math.max(B.x + 14, ned && B.x + B.w - 12 > kl ? kl : 0) + 14 * j), y1 = rad || ned ? A.y + H : A.y, y2 = ned ? B.y : B.y + H, v = ned ? -1 : 1, my = y2 + v * (ned ? 39 - 5 * (j % 3) : 14 + 4 * (j % 3));
     s += strek(`M${x1} ${y1}V${my}H${x2}V${y2 + 8 * v}`, x2, y2, ned ? 180 : 0, a === (spor || sel) || b === (spor || sel), M.bad.some((q) => q[0] === a && q[1] === b)).replace(/^(.*)$/s, spor && a !== spor && b !== spor ? '<g class="svak">$1</g>' : M.T[a].done && ![a, b].includes(spor || sel) ? '<g class="innfridd">$1</g>' : '$1'); }
   if (pil && cur[pil.id]) { const A = cur[pil.id], x = A.x + A.w / 2, y = A.y, m = pil.til && cur[pil.til], ex = m ? Math.max(m.x + 8, Math.min(m.x + m.w - 8, pil.x)) : pil.x, ey = m ? (m.y < A.y - 6 ? m.y + H : m.y) : pil.y, my = y - 20;
