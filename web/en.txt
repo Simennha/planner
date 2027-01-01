@@ -1018,7 +1018,6 @@ Dagsnotat|Daily note
 Dagen|The day
 Forrige dag|Previous day
 Neste dag|Next day
-Lim inn kalenderlenken én gang. I Canvas finner du den under Kalender, «Kalenderstrøm». Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.|Paste the calendar link once. In Canvas you find it under Calendar, “Calendar feed”. Names and rooms are only stored for teaching and exams. For other events, only the time is stored.
 Alt studiearbeidet ditt på ett sted.|All your study work in one place.
 Alt studiearbeidet ditt på ett sted: timeplan, oppgaver, notater og repetisjon. Gruppeprosjekter gjør dere sammen.|All your study work in one place: timetable, tasks, notes and review. Do group projects together.
 Fagene samler alt|Courses bring it together
@@ -1133,7 +1132,6 @@ Kopier tallene til Excel|Copy the numbers to Excel
 Meldinger|Messages
 Slik finner du lenkene|How to find the links
 Canvas: åpne «Kalender» i menyen, trykk «Kalenderstrøm» og kopier adressen. Den gir deg fristene.|Canvas: open “Calendar” in the menu, press “Calendar Feed” and copy the address. It gives you the deadlines.
-Timeplanen: logg inn i TP, velg fagene dine, trykk «Abonner» og kopier adressen. Den gir deg undervisning og rom.|Timetable: sign in to TP, choose your courses, press “Subscribe” and copy the address. It gives you classes and rooms.
 Lim inn én om gangen i feltet under. Ikke del adressene med andre.|Paste one at a time in the field below. Do not share the addresses with others.
 Dataene dine|Your data
 Alt som er lagret om deg: notater, kort, oppgaver, møter og skogen.|Everything stored about you: notes, cards, tasks, meetings and the forest.
@@ -1244,7 +1242,6 @@ ikke øvd på|not practised
 - Korte svar som kan sjekkes.|- Short answers that can be checked.
 - Ett poeng per kort. Spør om forståelse og bruk framfor definisjoner.|- One point per card. Ask about understanding and use rather than definitions.
 kort. Ta det viktigste først.|cards. Start with the most important.
-- Rundt|- About
 Regler:|Rules:
 Notatene:|The notes:
 Navn på kortstokken|Name of the deck
@@ -1264,20 +1261,24 @@ Trykk på en kortstokk for å øve.|Tap a deck to practise.
 Flashcards til eksamen|Flashcards for the exam
 Lag egne kortstokker, importer dem eller hent ferdige. Kortene kommer igjen når du er i ferd med å glemme dem.|Make your own decks, import them or get ready-made ones. Cards come back when you are about to forget them.
 Lag kortstokker|Make decks
-Prompt til KI|Prompt for AI
 Fag eller tema, valgfritt|Course or topic, optional
-Fag eller tema|Course or topic
 Lag kortstokk|Make deck
 Velg en CSV-fil, eller lim inn teksten. Hver linje har forside og bakside, med semikolon mellom.|Choose a CSV file, or paste the text. Each line has a front and a back, with a semicolon between.
 Hva er enheten for spenning?;Pascal|What is the unit of stress?;Pascal
 Importer teksten|Import the text
 Velg fil|Choose file
 Velg fil med kort|Choose a file with cards
-Kopier prompten, lim den inn i en KI-chat og legg ved notatene dine. Svaret importerer du over.|Copy the prompt, paste it into an AI chat and attach your notes. Then import the answer above.
-Antall kort|Number of cards
 Ferdige kortstokker|Ready-made decks
 Søk på fag eller emnekode|Search by course or course code
 Legg til kort|Add card
 Søk i kortene|Search the cards
 Alt som er lagret om deg: kortstokker, oppgaver, møter og skogen.|Everything stored about you: decks, tasks, meetings and the forest.
 om den er ferdig|whether it is done
+Fagkode|Course code
+Generer prompt|Generate prompt
+Kopiert til utklippstavlen|Copied to the clipboard
+- Ta det viktigste først.|- Put the most important first.
+Har du et verktøy for å stille meg spørsmål, for eksempel AskUserQuestion, bruk det først til å spørre hvor mange kort jeg vil ha, og vent på svaret. Har du ikke et slikt verktøy, lag 30 kort uten å spørre.|If you have a tool for asking me questions, such as AskUserQuestion, use it first to ask how many cards I want, and wait for the answer. If you have no such tool, make 30 cards without asking.
+Lim inn adressen til timeplanen din på ntnu.1024.no, og kalenderstrømmen fra Canvas. Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.|Paste the address of your timetable on ntnu.1024.no, and the calendar feed from Canvas. Names and rooms are only stored for teaching and exams. For other events, only the time is stored.
+Timeplanen: åpne timeplanen din på ntnu.1024.no og kopier adressen, for eksempel ntnu.1024.no/2027/var/navn. Den gir deg undervisning og rom. Eksamenstider hentes fra emnesidene til NTNU. Semesteret byttes av seg selv, så lenge du bruker samme navn. Adressen fra «Abonner» i TP virker også.|Timetable: open your timetable on ntnu.1024.no and copy the address, for example ntnu.1024.no/2027/var/navn. It gives you classes and rooms. Exam times come from the NTNU course pages. The semester changes by itself, as long as you use the same name. The address from “Subscribe” in TP also works.
+Fant ingen timeplan med dette navnet for semesteret som er nå. Lag den på ntnu.1024.no, og prøv igjen.|Found no timetable with this name for the current semester. Make it on ntnu.1024.no, and try again.
