@@ -5,3 +5,8 @@ __pycache__/
 /web/ut*/public/
 /public/
 utkast-*.html
+# Bilder og filer testene lager
+/web/[a-z][0-9]*.png
+/web/krone.png
+/web/*.pdf
+/web/*.docx

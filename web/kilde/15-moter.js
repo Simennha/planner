@@ -161,7 +161,7 @@ const baand = (f, id, kol) => html(id, kol.map((k) => { const q = fdagInfo(f, k.
 // Ny avtale: et utkast som bare finnes her til lenken lages
 const drawNy = () => {
   if (!utk) { forslag('af'); utk = { id: 'utkast', dager: [], svar: [{ name: user.name, meg: true, tider: {} }], antall: 1, eier: true }; }
-  const d = spenn($('af-f').value, $('af-s').value, true); utk.dager = Array.isArray(d) ? d : []; $('af-b').hidden = $('af-n').hidden = !utk.dager.length; if (!utk.dager.length) return; fdag = true;
+  drawAfV(); const d = spenn($('af-f').value, $('af-s').value, true); utk.dager = Array.isArray(d) ? d : []; $('af-b').hidden = $('af-n').hidden = !utk.dager.length; if (!utk.dager.length) return; fdag = true;
   const W = $('af-r').clientWidth, w = Math.max(58, (W - 40) / utk.dager.length), kol = utk.dager.map((d, i) => ({ d, x: 40 + i * w, w })); Object.assign($('af-c').style, { width: 40 + w * kol.length + 'px', height: 56 + THO + 'px', margin: 0 }); baand(utk, 'af-d', kol); drawTim(utk, 'tim-u', kol);
 };
 $('af-c').onclick = (e) => { const d = e.target.closest('[data-fd]')?.dataset.fd; if (d) heleDag(d); };
@@ -186,7 +186,7 @@ $('avt-g').onsubmit = async (e) => { e.preventDefault(); const navn = $('avt-gn'
 $('avt-inn').onclick = () => { setInn(true); show('inn'); };
 $('avt-l').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) location.hash = 'm=' + a; };
 $('avt-n').onclick = () => { forslag('af'); location.hash = 'avtal'; scrollTo({ top: 0 }); };
-$('af').onsubmit = async (e) => { e.preventDefault(); const t = $('af-t').value.trim(), d = spenn($('af-f').value, $('af-s').value, true), er = !t ? 'Skriv hva møtet handler om.' : Array.isArray(d) ? '' : d; $('af-e').textContent = er; if (er) return; try { const j = await rpc('finn_ny', { kode: null, tittel: t, dager: d }), svar = Object.fromEntries(Object.entries(utk?.svar[0].tider || {}).filter(([k]) => d.includes(k))); let feil = ''; if (Object.keys(svar).length) try { await rpc('finn_svar', { token: user.token, finn: j.id, tider: svar }); } catch (x) { feil = 'Lenken er laget, men tidene dine ble ikke lagret. Fyll dem ut på nytt.'; } $('af').reset(); location.hash = 'm=' + j.id; if (feil) setTimeout(() => note(feil), 900); } catch (x) { $('af-e').textContent = msg(x); } };
+$('af').onsubmit = async (e) => { e.preventDefault(); const t = $('af-t').value.trim(), d = spenn($('af-f').value, $('af-s').value, true), er = !t ? 'Skriv hva møtet handler om.' : Array.isArray(d) ? '' : d; $('af-e').textContent = er; if (er) return; try { const til = [...afV], j = await rpc('finn_ny', { kode: null, tittel: t, dager: d }), svar = Object.fromEntries(Object.entries(utk?.svar[0].tider || {}).filter(([k]) => d.includes(k))); let feil = ''; if (Object.keys(svar).length) try { await rpc('finn_svar', { token: user.token, finn: j.id, tider: svar }); } catch (x) { feil = 'Lenken er laget, men tidene dine ble ikke lagret. Fyll dem ut på nytt.'; } if (til.length) try { await rpc('inviter_mote', { finn: j.id, venner: til }); } catch (x) { feil = (feil + ' ' + msg(x) + ' Send lenken til vennene dine selv.').trim(); } $('af').reset(); location.hash = 'm=' + j.id; if (til.length && !feil) setTimeout(() => toast('Forespørselen er sendt.'), 900); if (feil) setTimeout(() => note(feil), 900); } catch (x) { $('af-e').textContent = msg(x); } };
 document.addEventListener('visibilitychange', () => { if (document.hidden) lagreF(); else if (side === 'avt') hentAvt().catch(() => {}); });
 let asking = false;
 $('who').onclick = async (e) => {

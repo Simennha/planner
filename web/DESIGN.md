@@ -45,8 +45,11 @@
 - Fag og notater er tatt bort inntil videre. Det som er skrevet, ligger i `gp.studie` og følger med i «Last ned alt».
 
 ## Fokus
-- Bildet er pikselkunst på blåkopi, også om dagen. Bare trærne har farge. Hver bruker har sin egen skog, og det finnes ingen sammenligning.
-- Klokka følger virkelig tid, også når siden er lukket. Avbrytes økten tidlig, sier siden om treet blir med i skogen.
+- Siden er én flate med prikklynger. Hver økt er en prikk, arealet følger minuttene, og de eldste ligger innerst. Gamle prikker flytter seg aldri.
+- Full metning i dag, helt grå etter 60 dager. Blå er vanlige økter. Rødt brukes bare for pomodoro, med én ring per runde på 25 minutter.
+- Egen klynge ligger i sentrum med en svak gul skygge langs omrisset, uten navn og ramme. Venner har navnet i midten. Skyggen toner ut når en økt starter.
+- Venner ser lengde og dag, aldri klokkeslett. De åtte med nyligst økt vises. Det finnes ingen rangering eller poeng.
+- Klokka følger virkelig tid, også når siden er lukket. Økter under fem minutter gir ingen prikk, og siden sier fra før økten avsluttes.
 
 ## Trygghet
 - Alt som slettes, kan angres eller ligger i papirkurven i 30 dager, unntatt å slette brukeren. Å forlate et prosjekt må bekreftes.

@@ -12,7 +12,9 @@ PERS=f"""<p>Gruppeplan er et gratis planleggingsverktøy for studenter. Her stå
 <h2>Hvem har ansvaret?</h2><p>{_n} er behandlingsansvarlig. Gruppeplan drives ikke av NTNU. Spørsmål sendes til {_e}.</p>
 <h2>Hva lagres, og hvor lenge?</h2><table><tr><th>Hva</th><th>Hvor lenge</th></tr>
 <tr><td>Navn, e-post og passord. Passordet lagres bare som en hash som ikke kan leses. Gjester oppgir bare navn.</td><td>Til du sletter brukeren</td></tr>
-<tr><td>Kortstokker, gjøremål og trærne fra Fokus, og fag og notater du har skrevet tidligere. Bare du ser dem.</td><td>Til du sletter dem eller brukeren</td></tr>
+<tr><td>Kortstokker, gjøremål, og fag og notater du har skrevet tidligere. Bare du ser dem.</td><td>Til du sletter dem eller brukeren</td></tr>
+<tr><td>Fokusøkter: lengde og tidspunkt. Vennene dine ser lengden og dagen, ikke klokkeslettet.</td><td>Til du sletter brukeren</td></tr>
+<tr><td>Vennekoden din, hvem du er venn med, og invitasjoner mellom dere. Venner ser navnet ditt.</td><td>Til du fjerner vennen eller sletter brukeren</td></tr>
 <tr><td>Oppgaver, møter, referater, fravær, beskjeder og lenker i prosjekter. Andre kan skrive inn navnet ditt før du selv blir med.</td><td>Til prosjektet slettes. Slettede prosjekter kan hentes tilbake i 30 dager</td></tr>
 <tr><td>Kalenderlenken din, kryptert. Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.</td><td>Til du fjerner den</td></tr>
 <tr><td>Hvem som gjorde hva i et prosjekt.</td><td>60 dager</td></tr>
@@ -43,7 +45,9 @@ PERS_EN=f"""<p>Gruppeplan is a free planning tool for students. This page explai
 <h2>Who is responsible?</h2><p>{_n} is the data controller. Gruppeplan is not run by NTNU. Send questions to {_e}.</p>
 <h2>What is stored, and for how long?</h2><table><tr><th>What</th><th>How long</th></tr>
 <tr><td>Name, email and password. The password is stored only as a hash that cannot be read. Guests give only a name.</td><td>Until you delete the account</td></tr>
-<tr><td>Flashcard decks, to-dos and the trees from Focus, and subjects and notes you wrote earlier. Only you see them.</td><td>Until you delete them or the account</td></tr>
+<tr><td>Flashcard decks, to-dos, and subjects and notes you wrote earlier. Only you see them.</td><td>Until you delete them or the account</td></tr>
+<tr><td>Focus sessions: length and time. Your friends see the length and the day, not the time of day.</td><td>Until you delete the account</td></tr>
+<tr><td>Your friend code, who your friends are, and invitations between you. Friends see your name.</td><td>Until you remove the friend or delete the account</td></tr>
 <tr><td>Tasks, meetings, minutes, absence, messages and links in projects. Others can enter your name before you join.</td><td>Until the project is deleted. Deleted projects can be restored for 30 days</td></tr>
 <tr><td>Your calendar link, encrypted. Name and room are stored only for teaching and exams. For other events, only the time is stored.</td><td>Until you remove it</td></tr>
 <tr><td>Who did what in a project.</td><td>60 days</td></tr>

@@ -13,7 +13,8 @@ Nettsiden er ren HTML, CSS og JavaScript på Vercel. Databasen og serverfunksjon
 | `web/kilde/` | Kilden: `index.html`, og JavaScript i nummererte filer som settes sammen i rekkefølge |
 | `web/bygg.py`, `web/sider.py` | Lager `web/index.html`, `web/app.js`, personvern og vilkår |
 | `web/lag_en.mjs`, `web/en.txt` | Den engelske utgaven, `web/en/`. Byggingen stopper hvis en tekst mangler oversettelse |
-| `web/fokus.js` | Trærne og skogen i Fokus. Hentes bare når noen bruker dem |
+| `web/klynge.js` | Prikklyngene i Fokus, en React-komponent. Hentes bare når noen åpner Fokus |
+| `web/react.js` | React og ReactDOM 18.3.1, uendret fra npm (MIT, se `react.LICENSE`) |
 | `web/katex.js`, `web/skrift/` | KaTeX 0.19.6 (MIT) og Barlow (SIL OFL 1.1), uendret |
 | `web/sw.js` | Gjør at siden åpner uten nett |
 | `pc/`, `web/pc/` | PC-appen. Den henter regnestykket fra nettsiden når den bygges |

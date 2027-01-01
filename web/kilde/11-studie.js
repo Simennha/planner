@@ -1,4 +1,4 @@
-// Kort, kortstokker og trær ligger på enheten, og sendes i bakgrunnen. Fag og notater fra før blir liggende i databasen, men vises ikke
+// Kort, kortstokker og fokusøkter (slaget heter «tre» i databasen) ligger på enheten, og sendes i bakgrunnen. Fag og notater fra før blir liggende i databasen, men vises ikke
 const tomSt = () => ({ fag: {}, notat: {}, kort: {}, tre: {}, bunke: {} }), lesLs = (k, t) => { try { return JSON.parse(ls.get(k)) || t; } catch { return t; } };
 let stu = tomSt(), stKo = {}, stKlar = false, stSender = false, stT = 0, stEn = false, rep = {}, stHentet = false;
 const stLagreLokalt = () => { ls.set('c-studie', JSON.stringify(stu)); ls.set('c-stko', JSON.stringify(stKo)); };

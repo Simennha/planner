@@ -1049,55 +1049,27 @@ Etterpå,|Next,
 Er med|Helping
 oppgaver ferdig.|tasks finished.
 Fokus|Focus
-Lind|Linden
-Gran|Spruce
-Bjørk|Birch
-Kirsebær|Cherry
-Lønn|Maple
-Pil|Willow
-Skogen din|Your forest
-Åpne fokusøkten|Open the focus session
-Alle rundene er ferdige. Treet står i skogen din.|All rounds are done. The tree stands in your forest.
-Økten er ferdig. Treet står i skogen din.|The session is over. The tree stands in your forest.
 Runde|Round
 Runder|Rounds
 Pausen er over.|The break is over.
-Klar for neste runde|Ready for the next round
-Lang pause|Long break
 Pause|Break
 Satt på pause|Paused
-Treet blir med i skogen slik det er nå.|The tree joins the forest as it is now.
-Treet blir ikke med i skogen.|The tree does not join the forest.
 Ja, avslutt|Yes, stop
 Hopp over pausen|Skip the break
-Start neste runde|Start next round
 Fullskjerm|Full screen
-Trykk på et tre for å se når det vokste.|Press a tree to see when it grew.
-Fullfør en økt, så står det første treet her. Lengre økter gir større trær.|Finish a session and the first tree stands here. Longer sessions give bigger trees.
-Endre rundene|Change the rounds
-Minutter per runde|Minutes per round
-Treet vokser mens klokka går. Når økten er ferdig, blir det stående i skogen din.|The tree grows while the clock runs. When the session is over, it stays in your forest.
-Skogen er bare din. Ingen andre ser den.|The forest is yours alone. Nobody else sees it.
 Lengre økter gir større trær. I pomodoro vokser det samme treet gjennom alle rundene.|Longer sessions give bigger trees. In Pomodoro, the same tree grows through all the rounds.
-Dra i bildet for å se treet fra en annen side.|Drag the picture to see the tree from another side.
 Klokka går videre selv om du lukker siden.|The clock keeps running even if you close the page.
-Treet ditt|Your tree
 Type økt|Type of session
 Én økt|One session
 Lyd når en økt eller pause er over|Sound when a session or break is over
-runder på|rounds of
-minutter, med|minutes, with
-minutter pause mellom. Hele settet gir ett tre.|minute breaks between. The whole set gives one tree.
 er ferdig. Ta en pause.|is done. Take a break.
 tre|tree
-trær|trees
 Pomodoro|Pomodoro
 Ingen feil er logget siste uke.|No errors were logged in the last week.
 feil er logget siste uke. De ligger i tabellen gp.feil.|errors were logged in the last week. They are in the table gp.feil.
 Høyest|Highest
 på en uke|in a week
 Som for en uke siden|Same as a week ago
-Trær|Trees
 Prosjekter i bruk siste 7 dager|Projects in use, last 7 days
 Gruppeprosjekter|Group projects
 Nye brukere per dag|New users per day
@@ -1134,7 +1106,6 @@ Slik finner du lenkene|How to find the links
 Canvas: åpne «Kalender» i menyen, trykk «Kalenderstrøm» og kopier adressen. Den gir deg fristene.|Canvas: open “Calendar” in the menu, press “Calendar Feed” and copy the address. It gives you the deadlines.
 Lim inn én om gangen i feltet under. Ikke del adressene med andre.|Paste one at a time in the field below. Do not share the addresses with others.
 Dataene dine|Your data
-Alt som er lagret om deg: notater, kort, oppgaver, møter og skogen.|Everything stored about you: notes, cards, tasks, meetings and the forest.
 Last ned alt|Download everything
 Spørsmål eller feil|Questions or problems
 Logg ut på alle enheter|Sign out on all devices
@@ -1158,7 +1129,6 @@ Forslag|Suggestion
 Feil|Error
 Brukeren er slettet.|The user is deleted.
 Slett for alltid|Delete forever
-Dette blir borte for alltid: notatene, kortene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This is gone forever: your notes, cards, forest, to-dos, comments, and projects where nobody else has an account.
 Oppgavene dine i gruppeprosjekter blir stående, men navnet ditt byttes til «Tidligere medlem».|Your tasks in group projects stay, but your name changes to “Tidligere medlem” (former member).
 Bytt e-post|Change email
 etterpå.|from then on.
@@ -1199,7 +1169,6 @@ Flashcards|Flashcards
 Kortstokker|Decks
 Flashcards du øver på til eksamen. Importer en fil, eller skriv dem selv.|Flashcards to practise before the exam. Import a file, or write them yourself.
 Lag en kortstokk|Make a deck
-Dette blir borte for alltid: kortstokkene, skogen, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This will be gone for good: your decks, forest, to-dos, comments and projects where nobody else has an account.
 Kortet er endret.|Card changed.
 Kortet er lagt til.|Card added.
 Fyll ut begge sidene.|Fill in both sides.
@@ -1272,7 +1241,6 @@ Ferdige kortstokker|Ready-made decks
 Søk på fag eller emnekode|Search by course or course code
 Legg til kort|Add card
 Søk i kortene|Search the cards
-Alt som er lagret om deg: kortstokker, oppgaver, møter og skogen.|Everything stored about you: decks, tasks, meetings and the forest.
 om den er ferdig|whether it is done
 Fagkode|Course code
 Generer prompt|Generate prompt
@@ -1282,3 +1250,64 @@ Har du et verktøy for å stille meg spørsmål, for eksempel AskUserQuestion, b
 Lim inn adressen til timeplanen din på ntnu.1024.no, og kalenderstrømmen fra Canvas. Navn og rom lagres bare for undervisning og eksamen. For andre avtaler lagres bare tidspunktet.|Paste the address of your timetable on ntnu.1024.no, and the calendar feed from Canvas. Names and rooms are only stored for teaching and exams. For other events, only the time is stored.
 Timeplanen: åpne timeplanen din på ntnu.1024.no og kopier adressen, for eksempel ntnu.1024.no/2027/var/navn. Den gir deg undervisning og rom. Eksamenstider hentes fra emnesidene til NTNU. Semesteret byttes av seg selv, så lenge du bruker samme navn. Adressen fra «Abonner» i TP virker også.|Timetable: open your timetable on ntnu.1024.no and copy the address, for example ntnu.1024.no/2027/var/navn. It gives you classes and rooms. Exam times come from the NTNU course pages. The semester changes by itself, as long as you use the same name. The address from “Subscribe” in TP also works.
 Fant ingen timeplan med dette navnet for semesteret som er nå. Lag den på ntnu.1024.no, og prøv igjen.|Found no timetable with this name for the current semester. Make it on ntnu.1024.no, and try again.
+Forespørselen er sendt.|The request is sent.
+Send lenken til vennene dine selv.|Send the link to your friends yourself.
+Fokusøkter|Focus sessions
+Dette blir borte for alltid: kortstokkene, fokusøktene, vennene, gjøremålene, kommentarene dine og prosjekter der ingen andre har bruker.|This will be gone for good: your decks, focus sessions, friends, to-dos, comments and projects where nobody else has an account.
+er avslått.|is declined.
+Invitasjonen til|The invitation to
+er fjernet. Dere ser ikke lenger klyngene til hverandre.|is removed. You no longer see each other's clusters.
+Du og|You and
+er venner.|are friends.
+En vennekode har åtte tegn.|A friend code has eight characters.
+Send forespørsel|Send request
+Fjerne|Remove
+som venn|as a friend
+Avslå|Decline
+Legg inn tider|Add your times
+inviterer deg til|invites you to
+vil avtale møte om|wants to arrange a meeting about
+er invitert til|is invited to
+Invitasjoner|Invitations
+Ny kode er laget. Den gamle virker ikke lenger, men vennene dine er der fortsatt.|A new code is made. The old one no longer works, but you keep your friends.
+Neste runde starter når du sier fra.|The next round starts when you say so.
+Pomodoro med|Pomodoro with
+runde|round
+runder|rounds
+Prikken blir på|The dot will be
+minutter.|minutes.
+Økter under 5 minutter gir ingen prikk.|Sessions under 5 minutes give no dot.
+Inviter til prosjekt|Invite to project
+25 minutter, så 5 minutter pause. Hver runde gir en ny ring.|25 minutes, then a 5 minute break. Each round adds a ring.
+Du er ikke med i noen gruppeprosjekter.|You are not in any group projects.
+Velg prosjekt|Choose a project
+Den første økten havner i midten.|The first session lands in the middle.
+Ingen økter ennå|No sessions yet
+Se klyngen til|See the cluster of
+. Bruk piltastene for å gå fra økt til økt.|. Use the arrow keys to move between sessions.
+økter|sessions
+økt|session
+Klyngen din|Your cluster
+Klyngen til|The cluster of
+Pausen er over|The break is over
+Pausen er over. Trykk «Fortsett» når du er klar.|The break is over. Press “Continue” when you are ready.
+Økten er ferdig. Prikken ligger i klyngen din.|The session is over. The dot is in your cluster.
+Venner legger du til under Profil. De ser lengde og dag for øktene dine, ikke klokkeslett.|Add friends under Profile. They see the length and day of your sessions, not the time of day.
+Den gule skyggen viser din egen klynge. Trykk på en annen klynge for å invitere vennen din til et prosjekt eller et møte.|The yellow shadow marks your own cluster. Press another cluster to invite your friend to a project or a meeting.
+Røde prikker er pomodoro. Hver runde på 25 minutter gir en ny ring.|Red dots are Pomodoro. Each 25 minute round adds a ring.
+Nye prikker har sterk farge. De blir gråere for hver dag, og er helt grå etter to måneder.|New dots have a strong color. They fade day by day and are fully gray after two months.
+Hver prikk er en fokusøkt. Lengre økter gir større prikker, og de eldste ligger innerst.|Each dot is a focus session. Longer sessions give bigger dots, and the oldest are in the middle.
+Invitasjonen gjelder ikke lenger.|The invitation is no longer valid.
+Gruppelederen har fjernet denne personen. Lederen må slippe inn igjen først.|The group leader removed this person. The leader must let them back in first.
+Vennen din er alt med i prosjektet.|Your friend is already in the project.
+Dere er ikke venner lenger.|You are no longer friends.
+Du eller den andre har nådd grensen på 200 venner.|You or the other person has reached the limit of 200 friends.
+Dette er din egen kode.|This is your own code.
+Ingen har denne koden. Sjekk at den er skrevet riktig.|Nobody has this code. Check that it is typed correctly.
+Hvilke venner skal med?|Which friends should join?
+Venner|Friends
+Vennekode|Friend code
+Vennekoden din|Your friend code
+Gi den til noen du vil være venn med. Venner ser hvor lenge og hvilken dag dere har hatt fokusøkter, ikke klokkeslett.|Give it to someone you want as a friend. Friends see how long and on which day you had focus sessions, not the time of day.
+Lag ny kode|Make a new code
+Alt som er lagret om deg: kortstokker, oppgaver, møter, venner og fokusøkter.|Everything stored about you: decks, tasks, meetings, friends and focus sessions.
